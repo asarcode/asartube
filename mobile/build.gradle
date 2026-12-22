@@ -314,8 +314,8 @@ android {
     // flavor so its source set (src/stmobile/) keeps applying without a directory move.
     productFlavors {
         stmobile {
-            // AsarTube applicationId
-            applicationId "asarcode.asartube.app"
+            // Kept as asarcode.fusion.app so AsarTube updates in place over existing Fusion installs (same signing key).
+            applicationId "asarcode.fusion.app"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
             versionCode 30809

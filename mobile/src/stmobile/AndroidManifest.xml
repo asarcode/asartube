@@ -985,7 +985,7 @@
             android:name="com.newtube.mobile.ui.recognition.RecognizeMusicActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:taskAffinity="asarcode.asartube.recognize"
+            android:taskAffinity="asarcode.fusion.recognize"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="portrait"
