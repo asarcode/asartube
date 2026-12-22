@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Fusion by asarcode</title>
+  <meta
+    name="description"
+    content="Official Privacy Policy for Fusion by asarcode (asarcode.fusion.app), prepared for Android app stores including PhonePe Indus Appstore."
+  />
+  <meta name="theme-color" content="#030306" />
+  <link rel="canonical" href="https://techasar.vercel.app/privacy" />
+  <link rel="icon" type="image/png" href="/assets/fusion-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .policy-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 120px 24px 72px;
+    }
+    .policy-hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .policy-hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+    .policy-hero p {
+      color: var(--text-2);
+      font-size: 14.5px;
+    }
+    .policy-card {
+      padding: 32px;
+      border-radius: 28px;
+      background: rgba(18, 20, 30, 0.62);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .policy-section h2 {
+      font-size: 18px;
+      font-weight: 750;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .policy-section p,
+    .policy-section li {
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.68;
+    }
+    .policy-section ul {
+      padding-left: 20px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .policy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .policy-meta span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-2);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="sky-noise"></div>
+  </div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="ios-nav-wrap">
+    <nav class="ios-nav" aria-label="Primary navigation">
+      <a class="ios-brand" href="/">
+        <img class="ios-brand-logo" src="/assets/fusion-logo.png" alt="Fusion logo" />
+        <span class="ios-brand-text">
+          <strong>Fusion</strong>
+          <small>by asarcode</small>
+        </span>
+      </a>
+      <div class="ios-nav-links">
+        <a href="/#features">Features</a>
+        <a href="/#download">Download</a>
+        <a href="/privacy" style="color:#fff;background:rgba(255,255,255,0.12);">Privacy</a>
+      </div>
+      <a class="ios-nav-cta" href="/">Back Home</a>
+    </nav>
+  </header>
+
+  <main class="policy-wrap">
+    <div class="policy-hero">
+      <span class="eyebrow">Legal &amp; Store Compliance</span>
+      <h1>Privacy Policy</h1>
+      <p>How <strong>Fusion by asarcode</strong> handles your data, permissions, and privacy.</p>
+      <div class="policy-meta">
+        <span>App ID: <code>asarcode.fusion.app</code></span>
+        <span>Developer: <strong>asarcode</strong></span>
+        <span>Effective: <strong>21 December 2026</strong></span>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <section class="policy-section">
+        <h2>1. Overview &amp; Zero-Tracking Commitment</h2>
+        <p>
+          <strong>Fusion</strong> (including <strong>Fusion Music</strong>), developed and maintained by <strong>asarcode</strong>, is an open-source Android media client released under the GPL-3.0 license. We do <strong>not</strong> operate any tracking servers, do <strong>not</strong> collect personal data for advertising, and do <strong>not</strong> sell, rent, or trade user information to third parties.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. Information Stored Locally on Your Device</h2>
+        <p>All app data stays strictly on your phone inside private app storage:</p>
+        <ul>
+          <li>App preferences, themes, widget settings, and playback options.</li>
+          <li>Local watch history, search history, playlists, and downloaded media files.</li>
+          <li>Recognized song history from the Music Recognition feature (stored locally via Android <code>SharedPreferences</code>; you can clear it anytime).</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. Microphone &amp; Music Recognition (<code>RECORD_AUDIO</code>)</h2>
+        <p>
+          The microphone permission is requested <strong>only</strong> when you explicitly tap the <strong>Recognize Music</strong> button or widget. Audio is sampled temporarily in memory on your device, converted into an anonymous acoustic fingerprint, and sent securely over HTTPS solely to identify the matching song. Raw audio recordings are <strong>never</strong> saved, uploaded to asarcode servers, or used for profiling.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. Android Permissions We Use</h2>
+        <ul>
+          <li><strong>INTERNET / ACCESS_NETWORK_STATE:</strong> Stream media, check GitHub Releases for app updates, and query song recognition.</li>
+          <li><strong>RECORD_AUDIO:</strong> Optional — used strictly for on-demand music recognition and voice search.</li>
+          <li><strong>FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK:</strong> Keep audio playback and Picture-in-Picture running smoothly when you switch apps or lock your screen.</li>
+          <li><strong>FOREGROUND_SERVICE_DATA_SYNC:</strong> Manage user-initiated offline media downloads.</li>
+          <li><strong>POST_NOTIFICATIONS:</strong> Show playback controls, download progress, and optional update alerts.</li>
+          <li><strong>READ_MEDIA_AUDIO:</strong> Optional — lets Fusion Music play local audio files already stored on your device.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>5. Third-Party Services</h2>
+        <p>
+          When you stream content, fetch metadata, check for updates, or identify a song, your device connects directly to the respective third-party services over encrypted HTTPS (such as YouTube/Google endpoints, Shazam discovery API, GitHub Releases for APK updates, and SponsorBlock if enabled). Those services operate under their own privacy policies.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>6. Children’s Privacy</h2>
+        <p>
+          Fusion does not knowingly collect personal information from children under 13. Because no accounts or personal data are collected by asarcode, all usage remains local to the user’s device.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>7. Data Retention &amp; Deletion</h2>
+        <p>
+          You have complete control over your data. You can clear recognition history directly inside the app, remove downloads anytime, clear app storage in Android Settings, or uninstall Fusion to immediately erase all locally stored data.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>8. Contact &amp; Updates</h2>
+        <p>
+          This Privacy Policy may be updated occasionally as new features are added. The latest version will always be published at <code>https://techasar.vercel.app/privacy</code>. For any privacy questions, security reports, or store compliance inquiries, please open an issue on our official repository:
+          <a href="https://github.com/asarcode/fusion/issues" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline;">github.com/asarcode/fusion/issues</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/fusion-logo.png" alt="Fusion logo" />
+        <span><strong>Fusion</strong> by asarcode</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="https://github.com/asarcode/fusion" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>GPL-3.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

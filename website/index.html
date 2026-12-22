@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion by asarcode — Spatial YouTube &amp; Music for Android</title>
+  <meta
+    name="description"
+    content="Fusion by asarcode: an iOS-inspired liquid glass YouTube & Music client for Android (arm64-v8a) with zero ads, Shazam song recognition, synced lyrics, smooth PiP, and 4K downloads."
+  />
+  <meta name="theme-color" content="#030306" />
+  <link rel="canonical" href="https://techasar.vercel.app/" />
+  <link rel="icon" type="image/png" href="/assets/fusion-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/fusion-logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fusion by asarcode — Spatial YouTube &amp; Music" />
+  <meta property="og:description" content="Download the latest signed arm64-v8a Fusion APK. Liquid Glass UI, Fusion Music, Shazam recognition, smooth PiP, and 4K downloads." />
+  <meta property="og:url" content="https://techasar.vercel.app/" />
+  <meta property="og:image" content="/assets/fusion-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Spatial depth sky + live realistic 3D birds canvas -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="sky-noise"></div>
+  </div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- iOS floating glass top dock -->
+  <header class="ios-nav-wrap">
+    <nav class="ios-nav" aria-label="Primary navigation">
+      <a class="ios-brand" href="#top" id="nav-brand">
+        <img class="ios-brand-logo" src="/assets/fusion-logo.png" alt="Fusion logo" />
+        <span class="ios-brand-text">
+          <strong>Fusion</strong>
+          <small>by asarcode</small>
+        </span>
+      </a>
+
+      <div class="ios-nav-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#install">Install</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/asarcode/fusion" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+
+      <a
+        class="ios-nav-cta"
+        id="nav-download-btn"
+        href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+        download
+      >
+        Get APK
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Spatial 3D showcase -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <img src="/assets/fusion-logo.png" alt="" />
+            <span>Fusion by <strong>asarcode</strong></span>
+            <span class="badge-sep"></span>
+            <span id="meta-version">v3.8.9</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-solid">Fluid glass.</span>
+            <span class="line-glow">Zero limits.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Reimagined YouTube and Fusion Music crafted in a silky iOS-inspired liquid glass shell — zero ads, Shazam song recognition, synced lyrics, seamless PiP, and 4K downloads.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-ios-primary"
+              id="hero-download-btn"
+              href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+              download
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+              <span id="hero-download-label">Download APK (arm64-v8a)</span>
+            </a>
+
+            <a
+              class="btn btn-ios-glass"
+              id="hero-github-btn"
+              href="https://github.com/asarcode/fusion"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              <span>Source Code</span>
+            </a>
+          </div>
+
+          <div class="hero-pills" aria-label="App specs">
+            <span id="meta-size">~34 MB</span>
+            <span>Android 7.0+</span>
+            <span>arm64-v8a</span>
+            <span>GPL-3.0</span>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Phone Stage -->
+        <div class="hero-stage-3d">
+          <div class="mode-switch" role="tablist" aria-label="App preview mode">
+            <button class="mode-btn active" id="mode-video-btn" role="tab" aria-selected="true" data-mode="video">Video</button>
+            <button class="mode-btn" id="mode-music-btn" role="tab" aria-selected="false" data-mode="music">Fusion Music</button>
+          </div>
+
+          <div class="phone-scene" id="phone-scene">
+            <!-- Floating spatial 3D depth chips -->
+            <div class="float-chip float-chip--tl" aria-hidden="true">
+              <span class="chip-dot chip-dot--red"></span>
+              Zero Ads
+            </div>
+            <div class="float-chip float-chip--tr" aria-hidden="true">
+              <span class="chip-dot chip-dot--cyan"></span>
+              4K HDR
+            </div>
+            <div class="float-chip float-chip--bl" aria-hidden="true">
+              <span class="chip-dot chip-dot--violet"></span>
+              Shazam AI
+            </div>
+            <div class="float-chip float-chip--br" aria-hidden="true">
+              <span class="chip-dot chip-dot--green"></span>
+              Smooth PiP
+            </div>
+
+            <div class="phone-3d" id="phone-3d" aria-label="Interactive Fusion 3D app preview">
+              <div class="phone-chassis">
+                <div class="phone-glare" id="phone-glare" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <div class="phone-island" aria-hidden="true"></div>
+
+                  <button class="phone-nowplaying-pill" id="music-playing-btn" type="button" hidden aria-label="Open Now Playing preview">
+                    <span class="np-dot" aria-hidden="true"></span>
+                    <span>Now Playing</span>
+                  </button>
+
+                  <div class="phone-stage">
+                    <img
+                      id="phone-shot-img"
+                      class="phone-shot is-active"
+                      src="/assets/screens/video-home.jpg"
+                      alt="Fusion Home interface preview"
+                    />
+                    <div class="phone-bottom-fade" aria-hidden="true"></div>
+                  </div>
+
+                  <!-- Interactive Liquid Glass Dock inside phone (replaces cropped app nav bar) -->
+                  <nav class="phone-nav-glass" id="phone-nav-video" aria-label="Fusion Video preview navigation">
+                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/video-home.jpg" data-alt="Fusion Home interface preview">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-5.8h5.6V21H21V10.2L12 3Z"/></svg>
+                      <span>Home</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-shorts.jpg" data-alt="Fusion Shorts interface preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 7.5a3 3 0 0 0-4.2-4.2l-6.8 6.8a3 3 0 0 0 0 4.2l.4.4-1.4 1.4a3 3 0 0 0 4.2 4.2l6.8-6.8a3 3 0 0 0 0-4.2l-.4-.4 1.4-1.4Z"/><path d="m10 9.5 4.5 2.5L10 14.5v-5Z" fill="currentColor" stroke="none"/></svg>
+                      <span>Shorts</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-downloads.jpg" data-alt="Fusion Downloads interface preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                      <span>Downloads</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-you.jpg" data-alt="Fusion You profile interface preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 19.6c1.6-3.4 4.1-5 7.2-5s5.6 1.6 7.2 5"/></svg>
+                      <span>You</span>
+                    </button>
+                  </nav>
+
+                  <nav class="phone-nav-glass" id="phone-nav-music" hidden aria-label="Fusion Music preview navigation">
+                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/music-home.jpg" data-alt="Fusion Music Home preview">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-5.8h5.6V21H21V10.2L12 3Z"/></svg>
+                      <span>Home</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-explore.jpg" data-alt="Fusion Music Explore preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8" fill="currentColor" stroke="none"/></svg>
+                      <span>Explore</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-library.jpg" data-alt="Fusion Music Library preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+                      <span>Library</span>
+                    </button>
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-search.jpg" data-alt="Fusion Music Search preview">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <span>Search</span>
+                    </button>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="stage-hint">Move to tilt in 3D · Tap dock to switch screens · Click anywhere for 3D birds</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- iOS Bento 3D Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Crafted for fluidity</span>
+          <h2>One spatial app. Every experience.</h2>
+          <p>Designed with iOS-grade smoothness, real hardware blur, and zero clutter.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide tilt-card reveal">
+            <div class="bento-icon icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>
+            </div>
+            <h3>Ad-Free &amp; SponsorBlock</h3>
+            <p>Pure uninterrupted watching and listening. Automatically skips sponsor reads, intros, and promos in real time.</p>
+          </article>
+
+          <article class="bento-card tilt-card reveal">
+            <div class="bento-icon icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+            </div>
+            <h3>Shazam Recognize</h3>
+            <p>Tap the red Find Music widget to identify songs and naats around you with album-art colored result cards.</p>
+          </article>
+
+          <article class="bento-card tilt-card reveal">
+            <div class="bento-icon icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3>Fusion Music</h3>
+            <p>Dedicated music space with synced lyrics, Opus high-bitrate audio, offline queue, and Reels discovery.</p>
+          </article>
+
+          <article class="bento-card tilt-card reveal">
+            <div class="bento-icon icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="11" y="11" width="7" height="6" rx="1.5" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>Seamless PiP</h3>
+            <p>Press Home or swipe up and video glides smoothly into a floating rounded corner window without flickering.</p>
+          </article>
+
+          <article class="bento-card bento-wide tilt-card reveal">
+            <div class="bento-icon icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            </div>
+            <h3>11 Glass Widgets</h3>
+            <p>Pin Turntable, On Repeat, Playlist, Your Week, Continue Watching, Downloads, Quick Actions, and Find Music right to your home screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Vault -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="vault-card tilt-card reveal">
+          <div class="vault-main">
+            <div class="vault-head">
+              <img class="vault-logo" src="/assets/fusion-logo.png" alt="Fusion logo" />
+              <div>
+                <div class="vault-eyebrow">Latest signed release</div>
+                <h2>Fusion by asarcode</h2>
+              </div>
+            </div>
+            <p class="vault-desc">
+              Built automatically via GitHub Actions and signed with the official <code>asarcode</code> release key. Clean arm64-v8a APK ready to install over any previous build.
+            </p>
+            <div class="vault-actions">
+              <a
+                class="btn btn-ios-primary"
+                id="card-download-btn"
+                href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+                download
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span id="card-download-label">Download Fusion 3.8.9</span>
+              </a>
+              <a
+                class="btn btn-ios-glass"
+                id="release-notes-link"
+                href="https://github.com/asarcode/fusion/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes
+              </a>
+            </div>
+          </div>
+
+          <div class="vault-specs" aria-label="APK verification metadata">
+            <div class="spec-row">
+              <span>File</span>
+              <strong id="spec-file">Fusion_3.8.9_arm64-v8a.apk</strong>
+            </div>
+            <div class="spec-row">
+              <span>Version</span>
+              <strong id="spec-version">3.8.9</strong>
+            </div>
+            <div class="spec-row">
+              <span>Size</span>
+              <strong id="spec-size">—</strong>
+            </div>
+            <div class="spec-row">
+              <span>Updated</span>
+              <strong id="spec-date">—</strong>
+            </div>
+            <div class="spec-row spec-hash">
+              <span>SHA-256</span>
+              <div class="hash-wrap">
+                <code id="spec-sha256">Verified via GitHub Release</code>
+                <button class="copy-pill" id="copy-hash-btn" type="button">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Steps -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Quick setup</span>
+          <h2>Up and running in 30 seconds.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Download APK</h3>
+            <p>Tap Download above to grab the latest signed <code>arm64-v8a</code> release.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Allow install</h3>
+            <p>Grant “Install unknown apps” once to your browser or file manager.</p>
+          </div>
+          <div class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Enjoy Fusion</h3>
+            <p>Open Fusion, pin your glass widgets, and stream ad-free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/fusion-logo.png" alt="Fusion logo" />
+        <span><strong>Fusion</strong> by asarcode</span>
+      </div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://github.com/asarcode/fusion" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/asarcode/fusion/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <span>GPL-3.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

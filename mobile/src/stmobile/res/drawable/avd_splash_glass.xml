@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fusion launch animation: crisp Flow-style red play badge pops in cleanly (480ms). -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="240dp"
+            android:height="240dp"
+            android:viewportWidth="240"
+            android:viewportHeight="240">
+            <group
+                android:name="badge_group"
+                android:pivotX="120"
+                android:pivotY="120"
+                android:scaleX="0.72"
+                android:scaleY="0.72">
+                <group
+                    android:pivotX="14"
+                    android:pivotY="14"
+                    android:scaleX="3.6"
+                    android:scaleY="3.6"
+                    android:translateX="106"
+                    android:translateY="106">
+                    <path
+                        android:name="badge_bg"
+                        android:fillAlpha="0"
+                        android:fillColor="#FFFF0033"
+                        android:pathData="M26.9,8.1c-0.3,-1.2 -1.2,-2.1 -2.4,-2.4C22.4,5.1 14,5.1 14,5.1s-8.4,0 -10.5,0.6C2.3,6 1.4,6.9 1.1,8.1C0.5,10.2 0.5,14 0.5,14s0,3.8 0.6,5.9c0.3,1.2 1.2,2.1 2.4,2.4C5.6,22.9 14,22.9 14,22.9s8.4,0 10.5,-0.6c1.2,-0.3 2.1,-1.2 2.4,-2.4c0.6,-2.1 0.6,-5.9 0.6,-5.9s0,-3.8 -0.6,-5.9z" />
+                    <path
+                        android:name="badge_play"
+                        android:fillAlpha="0"
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M11.3,17.8L18.3,14L11.3,10.2V17.8Z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="badge_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.72"
+                    android:valueTo="1.0" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.72"
+                    android:valueTo="1.0" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="badge_bg">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="240"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="fillAlpha"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="badge_play">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="fillAlpha"
+                android:startOffset="90"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+</animated-vector>

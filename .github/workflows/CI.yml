@@ -1,0 +1,232 @@
+name: Build & Release Fusion (arm64-v8a)
+
+on:
+  push:
+    branches: [ "main", "Fusion" ]
+    paths-ignore:
+      - "website/**"
+      - "vercel.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fusion-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NDK_VERSION: 21.0.6113669
+      SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+      SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+      SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Install required NDK
+        run: |
+          set -euo pipefail
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+
+      - name: Configure Maven Central mirror (avoid HTTP 429)
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/maven-mirror.init.gradle"
+          def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def replaceCentral = { RepositoryHandler repos ->
+            repos.all { ArtifactRepository repo ->
+              if (repo instanceof MavenArtifactRepository) {
+                def url = repo.url.toString()
+                if (url.contains("repo.maven.apache.org/maven2") || url.contains("repo1.maven.org/maven2")) {
+                  repo.url = mirrorUrl
+                }
+              }
+            }
+          }
+          settingsEvaluated { settings ->
+            replaceCentral(settings.buildscript.repositories)
+            replaceCentral(settings.pluginManagement.repositories)
+            replaceCentral(settings.dependencyResolutionManagement.repositories)
+          }
+          allprojects {
+            replaceCentral(buildscript.repositories)
+            replaceCentral(repositories)
+          }
+          EOF
+
+      - name: Configure Build Signing
+        id: sign
+        run: |
+          set -euo pipefail
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/asarcode.jks"
+            {
+              echo "storeFile=$RUNNER_TEMP/asarcode.jks"
+              echo "storePassword=$SIGNING_KEYSTORE_PASSWORD"
+              echo "keyAlias=$SIGNING_KEY_ALIAS"
+              echo "keyPassword=$SIGNING_KEY_PASSWORD"
+            } > keystore.properties
+            echo "MODE=asarcode" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SIGNING_KEYSTORE_BASE64 secret not set yet — signing with temporary debug keystore so the APK installs cleanly."
+            TEMP_PASS="fusiondebug123"
+            keytool -genkeypair -v -keystore "$RUNNER_TEMP/temp.jks" -storetype JKS \
+              -alias fusiondebug -keyalg RSA -keysize 2048 -validity 3650 \
+              -storepass "$TEMP_PASS" -keypass "$TEMP_PASS" \
+              -dname "CN=Fusion, OU=Build, O=asarcode, C=IN"
+            {
+              echo "storeFile=$RUNNER_TEMP/temp.jks"
+              echo "storePassword=$TEMP_PASS"
+              echo "keyAlias=fusiondebug"
+              echo "keyPassword=$TEMP_PASS"
+            } > keystore.properties
+            echo "MODE=temp" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Grant Gradle permissions
+        run: chmod +x gradlew
+
+      - name: Build Release APK (mobile stmobile arm64-v8a)
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt..."
+            if ./gradlew --no-daemon --stacktrace \
+              --init-script "$RUNNER_TEMP/maven-mirror.init.gradle" \
+              :mobile:assembleStmobileRelease; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Build failed after 3 attempts."
+              exit 1
+            fi
+            echo "Retrying in 20s..."
+            sleep 20
+          done
+
+      - name: Remove signing key from workspace
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/asarcode.jks" "$RUNNER_TEMP/temp.jks"
+
+      - name: Package & Verify arm64-v8a APK
+        id: pkg
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          src_apk="$(ls mobile/build/outputs/renamed_apks/stmobileRelease/*_arm64-v8a.apk | head -n 1)"
+          if [ -z "$src_apk" ] || [ ! -f "$src_apk" ]; then
+            echo "::error::No arm64-v8a APK found in mobile/build/outputs/renamed_apks/stmobileRelease/"
+            ls -la mobile/build/outputs/renamed_apks/stmobileRelease/ || true
+            exit 1
+          fi
+          base="$(basename "$src_apk")"
+          version="$(printf '%s' "$base" | sed -E 's/^[^_]+_([^_]+)_arm64-v8a\.apk$/\1/')"
+          out_apk="dist/Fusion_${version}_arm64-v8a.apk"
+          cp "$src_apk" "$out_apk"
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | sort -V | tail -1)/apksigner"
+          "$apksigner" verify --print-certs "$out_apk"
+          (cd dist && sha256sum -- *.apk > SHA256SUMS && cat SHA256SUMS)
+          version_code="$(grep -E '^\s*versionCode\s+[0-9]+' mobile/build.gradle | tail -n 1 | awk '{print $2}')"
+          apk_name="$(basename "$out_apk")"
+          commit_msg="$(git log -1 --pretty=%s)"
+          python3 - "$version" "$version_code" "$apk_name" "$commit_msg" "$out_apk" <<'PY'
+          import json, os, sys
+          version, code, apk, msg, path = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+          url = f"https://github.com/asarcode/fusion/releases/download/latest/{apk}"
+          size = os.path.getsize(path)
+          data = {
+              "package": {
+                  "downloadUrl": url,
+                  "downloadUrlList": [url],
+                  "downloadUrlList_arm64-v8a": [url],
+                  "downloadSize": size,
+                  "downloadSize_arm64-v8a": size
+              },
+              version: {
+                  "versionCode": code,
+                  "changelog": [
+                      msg,
+                      "Fixed in-app updater manifest (fusion.json)",
+                      "Smoother Liquid Glass rendering & reduced UI lag",
+                      "Smooth Shorts opening & Recap 2026 morph on Notifications"
+                  ]
+              }
+          }
+          with open("dist/fusion.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+          print(json.dumps(data, indent=2))
+          PY
+          echo "VERSION=$version" >> "$GITHUB_OUTPUT"
+          echo "APK_NAME=$apk_name" >> "$GITHUB_OUTPUT"
+
+      - name: Upload arm64-v8a APK Artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ steps.pkg.outputs.APK_NAME }}
+          path: dist/
+          retention-days: 14
+
+      - name: Publish to Latest GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="latest"
+          VERSION="${{ steps.pkg.outputs.VERSION }}"
+          SIGN_MODE="${{ steps.sign.outputs.MODE }}"
+          SHA_SHORT="$(git rev-parse --short HEAD)"
+          COMMIT_MSG="$(git log -1 --pretty=%s)"
+          if [ "$SIGN_MODE" = "asarcode" ]; then
+            SIGN_NOTE="Signed with \`asarcode\` release key"
+          else
+            SIGN_NOTE="Signed with temporary CI key (add \`SIGNING_KEYSTORE_BASE64\`, \`SIGNING_KEYSTORE_PASSWORD\`, \`SIGNING_KEY_ALIAS\`, \`SIGNING_KEY_PASSWORD\` secrets in repo Settings to pin the permanent \`asarcode\` key)"
+          fi
+          NOTES="$(cat <<EOF
+          Automated **Fusion** (\`asarcode.fusion.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
+
+          - **Version**: \`${VERSION}\`
+          - **Package ID**: \`asarcode.fusion.app\`
+          - **ABI**: \`arm64-v8a\`
+          - **Signing**: ${SIGN_NOTE}
+          - **Commit**: ${COMMIT_MSG}
+          - **Run**: #${{ github.run_number }}
+          EOF
+          )"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            old_assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^Fusion_.*_arm64-v8a\.apk$' || true)"
+            for asset in $old_assets; do
+              gh release delete-asset "$TAG" "$asset" --yes || true
+            done
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" \
+              --target main \
+              --title "Fusion ${VERSION} (Draft · arm64-v8a)" \
+              --notes "$NOTES" \
+              --draft=true \
+              --prerelease=false
+          else
+            gh release create "$TAG" dist/* \
+              --target main \
+              --title "Fusion ${VERSION} (Draft · arm64-v8a)" \
+              --notes "$NOTES" \
+              --draft
+          fi
