@@ -949,12 +949,17 @@
         android:id="@+id/mobile_meetune_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:clickable="true"
         android:elevation="8dp"
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
         app:glassTint="@color/meetube_glass_tint"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -964,7 +969,7 @@
             android:gravity="center_vertical"
             android:minHeight="44dp"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
+            android:paddingStart="12dp"
             android:paddingEnd="4dp">
 
             <ImageView
@@ -974,22 +979,24 @@
                 android:src="@drawable/ic_meetune" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/meetune_home_hint"
                 android:textColor="@color/mobile_color_on_surface"
-                android:textSize="15sp" />
+                android:textSize="13.5sp" />
 
             <ImageView
                 android:id="@+id/mobile_meetune_hint_close"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="4dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@android:string/cancel"
-                android:padding="11dp"
+                android:padding="10dp"
                 android:src="@drawable/ic_sheet_close" />
 
         </LinearLayout>

@@ -60,23 +60,23 @@ public final class LaunchSplash {
 
         ImageView logo = new ImageView(activity);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        logo.setImageResource(R.drawable.ic_flow_logo_black);
-        int size = Math.round(112 * dp);
+        logo.setImageResource(R.drawable.ic_flow_launcher_fg);
+        int size = Math.round(168 * dp);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.CENTER);
         backdrop.addView(logo, lp);
 
-        logo.setScaleX(0.72f);
-        logo.setScaleY(0.72f);
-        logo.setAlpha(0f);
+        // Start visible at full opacity so the handoff from the system splash is seamless (no black flash or sudden pop).
+        logo.setScaleX(1f);
+        logo.setScaleY(1f);
+        logo.setAlpha(1f);
 
         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
         decor.addView(backdrop, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         logo.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
+                .scaleX(1.08f)
+                .scaleY(1.08f)
                 .setDuration(POP_MS)
                 .setInterpolator(Motion.EMPHASIZED_DECELERATE)
                 .start();

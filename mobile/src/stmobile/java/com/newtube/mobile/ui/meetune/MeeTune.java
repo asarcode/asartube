@@ -1566,8 +1566,11 @@ public final class MeeTune {
                     return true;
                 }
                 brand.getLocationInWindow(at);
-                ((android.view.View) hint.getParent()).getLocationInWindow(home);
-                float x = at[0] - home[0] - hint.getLeft();
+                android.view.View parent = (android.view.View) hint.getParent();
+                parent.getLocationInWindow(home);
+                float sidePad = 12 * activity.getResources().getDisplayMetrics().density;
+                float maxX = Math.max(0f, parent.getWidth() - sidePad - hint.getWidth() - hint.getLeft());
+                float x = Math.min(at[0] - home[0] - hint.getLeft(), maxX);
                 float y = at[1] - home[1] + brand.getHeight() * brand.getScaleY() + gap - hint.getTop();
                 if (hint.getTranslationX() != x || hint.getTranslationY() != y) {
                     hint.setTranslationX(x);
