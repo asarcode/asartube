@@ -1,6 +1,6 @@
 # AsarTube — Gemini Agent Rules
 
-AsarTube is a phone-only YouTube & Music client fork (`asarcode.fusion.app`, module `mobile`, flavor `stmobile`).
+AsarTube is a phone-only YouTube & Music client fork (`asarcode.asartube.app`, module `mobile`, flavor `stmobile`).
 
 ## Hard Boundaries — Never Touch Playback or Extractor Code
 
@@ -20,7 +20,7 @@ Do **NOT** edit playback, streaming, networking, or extractor code unless explic
 ## Branding
 
 - App name: **AsarTube** (music side: **AsarTube Music**)
-- Package / `applicationId`: **`asarcode.fusion.app`** (kept intentionally so AsarTube updates in place over existing Fusion installs with the same signing key)
+- Package / `applicationId`: **`asarcode.asartube.app`**
 - Repository / Updater: **`asarcode/asartube`** (`AsarTube_<version>_arm64-v8a.apk`, `asartube.json`)
 - Preserve `LICENSE` and GPL-3.0 compliance.
 

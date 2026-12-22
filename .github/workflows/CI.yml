@@ -200,10 +200,10 @@ jobs:
             SIGN_NOTE="Signed with temporary CI key (add \`SIGNING_KEYSTORE_BASE64\`, \`SIGNING_KEYSTORE_PASSWORD\`, \`SIGNING_KEY_ALIAS\`, \`SIGNING_KEY_PASSWORD\` secrets in repo Settings to pin the permanent \`asarcode\` key)"
           fi
           NOTES="$(cat <<EOF
-          Automated **AsarTube** (\`asarcode.fusion.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
+          Automated **AsarTube** (\`asarcode.asartube.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
 
           - **Version**: \`${VERSION}\`
-          - **Package ID**: \`asarcode.fusion.app\`
+          - **Package ID**: \`asarcode.asartube.app\`
           - **ABI**: \`arm64-v8a\`
           - **Signing**: ${SIGN_NOTE}
           - **Commit**: ${COMMIT_MSG}
