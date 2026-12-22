@@ -1,8 +1,8 @@
-name: Build & Release Fusion (arm64-v8a)
+name: Build & Release AsarTube (arm64-v8a)
 
 on:
   push:
-    branches: [ "main", "Fusion" ]
+    branches: [ "main", "AsarTube" ]
     paths-ignore:
       - "website/**"
       - "vercel.json"
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fusion-ci-${{ github.ref }}
+  group: asartube-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -86,15 +86,15 @@ jobs:
             echo "MODE=asarcode" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::SIGNING_KEYSTORE_BASE64 secret not set yet — signing with temporary debug keystore so the APK installs cleanly."
-            TEMP_PASS="fusiondebug123"
+            TEMP_PASS="asartubedebug123"
             keytool -genkeypair -v -keystore "$RUNNER_TEMP/temp.jks" -storetype JKS \
-              -alias fusiondebug -keyalg RSA -keysize 2048 -validity 3650 \
+              -alias asartubedebug -keyalg RSA -keysize 2048 -validity 3650 \
               -storepass "$TEMP_PASS" -keypass "$TEMP_PASS" \
-              -dname "CN=Fusion, OU=Build, O=asarcode, C=IN"
+              -dname "CN=AsarTube, OU=Build, O=asarcode, C=IN"
             {
               echo "storeFile=$RUNNER_TEMP/temp.jks"
               echo "storePassword=$TEMP_PASS"
-              echo "keyAlias=fusiondebug"
+              echo "keyAlias=asartubedebug"
               echo "keyPassword=$TEMP_PASS"
             } > keystore.properties
             echo "MODE=temp" >> "$GITHUB_OUTPUT"
@@ -138,7 +138,7 @@ jobs:
           fi
           base="$(basename "$src_apk")"
           version="$(printf '%s' "$base" | sed -E 's/^[^_]+_([^_]+)_arm64-v8a\.apk$/\1/')"
-          out_apk="dist/Fusion_${version}_arm64-v8a.apk"
+          out_apk="dist/AsarTube_${version}_arm64-v8a.apk"
           cp "$src_apk" "$out_apk"
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | sort -V | tail -1)/apksigner"
           "$apksigner" verify --print-certs "$out_apk"
@@ -149,7 +149,7 @@ jobs:
           python3 - "$version" "$version_code" "$apk_name" "$commit_msg" "$out_apk" <<'PY'
           import json, os, sys
           version, code, apk, msg, path = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
-          url = f"https://github.com/asarcode/fusion/releases/download/latest/{apk}"
+          url = f"https://github.com/asarcode/asartube/releases/download/latest/{apk}"
           size = os.path.getsize(path)
           data = {
               "package": {
@@ -163,13 +163,13 @@ jobs:
                   "versionCode": code,
                   "changelog": [
                       msg,
-                      "Fixed in-app updater manifest (fusion.json)",
+                      "Fixed in-app updater manifest (asartube.json)",
                       "Smoother Liquid Glass rendering & reduced UI lag",
                       "Smooth Shorts opening & Recap 2026 morph on Notifications"
                   ]
               }
           }
-          with open("dist/fusion.json", "w", encoding="utf-8") as f:
+          with open("dist/asartube.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)
           print(json.dumps(data, indent=2))
           PY
@@ -200,10 +200,10 @@ jobs:
             SIGN_NOTE="Signed with temporary CI key (add \`SIGNING_KEYSTORE_BASE64\`, \`SIGNING_KEYSTORE_PASSWORD\`, \`SIGNING_KEY_ALIAS\`, \`SIGNING_KEY_PASSWORD\` secrets in repo Settings to pin the permanent \`asarcode\` key)"
           fi
           NOTES="$(cat <<EOF
-          Automated **Fusion** (\`asarcode.fusion.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
+          Automated **AsarTube** (\`asarcode.asartube.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
 
           - **Version**: \`${VERSION}\`
-          - **Package ID**: \`asarcode.fusion.app\`
+          - **Package ID**: \`asarcode.asartube.app\`
           - **ABI**: \`arm64-v8a\`
           - **Signing**: ${SIGN_NOTE}
           - **Commit**: ${COMMIT_MSG}
@@ -212,21 +212,21 @@ jobs:
           )"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            old_assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^Fusion_.*_arm64-v8a\.apk$' || true)"
+            old_assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^(Fusion|AsarTube)_.*_arm64-v8a\.apk$|^fusion\.json$' || true)"
             for asset in $old_assets; do
               gh release delete-asset "$TAG" "$asset" --yes || true
             done
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" \
               --target main \
-              --title "Fusion ${VERSION} (Draft · arm64-v8a)" \
+              --title "AsarTube ${VERSION} (Draft · arm64-v8a)" \
               --notes "$NOTES" \
               --draft=true \
               --prerelease=false
           else
             gh release create "$TAG" dist/* \
               --target main \
-              --title "Fusion ${VERSION} (Draft · arm64-v8a)" \
+              --title "AsarTube ${VERSION} (Draft · arm64-v8a)" \
               --notes "$NOTES" \
               --draft
           fi

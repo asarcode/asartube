@@ -697,7 +697,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_quick_actions_info" />
         </receiver>
-        <!-- Fusion Find Music widget (FindMusicWidget): hum or listen to identify a song. -->
+        <!-- AsarTube Find Music widget (FindMusicWidget): hum or listen to identify a song. -->
         <receiver
             android:name="com.newtube.mobile.ui.common.FindMusicWidget"
             android:label="@string/mobile_widget_find_music"
@@ -985,11 +985,11 @@
             android:name="com.newtube.mobile.ui.recognition.RecognizeMusicActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:taskAffinity="asarcode.fusion.recognize"
+            android:taskAffinity="asarcode.asartube.recognize"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.Fusion.Recognize" />
+            android:theme="@style/Theme.AsarTube.Recognize" />
 
         <!--
           Touch device-code sign-in screen (Wave 5, ARCHITECTURE.md section 7). Same

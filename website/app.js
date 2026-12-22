@@ -1,7 +1,7 @@
 (() => {
-  const RELEASE_API = "https://api.github.com/repos/asarcode/fusion/releases/latest";
+  const RELEASE_API = "https://api.github.com/repos/asarcode/asartube/releases/latest";
   const FALLBACK_APK =
-    "https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk";
+    "https://github.com/asarcode/asartube/releases/latest/download/AsarTube_3.8.9_arm64-v8a.apk";
 
   const $ = (id) => document.getElementById(id);
 
@@ -20,7 +20,7 @@
   }
 
   function extractVersion(filename, releaseName, tagName) {
-    const m = filename && filename.match(/Fusion_([^_]+)_arm64-v8a\.apk/i);
+    const m = filename && filename.match(/AsarTube_([^_]+)_arm64-v8a\.apk/i);
     if (m) return m[1];
     const t = releaseName && releaseName.match(/(\d+\.\d+\.\d+)/);
     if (t) return t[1];
@@ -42,7 +42,7 @@
     if (version) {
       if ($("meta-version")) $("meta-version").textContent = version.startsWith("v") ? version : `v${version}`;
       if ($("spec-version")) $("spec-version").textContent = version;
-      if ($("card-download-label")) $("card-download-label").textContent = `Download Fusion ${version}`;
+      if ($("card-download-label")) $("card-download-label").textContent = `Download AsarTube ${version}`;
       if ($("hero-download-label")) $("hero-download-label").textContent = `Download v${version} APK`;
     }
     if (name && $("spec-file")) $("spec-file").textContent = name;
@@ -145,7 +145,7 @@
         playingBtn.classList.toggle("is-active", active);
         if (active) {
           navMusic?.querySelectorAll(".pnav-btn").forEach((b) => b.classList.remove("is-active"));
-          showShot("/assets/screens/music-playing.jpg", "Fusion Music Now Playing preview");
+          showShot("/assets/screens/music-playing.jpg", "AsarTube Music Now Playing preview");
         } else {
           const first = navMusic?.querySelector(".pnav-btn");
           if (first) {

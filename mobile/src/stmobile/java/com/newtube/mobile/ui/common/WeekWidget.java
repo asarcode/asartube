@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion Your Week widget (Flow-style 7-day watching/listening stats card). */
+/** AsarTube Your Week widget (Flow-style 7-day watching/listening stats card). */
 public class WeekWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

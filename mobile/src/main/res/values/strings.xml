@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- NOTE: Please don't translate this file. All strings have been moved to the common module. -->
-    <!-- Fusion branding: stmobile overrides this too; kept in sync for base metadata readers. -->
-    <string translatable="false" name="app_name"><![CDATA[Fusion]]></string>
+    <!-- AsarTube branding: stmobile overrides this too; kept in sync for base metadata readers. -->
+    <string translatable="false" name="app_name"><![CDATA[AsarTube]]></string>
     <string translatable="false" name="browse_title"><![CDATA[SmartTube]]></string>
     <string name="related_movies">Related Videos</string>
     <string name="vertical_grid_title"><![CDATA[Vertical Video Grid]]></string>

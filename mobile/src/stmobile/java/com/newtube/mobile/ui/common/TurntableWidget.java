@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion Turntable widget (Flow-style vinyl music card). */
+/** AsarTube Turntable widget (Flow-style vinyl music card). */
 public class TurntableWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

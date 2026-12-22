@@ -55,10 +55,10 @@
         <item name="android:progressBarStyle">@style/Widget.MeeTube.Loader</item>
         <item name="android:progressBarStyleLarge">@style/Widget.MeeTube.Loader.Large</item>
         <item name="android:progressBarStyleSmall">@style/Widget.MeeTube.Loader.Small</item>
-        <!-- Fusion accent: crisp YouTube/Flow red. -->
+        <!-- AsarTube accent: crisp YouTube/Flow red. -->
         <item name="meetubeAccent">#FFFF0033</item>
         <item name="meetubeAccentDeep">#FFD9002B</item>
-        <!-- Fusion app-wide Recap-style open/close/back animation (works on clicks, back button, and gestures). -->
+        <!-- AsarTube app-wide Recap-style open/close/back animation (works on clicks, back button, and gestures). -->
         <item name="android:windowAnimationStyle">@style/FusionWindowAnimation</item>
         <!-- Original floating liquid glass top bar, rounded cards, and slim lower glass pill nav bar. -->
         <item name="meetubeCardCorner">0dp</item>
@@ -1000,7 +1000,7 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <!-- Fusion app-wide Recap-style scale + fade transitions for opening and backing out of screens. -->
+    <!-- AsarTube app-wide Recap-style scale + fade transitions for opening and backing out of screens. -->
     <style name="FusionWindowAnimation" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/fusion_open_enter</item>
         <item name="android:activityOpenExitAnimation">@anim/fusion_open_exit</item>
@@ -1016,7 +1016,7 @@
         <item name="android:activityCloseExitAnimation">@anim/recognize_close_exit</item>
     </style>
 
-    <style name="Theme.Fusion.Recognize" parent="Theme.NewTube">
+    <style name="Theme.AsarTube.Recognize" parent="Theme.NewTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>

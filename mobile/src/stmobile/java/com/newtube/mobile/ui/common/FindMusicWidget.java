@@ -11,7 +11,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.recognition.RecognizeMusicActivity;
 
 /**
- * Fusion compact rounded-square Find Music widget (Flow-style): tapping opens the
+ * AsarTube compact rounded-square Find Music widget (Flow-style): tapping opens the
  * Recognize Music screen directly and starts listening immediately.
  */
 public class FindMusicWidget extends AppWidgetProvider {

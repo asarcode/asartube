@@ -34,7 +34,7 @@ import com.liskovsoft.youtubeapi.service.YouTubeSignInService;
  * whole report on the clipboard for anywhere else.
  */
 public final class ReportForm {
-    private static final String NEW_ISSUE = "https://github.com/asarcode/fusion/issues/new";
+    private static final String NEW_ISSUE = "https://github.com/asarcode/asartube/issues/new";
     private static final String APP = "MeeTube (phone or tablet)";
 
     private ReportForm() {

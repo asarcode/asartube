@@ -116,7 +116,7 @@ public final class DiscordAddon {
     }
 
     private static void fetch(File part) throws Exception {
-        throw new java.io.IOException("External addon downloads are disabled in Fusion.");
+        throw new java.io.IOException("External addon downloads are disabled in AsarTube.");
     }
 
     @SuppressWarnings("unused")

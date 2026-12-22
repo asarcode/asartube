@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fusion by asarcode — Spatial YouTube &amp; Music for Android</title>
+  <title>AsarTube by asarcode — Spatial YouTube &amp; Music for Android</title>
   <meta
     name="description"
-    content="Fusion by asarcode: an iOS-inspired liquid glass YouTube & Music client for Android (arm64-v8a) with zero ads, Shazam song recognition, synced lyrics, smooth PiP, and 4K downloads."
+    content="AsarTube by asarcode: an iOS-inspired liquid glass YouTube & Music client for Android (arm64-v8a) with zero ads, Shazam song recognition, synced lyrics, smooth PiP, and 4K downloads."
   />
   <meta name="theme-color" content="#030306" />
   <link rel="canonical" href="https://techasar.vercel.app/" />
@@ -14,8 +14,8 @@
   <link rel="apple-touch-icon" href="/assets/fusion-logo.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fusion by asarcode — Spatial YouTube &amp; Music" />
-  <meta property="og:description" content="Download the latest signed arm64-v8a Fusion APK. Liquid Glass UI, Fusion Music, Shazam recognition, smooth PiP, and 4K downloads." />
+  <meta property="og:title" content="AsarTube by asarcode — Spatial YouTube &amp; Music" />
+  <meta property="og:description" content="Download the latest signed arm64-v8a AsarTube APK. Liquid Glass UI, AsarTube Music, Shazam recognition, smooth PiP, and 4K downloads." />
   <meta property="og:url" content="https://techasar.vercel.app/" />
   <meta property="og:image" content="/assets/fusion-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -42,9 +42,9 @@
   <header class="ios-nav-wrap">
     <nav class="ios-nav" aria-label="Primary navigation">
       <a class="ios-brand" href="#top" id="nav-brand">
-        <img class="ios-brand-logo" src="/assets/fusion-logo.png" alt="Fusion logo" />
+        <img class="ios-brand-logo" src="/assets/fusion-logo.png" alt="AsarTube logo" />
         <span class="ios-brand-text">
-          <strong>Fusion</strong>
+          <strong>AsarTube</strong>
           <small>by asarcode</small>
         </span>
       </a>
@@ -54,13 +54,13 @@
         <a href="#download">Download</a>
         <a href="#install">Install</a>
         <a href="/privacy">Privacy</a>
-        <a href="https://github.com/asarcode/fusion" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/asarcode/asartube" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
       <a
         class="ios-nav-cta"
         id="nav-download-btn"
-        href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+        href="https://github.com/asarcode/asartube/releases/latest/download/AsarTube_3.8.9_arm64-v8a.apk"
         download
       >
         Get APK
@@ -75,7 +75,7 @@
         <div class="hero-copy">
           <div class="hero-badge">
             <img src="/assets/fusion-logo.png" alt="" />
-            <span>Fusion by <strong>asarcode</strong></span>
+            <span>AsarTube by <strong>asarcode</strong></span>
             <span class="badge-sep"></span>
             <span id="meta-version">v3.8.9</span>
           </div>
@@ -86,14 +86,14 @@
           </h1>
 
           <p class="hero-lead">
-            Reimagined YouTube and Fusion Music crafted in a silky iOS-inspired liquid glass shell — zero ads, Shazam song recognition, synced lyrics, seamless PiP, and 4K downloads.
+            Reimagined YouTube and AsarTube Music crafted in a silky iOS-inspired liquid glass shell — zero ads, Shazam song recognition, synced lyrics, seamless PiP, and 4K downloads.
           </p>
 
           <div class="hero-actions">
             <a
               class="btn btn-ios-primary"
               id="hero-download-btn"
-              href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+              href="https://github.com/asarcode/asartube/releases/latest/download/AsarTube_3.8.9_arm64-v8a.apk"
               download
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -107,7 +107,7 @@
             <a
               class="btn btn-ios-glass"
               id="hero-github-btn"
-              href="https://github.com/asarcode/fusion"
+              href="https://github.com/asarcode/asartube"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -130,7 +130,7 @@
         <div class="hero-stage-3d">
           <div class="mode-switch" role="tablist" aria-label="App preview mode">
             <button class="mode-btn active" id="mode-video-btn" role="tab" aria-selected="true" data-mode="video">Video</button>
-            <button class="mode-btn" id="mode-music-btn" role="tab" aria-selected="false" data-mode="music">Fusion Music</button>
+            <button class="mode-btn" id="mode-music-btn" role="tab" aria-selected="false" data-mode="music">AsarTube Music</button>
           </div>
 
           <div class="phone-scene" id="phone-scene">
@@ -152,7 +152,7 @@
               Smooth PiP
             </div>
 
-            <div class="phone-3d" id="phone-3d" aria-label="Interactive Fusion 3D app preview">
+            <div class="phone-3d" id="phone-3d" aria-label="Interactive AsarTube 3D app preview">
               <div class="phone-chassis">
                 <div class="phone-glare" id="phone-glare" aria-hidden="true"></div>
                 <div class="phone-screen">
@@ -168,45 +168,45 @@
                       id="phone-shot-img"
                       class="phone-shot is-active"
                       src="/assets/screens/video-home.jpg"
-                      alt="Fusion Home interface preview"
+                      alt="AsarTube Home interface preview"
                     />
                     <div class="phone-bottom-fade" aria-hidden="true"></div>
                   </div>
 
                   <!-- Interactive Liquid Glass Dock inside phone (replaces cropped app nav bar) -->
-                  <nav class="phone-nav-glass" id="phone-nav-video" aria-label="Fusion Video preview navigation">
-                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/video-home.jpg" data-alt="Fusion Home interface preview">
+                  <nav class="phone-nav-glass" id="phone-nav-video" aria-label="AsarTube Video preview navigation">
+                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/video-home.jpg" data-alt="AsarTube Home interface preview">
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-5.8h5.6V21H21V10.2L12 3Z"/></svg>
                       <span>Home</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-shorts.jpg" data-alt="Fusion Shorts interface preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-shorts.jpg" data-alt="AsarTube Shorts interface preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 7.5a3 3 0 0 0-4.2-4.2l-6.8 6.8a3 3 0 0 0 0 4.2l.4.4-1.4 1.4a3 3 0 0 0 4.2 4.2l6.8-6.8a3 3 0 0 0 0-4.2l-.4-.4 1.4-1.4Z"/><path d="m10 9.5 4.5 2.5L10 14.5v-5Z" fill="currentColor" stroke="none"/></svg>
                       <span>Shorts</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-downloads.jpg" data-alt="Fusion Downloads interface preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-downloads.jpg" data-alt="AsarTube Downloads interface preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
                       <span>Downloads</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-you.jpg" data-alt="Fusion You profile interface preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/video-you.jpg" data-alt="AsarTube You profile interface preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 19.6c1.6-3.4 4.1-5 7.2-5s5.6 1.6 7.2 5"/></svg>
                       <span>You</span>
                     </button>
                   </nav>
 
-                  <nav class="phone-nav-glass" id="phone-nav-music" hidden aria-label="Fusion Music preview navigation">
-                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/music-home.jpg" data-alt="Fusion Music Home preview">
+                  <nav class="phone-nav-glass" id="phone-nav-music" hidden aria-label="AsarTube Music preview navigation">
+                    <button class="pnav-btn is-active" type="button" data-shot="/assets/screens/music-home.jpg" data-alt="AsarTube Music Home preview">
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-5.8h5.6V21H21V10.2L12 3Z"/></svg>
                       <span>Home</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-explore.jpg" data-alt="Fusion Music Explore preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-explore.jpg" data-alt="AsarTube Music Explore preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8" fill="currentColor" stroke="none"/></svg>
                       <span>Explore</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-library.jpg" data-alt="Fusion Music Library preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-library.jpg" data-alt="AsarTube Music Library preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
                       <span>Library</span>
                     </button>
-                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-search.jpg" data-alt="Fusion Music Search preview">
+                    <button class="pnav-btn" type="button" data-shot="/assets/screens/music-search.jpg" data-alt="AsarTube Music Search preview">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                       <span>Search</span>
                     </button>
@@ -251,7 +251,7 @@
             <div class="bento-icon icon-violet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             </div>
-            <h3>Fusion Music</h3>
+            <h3>AsarTube Music</h3>
             <p>Dedicated music space with synced lyrics, Opus high-bitrate audio, offline queue, and Reels discovery.</p>
           </article>
 
@@ -280,10 +280,10 @@
         <div class="vault-card tilt-card reveal">
           <div class="vault-main">
             <div class="vault-head">
-              <img class="vault-logo" src="/assets/fusion-logo.png" alt="Fusion logo" />
+              <img class="vault-logo" src="/assets/fusion-logo.png" alt="AsarTube logo" />
               <div>
                 <div class="vault-eyebrow">Latest signed release</div>
-                <h2>Fusion by asarcode</h2>
+                <h2>AsarTube by asarcode</h2>
               </div>
             </div>
             <p class="vault-desc">
@@ -293,7 +293,7 @@
               <a
                 class="btn btn-ios-primary"
                 id="card-download-btn"
-                href="https://github.com/asarcode/fusion/releases/latest/download/Fusion_3.8.9_arm64-v8a.apk"
+                href="https://github.com/asarcode/asartube/releases/latest/download/AsarTube_3.8.9_arm64-v8a.apk"
                 download
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -301,12 +301,12 @@
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 20h14" />
                 </svg>
-                <span id="card-download-label">Download Fusion 3.8.9</span>
+                <span id="card-download-label">Download AsarTube 3.8.9</span>
               </a>
               <a
                 class="btn btn-ios-glass"
                 id="release-notes-link"
-                href="https://github.com/asarcode/fusion/releases/latest"
+                href="https://github.com/asarcode/asartube/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -318,7 +318,7 @@
           <div class="vault-specs" aria-label="APK verification metadata">
             <div class="spec-row">
               <span>File</span>
-              <strong id="spec-file">Fusion_3.8.9_arm64-v8a.apk</strong>
+              <strong id="spec-file">AsarTube_3.8.9_arm64-v8a.apk</strong>
             </div>
             <div class="spec-row">
               <span>Version</span>
@@ -365,8 +365,8 @@
           </div>
           <div class="step-card reveal">
             <span class="step-num">03</span>
-            <h3>Enjoy Fusion</h3>
-            <p>Open Fusion, pin your glass widgets, and stream ad-free.</p>
+            <h3>Enjoy AsarTube</h3>
+            <p>Open AsarTube, pin your glass widgets, and stream ad-free.</p>
           </div>
         </div>
       </div>
@@ -376,13 +376,13 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="/assets/fusion-logo.png" alt="Fusion logo" />
-        <span><strong>Fusion</strong> by asarcode</span>
+        <img src="/assets/fusion-logo.png" alt="AsarTube logo" />
+        <span><strong>AsarTube</strong> by asarcode</span>
       </div>
       <div class="footer-links">
         <a href="/privacy">Privacy Policy</a>
-        <a href="https://github.com/asarcode/fusion" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/asarcode/fusion/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/asarcode/asartube" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/asarcode/asartube/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
         <span>GPL-3.0</span>
       </div>
     </div>

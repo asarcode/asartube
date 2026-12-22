@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fusion Find Music widget orb: vibrant red circle matching the Recognize Music scalloped mic. -->
+<!-- AsarTube Find Music widget orb: vibrant red circle matching the Recognize Music scalloped mic. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
     <item>
         <shape android:shape="oval">

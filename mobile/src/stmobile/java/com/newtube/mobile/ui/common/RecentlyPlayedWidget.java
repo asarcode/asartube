@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion Continue Watching widget (Flow-style recently played card). */
+/** AsarTube Continue Watching widget (Flow-style recently played card). */
 public class RecentlyPlayedWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

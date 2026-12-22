@@ -42,8 +42,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Flow-style Recognize Music screen powered by the pure-Java Shazam fingerprinting engine.
- * Always displays the dynamic album-art colored Result Card first; only navigates to Fusion
- * search when the user explicitly taps "Search in Fusion".
+ * Always displays the dynamic album-art colored Result Card first; only navigates to AsarTube
+ * search when the user explicitly taps "Search in AsarTube".
  */
 public class RecognizeMusicActivity extends AppCompatActivity {
     public static final String EXTRA_AUTO_START = "auto_start";
@@ -281,7 +281,7 @@ public class RecognizeMusicActivity extends AppCompatActivity {
                     }
                 }
             }
-        }, "fusion-recognize-music");
+        }, "asartube-recognize-music");
         mWorker.start();
     }
 

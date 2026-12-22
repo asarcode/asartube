@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="update_urls">
-        <!-- Fusion updates come from asarcode/fusion GitHub Releases. -->
-        <item>https://github.com/asarcode/fusion/releases/latest/download/fusion.json</item>
-        <item>https://github.com/asarcode/fusion/releases/download/latest/fusion.json</item>
+        <!-- AsarTube updates come from asarcode/asartube GitHub Releases. -->
+        <item>https://github.com/asarcode/asartube/releases/latest/download/asartube.json</item>
+        <item>https://github.com/asarcode/asartube/releases/download/latest/asartube.json</item>
     </string-array>
 </resources>

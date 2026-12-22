@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion On Repeat widget (Flow-style repeat songs card with shuffle shortcut). */
+/** AsarTube On Repeat widget (Flow-style repeat songs card with shuffle shortcut). */
 public class OnRepeatWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion Downloads widget (Flow-style quick access to downloaded videos & songs). */
+/** AsarTube Downloads widget (Flow-style quick access to downloaded videos & songs). */
 public class DownloadsFlowWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

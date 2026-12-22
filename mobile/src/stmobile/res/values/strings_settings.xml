@@ -3,7 +3,7 @@
      (com.newtube.mobile.ui.settings). Spanish in values-es. -->
 <resources>
     <!-- Shared -->
-    <string name="mobile_settings_restart_needed">Restart Fusion to apply this change</string>
+    <string name="mobile_settings_restart_needed">Restart AsarTube to apply this change</string>
     <string name="mobile_settings_restart">Restart</string>
     <string name="mobile_settings_off">Off</string>
     <string name="mobile_settings_more">More</string>
@@ -51,7 +51,7 @@
     <string name="mobile_settings_auto_watch_later">Watch later</string>
     <string name="mobile_settings_auto_quality">Auto download quality</string>
     <string name="mobile_settings_download_gallery">Show downloads in Gallery and Files</string>
-    <string name="mobile_settings_download_gallery_summary">Off, new downloads stay inside Fusion, hidden from your gallery and file managers</string>
+    <string name="mobile_settings_download_gallery_summary">Off, new downloads stay inside AsarTube, hidden from your gallery and file managers</string>
     <string name="mobile_settings_download_cover">Cover art in audio files</string>
     <string name="mobile_settings_download_cover_summary">Songs and audio you download carry their cover, title and artist, so other music apps show them</string>
     <string name="mobile_settings_download_wifi">Download on Wi-Fi only</string>
@@ -118,7 +118,7 @@
     <string name="mobile_settings_battery_light_desc">No animations, and plain glass instead of the frosted blur</string>
     <string name="mobile_settings_battery_keep">Keep effects</string>
     <string name="mobile_settings_battery_keep_desc">Everything looks and moves as usual</string>
-    <string name="mobile_settings_battery_note">Animations, the frosted glass and the liquid lens redraw the screen many times a second. With Battery Saver on in the phone settings, Fusion can skip them to save power. They come back when Battery Saver goes off.</string>
+    <string name="mobile_settings_battery_note">Animations, the frosted glass and the liquid lens redraw the screen many times a second. With Battery Saver on in the phone settings, AsarTube can skip them to save power. They come back when Battery Saver goes off.</string>
     <string name="mobile_battery_week_label">watched in the last 7 days</string>
     <string name="mobile_battery_week_used">%1$d%% battery used</string>
     <string name="mobile_battery_percent">%1$d%%</string>
@@ -159,7 +159,7 @@
     <string name="mobile_settings_storage_device">Device storage</string>
     <string name="mobile_settings_storage_used">%1$s used of %2$s</string>
     <string name="mobile_settings_storage_free">%1$s free</string>
-    <string name="mobile_settings_storage_app">Used by Fusion</string>
+    <string name="mobile_settings_storage_app">Used by AsarTube</string>
     <string name="mobile_settings_storage_total">Total: %1$s</string>
     <string name="mobile_settings_storage_app_size">App</string>
     <string name="mobile_settings_storage_cache">Video and image cache</string>
@@ -171,12 +171,12 @@
     <string name="mobile_settings_storage_cleared">Freed %1$s</string>
     <string name="mobile_settings_storage_auto_clear">Auto clear cache</string>
     <string name="mobile_settings_storage_auto_clear_off">Off</string>
-    <string name="mobile_settings_storage_auto_clear_note">When Fusion opens and the cache is bigger than this, it is cleared. Downloads stay.</string>
+    <string name="mobile_settings_storage_auto_clear_note">When AsarTube opens and the cache is bigger than this, it is cleared. Downloads stay.</string>
     <string name="mobile_settings_advanced_summary">Streaming, network and fixes</string>
     <string name="mobile_settings_about">About</string>
     <string name="mobile_settings_coffee">Buy me a coffee</string>
-    <string name="mobile_settings_coffee_summary">If you love Fusion and want to support it</string>
-    <string name="mobile_settings_coffee_url" translatable="false">https://github.com/asarcode/fusion</string>
+    <string name="mobile_settings_coffee_summary">If you love AsarTube and want to support it</string>
+    <string name="mobile_settings_coffee_url" translatable="false">https://github.com/asarcode/asartube</string>
 
     <!-- General -->
     <string name="mobile_settings_language">Language</string>
@@ -207,13 +207,13 @@
         <item quantity="other">Every subscribed channel but %d</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Sign in or subscribe to a channel first</string>
-    <string name="mobile_settings_notify_reliable">With Fusion closed</string>
+    <string name="mobile_settings_notify_reliable">With AsarTube closed</string>
     <string name="mobile_settings_notify_background">Run in the background</string>
-    <string name="mobile_settings_notify_background_on">Allowed: checks keep running with Fusion closed</string>
-    <string name="mobile_settings_notify_background_off">Not allowed: your phone may stop the checks while Fusion is closed. Tap to allow</string>
+    <string name="mobile_settings_notify_background_on">Allowed: checks keep running with AsarTube closed</string>
+    <string name="mobile_settings_notify_background_off">Not allowed: your phone may stop the checks while AsarTube is closed. Tap to allow</string>
     <string name="mobile_settings_notify_system">Sound and style</string>
-    <string name="mobile_settings_notify_system_summary">Notification settings for Fusion on this phone</string>
-    <string name="mobile_settings_notify_note">New videos are checked on a schedule, not pushed: Android lets an app check every 15 minutes at most. Some phones (Infinix, Xiaomi, Oppo, Vivo and others) also stop background checks unless Fusion may run in the background, so allow it above.</string>
+    <string name="mobile_settings_notify_system_summary">Notification settings for AsarTube on this phone</string>
+    <string name="mobile_settings_notify_note">New videos are checked on a schedule, not pushed: Android lets an app check every 15 minutes at most. Some phones (Infinix, Xiaomi, Oppo, Vivo and others) also stop background checks unless AsarTube may run in the background, so allow it above.</string>
     <string name="mobile_settings_24_hour">Use 24-hour time</string>
     <string name="mobile_settings_24_hour_summary">For the start times of premieres and live streams</string>
     <string name="mobile_settings_liquid_glass">Liquid glass</string>
@@ -228,7 +228,7 @@
     <string name="mobile_settings_nav_labels">Tab names</string>
     <string name="mobile_settings_nav_labels_summary">Show each tab\'s name under its icon in the bottom bar</string>
     <string name="mobile_settings_brand_name">App name in the top bar</string>
-    <string name="mobile_settings_brand_name_summary">Show Fusion next to its icon at the top. Off, only the icon</string>
+    <string name="mobile_settings_brand_name_summary">Show AsarTube next to its icon at the top. Off, only the icon</string>
     <string name="mobile_settings_brand_label">Custom app name</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Tap to rename it, up to %2$d characters</string>
     <string name="mobile_settings_brand_label_body">The name in the top left corner, up to %1$d characters</string>
@@ -341,7 +341,7 @@
     <string name="mobile_settings_watch_history_auto">Follow my YouTube setting</string>
     <string name="mobile_settings_watch_history_auto_desc">Saved if your YouTube account keeps history</string>
     <string name="mobile_settings_watch_history_on">Always save</string>
-    <string name="mobile_settings_watch_history_on_desc">Turns your YouTube watch history back on each time Fusion opens</string>
+    <string name="mobile_settings_watch_history_on_desc">Turns your YouTube watch history back on each time AsarTube opens</string>
     <string name="mobile_settings_watch_history_off">Don\'t save or show</string>
     <string name="mobile_settings_watch_history_off_desc">Stops saving what you watch and hides History</string>
     <string name="mobile_settings_watch_history_off_shown">Don\'t save, keep showing</string>
@@ -366,7 +366,7 @@
     <string name="mobile_settings_clear_search_history">Clear search history</string>
     <string name="mobile_settings_clear_search_history_summary">Deletes the searches saved on this phone</string>
     <string name="mobile_settings_clear_search_history_confirm">Clear search history?</string>
-    <string name="mobile_settings_clear_search_history_body">The searches Fusion saved on this phone are deleted. This can\'t be undone.</string>
+    <string name="mobile_settings_clear_search_history_body">The searches AsarTube saved on this phone are deleted. This can\'t be undone.</string>
 
     <!-- Backup -->
     <string name="mobile_settings_backup_now">Back up now</string>
@@ -376,7 +376,7 @@
     <string name="mobile_settings_restore_summary">From a backup in %1$s</string>
     <string name="mobile_settings_auto_backup">Automatic backup</string>
     <string name="mobile_settings_auto_backup_off">Never</string>
-    <string name="mobile_settings_backup_note">A backup holds everything you set up in Fusion. What belongs to your YouTube account, like subscriptions and history, stays there. Android also saves your Fusion settings to your Google account by itself and brings them back when you reinstall Fusion with the same account.</string>
+    <string name="mobile_settings_backup_note">A backup holds everything you set up in AsarTube. What belongs to your YouTube account, like subscriptions and history, stays there. Android also saves your AsarTube settings to your Google account by itself and brings them back when you reinstall AsarTube with the same account.</string>
 
     <!-- MEETUBE(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Home layout</string>
@@ -404,7 +404,7 @@
     <string name="mobile_settings_font_file">Your font file</string>
     <string name="mobile_settings_font_file_hint">Pick a TTF or OTF file</string>
     <string name="mobile_settings_bar_stretch">Bar stretch</string>
-    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. Fusion and Fusion Music</string>
+    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. AsarTube and AsarTube Music</string>
     <string name="mobile_settings_emoji">Emoji</string>
     <string name="mobile_settings_emoji_file">Your emoji font</string>
     <string name="mobile_settings_emoji_file_hint">Pick a TTF emoji font, like an iPhone one</string>
@@ -418,7 +418,7 @@
     <string name="mobile_loader_glass_orb">Glass orb</string>
     <string name="mobile_loader_morphing_blob">Liquid blob</string>
     <string name="mobile_loader_glass_orbit">Glass orbit</string>
-    <string name="mobile_app_icon_pending">Restart Fusion to use the new icon everywhere, or it switches once you leave the app</string>
+    <string name="mobile_app_icon_pending">Restart AsarTube to use the new icon everywhere, or it switches once you leave the app</string>
     <string name="mobile_settings_home_layout_feed">Feed</string>
     <string name="mobile_settings_home_layout_feed_desc">One list of videos, like YouTube</string>
     <string name="mobile_settings_home_layout_rows">Rows</string>
@@ -453,8 +453,8 @@
     <!-- MEETUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Tab switch animation</string>
     <string name="mobile_settings_nav_style">Navigation bar style</string>
-    <string name="mobile_settings_nav_style_summary">Also applies to Fusion Music\'s navigation bar. Tap a tab in the preview to see it switch.</string>
-    <string name="mobile_settings_nav_style_meetube">Fusion</string>
+    <string name="mobile_settings_nav_style_summary">Also applies to AsarTube Music\'s navigation bar. Tap a tab in the preview to see it switch.</string>
+    <string name="mobile_settings_nav_style_meetube">AsarTube</string>
     <string name="mobile_settings_nav_style_glassy">Glassy glass</string>
     <string name="mobile_settings_nav_style_jelly">Minimal jelly</string>
     <string name="mobile_settings_nav_size">Size</string>
@@ -470,7 +470,7 @@
     <string name="mobile_settings_tab_motion_summary">A glass lens glides to the tab and the bar wiggles. Off on slower phones until you turn it on</string>
     <!-- MEETUBE(bar reset) -->
     <string name="mobile_settings_nav_reset">Reset navigation bar to default</string>
-    <string name="mobile_settings_nav_reset_summary">The default Fusion bar: style, size, spacing, glass, lens, glow, tab names and hiding</string>
+    <string name="mobile_settings_nav_reset_summary">The default AsarTube bar: style, size, spacing, glass, lens, glow, tab names and hiding</string>
     <string name="mobile_settings_tabs_reset">Reset bar to default</string>
     <string name="mobile_settings_tabs_reset_summary">Home, Shorts, Search, Subs, You</string>
     <!-- MEETUBE(list layout, issue #82) -->
@@ -486,7 +486,7 @@
     <!-- MEETUBE(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Keep playing with the screen off</string>
     <string name="mobile_settings_screen_off_on">Allowed: battery saver won\'t stop the audio</string>
-    <string name="mobile_settings_screen_off_off">Battery saver may stop the audio. Tap to allow Fusion in the background</string>
+    <string name="mobile_settings_screen_off_off">Battery saver may stop the audio. Tap to allow AsarTube in the background</string>
     <string name="mobile_settings_seek_thumb">Seek bar thumb</string>
     <string name="mobile_settings_seek_thumb_dot">Dot</string>
     <string name="mobile_settings_seek_thumb_picture">Your picture</string>
@@ -494,7 +494,7 @@
     <string name="mobile_settings_seek_thumb_failed">Couldn’t use that picture (5 MB at most)</string>
     <string name="mobile_settings_mini_type">Mini player type</string>
     <string name="mobile_settings_mini_type_pill">Pill</string>
-    <string name="mobile_settings_mini_type_pill_desc">Like Fusion Music\u2019s: scroll down and it folds in between the Search and Home buttons</string>
+    <string name="mobile_settings_mini_type_pill_desc">Like AsarTube Music\u2019s: scroll down and it folds in between the Search and Home buttons</string>
     <string name="mobile_settings_mini_type_default">Card</string>
     <string name="mobile_settings_mini_type_default_desc">A floating card. Pinch it in or out to change its size</string>
     <string name="mobile_settings_mini_type_minimal">Minimal</string>
@@ -516,7 +516,7 @@
     <string name="mobile_settings_shorts_pip">Picture-in-picture</string>
     <string name="mobile_settings_shorts_pip_summary">Leaving the app with a short playing shrinks it into a small window</string>
     <string name="mobile_settings_shorts_background">Background play</string>
-    <string name="mobile_settings_shorts_background_summary">The sound keeps playing when you leave Fusion or lock the screen, and Audio only carries on into Shorts. Off, a short pauses and plays again when you come back</string>
+    <string name="mobile_settings_shorts_background_summary">The sound keeps playing when you leave AsarTube or lock the screen, and Audio only carries on into Shorts. Off, a short pauses and plays again when you come back</string>
     <string name="mobile_settings_group_videos">Videos</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">When a video ends</string>
@@ -535,7 +535,7 @@
     <string name="mobile_settings_remember_speed_video">For each video</string>
     <string name="mobile_settings_remember_speed_all">The same for every video</string>
     <string name="mobile_settings_remember_speed_none">Don\'t remember</string>
-    <string name="mobile_settings_remember_speed_none_desc">Back to 1x each time Fusion starts</string>
+    <string name="mobile_settings_remember_speed_none_desc">Back to 1x each time AsarTube starts</string>
     <string name="mobile_settings_speed_list">Speeds under More speeds</string>
     <string name="mobile_settings_speed_list_basic">A short list</string>
     <string name="mobile_settings_speed_list_fine">Fine steps</string>
@@ -582,10 +582,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Cherry blossom petals tumble behind the cards</string>
     <string name="mobile_settings_home_effect_stars">Stars</string>
     <string name="mobile_settings_home_effect_stars_desc">A quiet starry sky that twinkles</string>
-    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in Fusion and Fusion Music, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and Fusion Music\'s cover glow rests meanwhile.</string>
+    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in AsarTube and AsarTube Music, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and AsarTube Music\'s cover glow rests meanwhile.</string>
     <string name="mobile_settings_home_effect_glow_rest">Resting while a background effect is on, to keep scrolling smooth</string>
     <string name="mobile_settings_home_effect_home_only">Only on Home</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Show it on Fusion\'s and Fusion Music\'s Home only, not on other pages</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Show it on AsarTube\'s and AsarTube Music\'s Home only, not on other pages</string>
     <string name="mobile_effects_hint">Try background effects</string>
     <string name="mobile_settings_shorts_sharp_ends">Sharp top and bottom on Shorts</string>
     <string name="mobile_settings_shorts_sharp_ends_summary">The top and bottom of a short get sharp rounded edges like its sides, instead of fading into the glow</string>
@@ -619,7 +619,7 @@
     <string name="mobile_settings_hdr_summary">Plays HDR videos in HDR, brighter and with richer colour. Uses more data. Applies to the next video you open</string>
     <string name="mobile_settings_loudness">Even out loudness</string>
     <string name="mobile_settings_loudness_summary">Turns loud videos down to YouTube\'s normal level</string>
-    <string name="mobile_settings_quality_data_saver_note">With Android\'s Data Saver on, Fusion buffers less on mobile data.</string>
+    <string name="mobile_settings_quality_data_saver_note">With Android\'s Data Saver on, AsarTube buffers less on mobile data.</string>
 
     <!-- Captions -->
     <string name="mobile_settings_caption_style">Style</string>
@@ -658,7 +658,7 @@
     <string name="mobile_settings_dearrow_note">DeArrow receives the IDs of the videos you see in lists.</string>
 
     <!-- Advanced -->
-    <string name="mobile_settings_advanced_note">Most people never need these. They change how Fusion streams and connects.</string>
+    <string name="mobile_settings_advanced_note">Most people never need these. They change how AsarTube streams and connects.</string>
     <string name="mobile_settings_streaming">Streaming</string>
     <string name="mobile_settings_buffer">Buffer</string>
     <string name="mobile_settings_buffer_low_desc">About 25 seconds ahead. Uses the least memory</string>
@@ -689,7 +689,7 @@
     <string name="mobile_settings_chapter_popup_summary">Shows each chapter\'s name as it starts. Tap it to go to the next one</string>
     <string name="mobile_settings_network">Network</string>
     <string name="mobile_settings_proxy">Web proxy</string>
-    <string name="mobile_settings_proxy_summary">Sends Fusion\'s traffic through an HTTP or SOCKS proxy</string>
+    <string name="mobile_settings_proxy_summary">Sends AsarTube\'s traffic through an HTTP or SOCKS proxy</string>
     <string name="mobile_settings_dns">Finding YouTube\'s servers</string>
     <string name="mobile_settings_dns_ipv4">IPv4 first</string>
     <string name="mobile_settings_dns_ipv4_desc">The default. Fixes networks with broken IPv6</string>
@@ -726,7 +726,7 @@
     <string name="mobile_settings_customize_bars">Top bar</string>
     <string name="mobile_settings_customize_bars_summary">Chips, app name, keep it shown</string>
     <string name="mobile_settings_customize_nav">Navigation bar</string>
-    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for Fusion Music</string>
+    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for AsarTube Music</string>
     <string name="mobile_settings_nav_og_note">OG Mode doesn\'t support navigation bar customization: its bar is docked and flat. The greyed out settings come back when OG Mode is off.</string>
     <string name="mobile_settings_video_layout_all">Video layout on all pages</string>
     <string name="mobile_settings_video_layout_follow">Same as all pages</string>
@@ -745,7 +745,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Playlists</string>
     <string name="mobile_settings_playlists_style_rows_short">Videos</string>
     <string name="mobile_settings_interface_size_sample">How a video title looks at this size</string>
-    <string name="mobile_settings_interface_size_sample_meta">Fusion · 1.2M views · 2 days ago</string>
+    <string name="mobile_settings_interface_size_sample_meta">AsarTube · 1.2M views · 2 days ago</string>
     <string name="mobile_settings_tab_glow">Tab glow</string>
     <string name="mobile_settings_tab_glow_white">White</string>
     <string name="mobile_settings_tab_glow_white_desc">A plain white glow (grey in the light theme)</string>
@@ -754,7 +754,7 @@
     <string name="mobile_settings_tab_glow_tabs">Tab colors</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Each tab glows in its own color</string>
     <string name="mobile_settings_tab_glow_accent">Accent</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Every tab glows in Fusion red</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Every tab glows in AsarTube red</string>
     <string name="mobile_settings_tab_glow_off">Off</string>
     <string name="mobile_settings_you_glow">You page glow</string>
     <string name="mobile_settings_you_glow_accent_desc">The light in the top corner of the You page takes your accent colour</string>
@@ -799,19 +799,19 @@
     <string name="mobile_settings_transfer_export_summary">Keep them for later or move them to another phone</string>
     <string name="mobile_settings_transfer_share">Share settings with a friend</string>
     <string name="mobile_settings_transfer_share_summary">Send your settings file in a chat or mail</string>
-    <string name="mobile_settings_transfer_share_text">My Fusion settings. In Fusion: Settings &gt; Backup &gt; Import settings from a file</string>
+    <string name="mobile_settings_transfer_share_text">My AsarTube settings. In AsarTube: Settings &gt; Backup &gt; Import settings from a file</string>
     <string name="mobile_settings_transfer_import">Import settings from a file</string>
     <string name="mobile_settings_transfer_import_summary">Load a settings file you saved or a friend sent</string>
-    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and Fusion restarts. Your accounts, watch history, downloads and passwords stay as they are. Fusion Music playlists in the file are added to yours.</string>
+    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and AsarTube restarts. Your accounts, watch history, downloads and passwords stay as they are. AsarTube Music playlists in the file are added to yours.</string>
     <string name="mobile_settings_transfer_import_button">Import</string>
     <string name="mobile_settings_transfer_include">What to include</string>
-    <string name="mobile_settings_transfer_meetube">Fusion settings</string>
-    <string name="mobile_settings_transfer_meetune">Fusion Music settings and playlists</string>
+    <string name="mobile_settings_transfer_meetube">AsarTube settings</string>
+    <string name="mobile_settings_transfer_meetune">AsarTube Music settings and playlists</string>
     <string name="mobile_settings_transfer_both">Both</string>
     <string name="mobile_settings_transfer_saved">Settings saved</string>
-    <string name="mobile_settings_transfer_imported">Settings imported. Fusion is restarting</string>
+    <string name="mobile_settings_transfer_imported">Settings imported. AsarTube is restarting</string>
     <string name="mobile_settings_transfer_failed">Couldn\'t save the settings file</string>
-    <string name="mobile_settings_transfer_not_settings">That isn\'t a Fusion settings file</string>
+    <string name="mobile_settings_transfer_not_settings">That isn\'t a AsarTube settings file</string>
     <!-- MEETUBE(issue #177): phone player audio. -->
     <string name="mobile_settings_spatial_off_desc">Videos as they were recorded</string>
     <string name="mobile_settings_stable_volume">Stable volume</string>
@@ -820,7 +820,7 @@
     <string name="mobile_settings_audio_language_original">Original</string>
     <string name="mobile_settings_audio_language_original_desc">The video\'s own language</string>
     <string name="mobile_settings_audio_language_app">App language</string>
-    <string name="mobile_settings_audio_language_app_desc">Fusion\'s Language setting, or Android\'s languages when it follows the system</string>
+    <string name="mobile_settings_audio_language_app_desc">AsarTube\'s Language setting, or Android\'s languages when it follows the system</string>
     <string name="mobile_settings_audio_language_system">System languages</string>
     <string name="mobile_settings_audio_language_system_desc">Android\'s preferred languages, in their order</string>
     <string name="mobile_settings_auto_dubs">Auto-dubbed audio</string>
@@ -887,17 +887,17 @@
 
     <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Install on TV</string>
-    <string name="mobile_settings_tv_summary">Put Fusion TV on your Android TV from this phone</string>
+    <string name="mobile_settings_tv_summary">Put AsarTube TV on your Android TV from this phone</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_code" translatable="false">1355347</string>
     <string name="mobile_settings_tv_code_title">With a code</string>
-    <string name="mobile_settings_tv_code_steps">1. On the TV, install Downloader by AFTVnews from the Play Store (Fire TV: the Appstore).\n2. Open Downloader, type the code above and press Go. It always gets the latest Fusion TV.\n3. Press Install. The first time, the TV asks you to allow installs from Downloader: turn it on, go back and press Install again.\n4. Open Fusion TV. Sign in with a code, or skip that.</string>
+    <string name="mobile_settings_tv_code_steps">1. On the TV, install Downloader by AFTVnews from the Play Store (Fire TV: the Appstore).\n2. Open Downloader, type the code above and press Go. It always gets the latest AsarTube TV.\n3. Press Install. The first time, the TV asks you to allow installs from Downloader: turn it on, go back and press Install again.\n4. Open AsarTube TV. Sign in with a code, or skip that.</string>
     <string name="mobile_settings_tv_phone_title">From this phone</string>
     <string name="mobile_settings_tv_code_hint">Tap the code to copy it</string>
     <string name="mobile_settings_tv_code_copied">Copied! Now type it in Downloader</string>
     <string name="mobile_settings_tv_code_progress">Tick each step as you go: %1$d of %2$d done</string>
-    <string name="mobile_settings_tv_code_all_done">All set! Enjoy Fusion TV on the big screen 🎉</string>
+    <string name="mobile_settings_tv_code_all_done">All set! Enjoy AsarTube TV on the big screen 🎉</string>
     <string name="mobile_settings_tv_step_done">Done</string>
     <string name="mobile_settings_tv_step_todo">Not done yet</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -920,19 +920,19 @@
     <string name="mobile_settings_tv_ip_hint" translatable="false">192.168.1.20</string>
     <string name="mobile_settings_tv_ip_invalid">Enter the TV’s IPv4 address, like %1$s</string>
     <string name="mobile_settings_tv_install">Install</string>
-    <string name="mobile_settings_tv_install_button">Install Fusion TV</string>
+    <string name="mobile_settings_tv_install_button">Install AsarTube TV</string>
     <string name="mobile_settings_tv_connecting">Connecting to %1$s…  Look at your TV and choose Allow (tick Always allow).</string>
-    <string name="mobile_settings_tv_finding_release">Finding the latest Fusion TV…</string>
-    <string name="mobile_settings_tv_downloading">Downloading Fusion TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Downloading Fusion TV %1$s…</string>
+    <string name="mobile_settings_tv_finding_release">Finding the latest AsarTube TV…</string>
+    <string name="mobile_settings_tv_downloading">Downloading AsarTube TV %1$s… %2$s%%</string>
+    <string name="mobile_settings_tv_downloading_unknown">Downloading AsarTube TV %1$s…</string>
     <string name="mobile_settings_tv_installing">Installing on your TV…</string>
-    <string name="mobile_settings_tv_done">Done! Fusion TV is open on your TV 🎉</string>
+    <string name="mobile_settings_tv_done">Done! AsarTube TV is open on your TV 🎉</string>
     <string name="mobile_settings_tv_unreachable">Couldn’t reach the TV. Is debugging on (step 2) and the IP right?</string>
     <string name="mobile_settings_tv_auth_failed">The TV didn’t allow this phone. Try again and choose Allow on the TV.</string>
-    <string name="mobile_settings_tv_download_failed">Couldn’t download Fusion TV. Check your internet.</string>
+    <string name="mobile_settings_tv_download_failed">Couldn’t download AsarTube TV. Check your internet.</string>
     <string name="mobile_settings_tv_install_failed">The TV refused the install: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Unknown error</string>
-    <string name="mobile_settings_tv_launch_failed">Fusion TV is installed. Open it from your TV’s apps.</string>
+    <string name="mobile_settings_tv_launch_failed">AsarTube TV is installed. Open it from your TV’s apps.</string>
     <string name="mobile_settings_tv_busy">An install is already running. Give it a moment.</string>
     <string name="mobile_settings_tv_permission">Allow local network access to find and connect to your TV.</string>
     <string name="mobile_settings_tv_footer">You can turn debugging off on the TV afterwards.</string>
@@ -1004,16 +1004,16 @@
     <string name="discord_signed_in">Signed in as %1$s</string>
     <string name="discord_signed_in_plain">Signed in</string>
     <string name="discord_signin_title">Sign in to Discord?</string>
-    <string name="discord_signin_warning">Discord has no official way for an app to set your status, so Fusion signs in as you, the way the Discord app does. Your login stays encrypted on this phone and is sent only to Discord. Discord\'s rules do not allow this, and an account can be limited for it.</string>
+    <string name="discord_signin_warning">Discord has no official way for an app to set your status, so AsarTube signs in as you, the way the Discord app does. Your login stays encrypted on this phone and is sent only to Discord. Discord\'s rules do not allow this, and an account can be limited for it.</string>
     <string name="discord_signin">Sign in</string>
     <string name="discord_signin_failed">Could not sign in to Discord</string>
     <string name="discord_signout_title">Sign out of Discord?</string>
     <string name="discord_signout_message">Your status stops showing, and Discord is asked to end this login.</string>
     <string name="discord_signout">Sign out</string>
     <string name="discord_show_videos">Show videos</string>
-    <string name="discord_show_videos_summary">Watching Fusion</string>
+    <string name="discord_show_videos_summary">Watching AsarTube</string>
     <string name="discord_show_music">Show music</string>
-    <string name="discord_show_music_summary">Listening to Fusion Music</string>
+    <string name="discord_show_music_summary">Listening to AsarTube Music</string>
     <string name="discord_note">While something plays, your Discord status shows its title, the channel or artist and the time. It goes away when you pause.</string>
     <string name="discord_button_watch">Watch on YouTube</string>
     <string name="discord_button_listen">Listen on YouTube Music</string>
@@ -1026,7 +1026,7 @@
     <string name="mobile_settings_shake_report">Shake to report a bug</string>
     <string name="mobile_settings_shake_report_summary">Shake the phone on any screen to send the diagnostic log</string>
     <string name="mobile_settings_parts">Parts of the app</string>
-    <string name="mobile_settings_meetune_on_summary">Off, Fusion shows no way into Fusion Music: not the top bar switch, not Open in Fusion Music in the player, not its shortcut, and music.youtube.com links play here</string>
+    <string name="mobile_settings_meetune_on_summary">Off, AsarTube shows no way into AsarTube Music: not the top bar switch, not Open in AsarTube Music in the player, not its shortcut, and music.youtube.com links play here</string>
     <string name="mobile_settings_music_videos">Music videos</string>
     <string name="mobile_settings_music_videos_on_summary">Off, no music videos on Home or in search, and no Music chip</string>
     <string name="mobile_settings_shorts_on_summary">Off, no Shorts anywhere: no Shorts tab, Home shelf, Shorts chips or channel Shorts tab, and no Shorts in any list</string>
@@ -1040,7 +1040,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Default</string>
     <string name="mobile_settings_seek_preview_quality_same">Same as video</string>
     <string name="mobile_settings_background_play">Background play</string>
-    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave Fusion, lock the screen or swipe it away. Off, the video pauses instead (Fusion Music songs still play)</string>
+    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave AsarTube, lock the screen or swipe it away. Off, the video pauses instead (AsarTube Music songs still play)</string>
     <string name="mobile_offline_mode">Offline</string>
     <string name="mobile_history_search_hint">Search history</string>
     <string name="mobile_history_search_empty">Nothing in your history matches “%1$s”</string>

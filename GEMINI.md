@@ -1,6 +1,6 @@
-# Fusion — Gemini Agent Rules
+# AsarTube — Gemini Agent Rules
 
-Fusion is a phone-only YouTube & Music client fork (`asarcode.fusion.app`, module `mobile`, flavor `stmobile`).
+AsarTube is a phone-only YouTube & Music client fork (`asarcode.asartube.app`, module `mobile`, flavor `stmobile`).
 
 ## Hard Boundaries — Never Touch Playback or Extractor Code
 
@@ -19,9 +19,9 @@ Do **NOT** edit playback, streaming, networking, or extractor code unless explic
 
 ## Branding
 
-- App name: **Fusion** (music side: **Fusion Music**)
-- Package / `applicationId`: **`asarcode.fusion.app`**
-- Repository / Updater: **`asarcode/fusion`**
+- App name: **AsarTube** (music side: **AsarTube Music**)
+- Package / `applicationId`: **`asarcode.asartube.app`**
+- Repository / Updater: **`asarcode/asartube`**
 - Preserve `LICENSE` and GPL-3.0 compliance.
 
 ## Build & Release
@@ -30,4 +30,4 @@ Do **NOT** edit playback, streaming, networking, or extractor code unless explic
 ./gradlew :mobile:assembleStmobileRelease
 ```
 
-GitHub Actions (`.github/workflows/CI.yml`) automatically builds and publishes the signed `Fusion_<version>_arm64-v8a.apk` to the **Latest GitHub Release** on every push to `main`.
+GitHub Actions (`.github/workflows/CI.yml`) automatically builds and publishes the signed `AsarTube_<version>_arm64-v8a.apk` to the **Latest GitHub Release** on every push to `main`.

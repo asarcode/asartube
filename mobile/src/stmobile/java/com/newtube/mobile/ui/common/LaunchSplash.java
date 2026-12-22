@@ -13,7 +13,7 @@ import androidx.core.content.ContextCompat;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * Fusion launch animation: displays the exact same Flow logo used on the app icon
+ * AsarTube launch animation: displays the exact same Flow logo used on the app icon
  * with a smooth scale-pop and fade over Home's first frame once per process.
  */
 public final class LaunchSplash {

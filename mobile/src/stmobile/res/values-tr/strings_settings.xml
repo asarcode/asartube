@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için Fusion’u yeniden başlatın</string>
+    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için AsarTube’u yeniden başlatın</string>
     <string name="mobile_settings_restart">Yeniden başlat</string>
     <string name="mobile_settings_off">Kapalı</string>
     <string name="mobile_settings_more">Diğer</string>
@@ -82,13 +82,13 @@
     <string name="mobile_settings_battery_light_desc">Animasyonlar kapatılır, buzlu cam yerine düz cam kullanılır</string>
     <string name="mobile_settings_battery_keep">Efektleri koru</string>
     <string name="mobile_settings_battery_keep_desc">Görünüm ve animasyonlar her zamanki gibi kalır</string>
-    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. Fusion, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
+    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. AsarTube, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
     <string name="mobile_battery_saver_ask">Pil tasarrufu açık. Bu süre boyunca animasyonlar ve buzlu cam kapatılsın mı?</string>
     <string name="mobile_battery_saver_ask_action">Kapat</string>
     <string name="mobile_settings_storage_device">Cihaz depolama alanı</string>
     <string name="mobile_settings_storage_used">Toplam %2$s alanın %1$s kadarı kullanılıyor</string>
     <string name="mobile_settings_storage_free">%1$s boş</string>
-    <string name="mobile_settings_storage_app">Fusion’un kullandığı alan</string>
+    <string name="mobile_settings_storage_app">AsarTube’un kullandığı alan</string>
     <string name="mobile_settings_storage_total">Toplam: %1$s</string>
     <string name="mobile_settings_storage_app_size">Uygulama</string>
     <string name="mobile_settings_storage_cache">Video ve resim önbelleği</string>
@@ -101,7 +101,7 @@
     <string name="mobile_settings_advanced_summary">Video akışı, ağ ve sorun giderme</string>
     <string name="mobile_settings_about">Hakkında</string>
     <string name="mobile_settings_coffee">Bana bir kahve ısmarla</string>
-    <string name="mobile_settings_coffee_summary">Fusion’u seviyor ve desteklemek istiyorsanız</string>
+    <string name="mobile_settings_coffee_summary">AsarTube’u seviyor ve desteklemek istiyorsanız</string>
 
     <string name="mobile_settings_language">Dil</string>
     <string name="mobile_settings_country">Konum</string>
@@ -131,13 +131,13 @@
         <item quantity="other">%d kanal dışında tüm abonelikler</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Önce oturum açın veya bir kanala abone olun</string>
-    <string name="mobile_settings_notify_reliable">Fusion kapalıyken</string>
+    <string name="mobile_settings_notify_reliable">AsarTube kapalıyken</string>
     <string name="mobile_settings_notify_background">Arka planda çalış</string>
-    <string name="mobile_settings_notify_background_on">İzin verildi. Fusion kapalıyken de kontroller sürer.</string>
-    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz Fusion kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
+    <string name="mobile_settings_notify_background_on">İzin verildi. AsarTube kapalıyken de kontroller sürer.</string>
+    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz AsarTube kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
     <string name="mobile_settings_notify_system">Ses ve görünüm</string>
-    <string name="mobile_settings_notify_system_summary">Bu telefonda Fusion için bildirim ayarları</string>
-    <string name="mobile_settings_notify_note">Fusion yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
+    <string name="mobile_settings_notify_system_summary">Bu telefonda AsarTube için bildirim ayarları</string>
+    <string name="mobile_settings_notify_note">AsarTube yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
     <string name="mobile_settings_24_hour">24 saat biçimini kullan</string>
     <string name="mobile_settings_24_hour_summary">İlk gösterimlerin ve canlı yayınların başlangıç saatleri için</string>
     <string name="mobile_settings_liquid_glass">Sıvı cam</string>
@@ -151,7 +151,7 @@
     <string name="mobile_settings_nav_labels">Sekme adları</string>
     <string name="mobile_settings_nav_labels_summary">Alt çubuktaki her sekmenin adını simgesinin altında göster</string>
     <string name="mobile_settings_brand_name">Üst çubukta uygulama adı</string>
-    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında Fusion adı görünür. Kapalıyken yalnızca simge görünür.</string>
+    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında AsarTube adı görünür. Kapalıyken yalnızca simge görünür.</string>
     <string name="mobile_settings_brand_label">Özel uygulama adı</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Değiştirmek için dokunun (en fazla %2$d karakter).</string>
     <string name="mobile_settings_brand_label_body">Sol üst köşede görünecek ad (en fazla %1$d karakter)</string>
@@ -241,7 +241,7 @@
     <string name="mobile_settings_watch_history_auto">YouTube ayarımı kullan</string>
     <string name="mobile_settings_watch_history_auto_desc">YouTube hesabınızda izleme geçmişi açıksa kaydedilir</string>
     <string name="mobile_settings_watch_history_on">Her zaman kaydet</string>
-    <string name="mobile_settings_watch_history_on_desc">Fusion her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
+    <string name="mobile_settings_watch_history_on_desc">AsarTube her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
     <string name="mobile_settings_watch_history_off">Kaydetme ve gösterme</string>
     <string name="mobile_settings_watch_history_off_desc">İzlediklerin kaydedilmez ve geçmiş gizlenir</string>
     <string name="mobile_settings_watch_history_off_shown">Kaydetme, göstermeye devam et</string>
@@ -256,7 +256,7 @@
     <string name="mobile_settings_clear_search_history">Arama geçmişini temizle</string>
     <string name="mobile_settings_clear_search_history_summary">Bu telefonda kayıtlı aramaları siler</string>
     <string name="mobile_settings_clear_search_history_confirm">Arama geçmişi temizlensin mi?</string>
-    <string name="mobile_settings_clear_search_history_body">Fusion’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
+    <string name="mobile_settings_clear_search_history_body">AsarTube’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
 
     <string name="mobile_settings_backup_now">Şimdi yedekle</string>
     <string name="mobile_settings_backup_now_summary">Ayarlarınızı şu konuma kaydeder: %1$s</string>
@@ -265,7 +265,7 @@
     <string name="mobile_settings_restore_summary">Yedek konumu: %1$s</string>
     <string name="mobile_settings_auto_backup">Otomatik yedekleme</string>
     <string name="mobile_settings_auto_backup_off">Hiçbir zaman</string>
-    <string name="mobile_settings_backup_note">Yedek, Fusion’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca Fusion ayarlarınızı Google hesabınıza kendiliğinden yedekler ve Fusion’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
+    <string name="mobile_settings_backup_note">Yedek, AsarTube’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca AsarTube ayarlarınızı Google hesabınıza kendiliğinden yedekler ve AsarTube’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
 
     <string name="mobile_settings_home_layout">Ana Sayfa düzeni</string>
     <string name="mobile_settings_app_icon">Uygulama simgesi</string>
@@ -295,7 +295,7 @@
     <string name="mobile_loader_glass_orb">Cam küre</string>
     <string name="mobile_loader_morphing_blob">Sıvı damla</string>
     <string name="mobile_loader_glass_orbit">Cam yörünge</string>
-    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için Fusion’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
+    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için AsarTube’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
     <string name="mobile_settings_home_layout_feed">Akış</string>
     <string name="mobile_settings_home_layout_feed_desc">YouTube’daki gibi tek bir video listesi</string>
     <string name="mobile_settings_home_layout_rows">Satırlar</string>
@@ -339,7 +339,7 @@
 
     <string name="mobile_settings_screen_off">Ekran kapalıyken oynatmaya devam et</string>
     <string name="mobile_settings_screen_off_on">İzin verildi. Pil tasarrufu sesi durdurmaz.</string>
-    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. Fusion’un arka planda çalışmasına izin vermek için dokunun.</string>
+    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. AsarTube’un arka planda çalışmasına izin vermek için dokunun.</string>
     <string name="mobile_settings_seek_thumb">İlerleme çubuğu tutamacı</string>
     <string name="mobile_settings_seek_thumb_dot">Nokta</string>
     <string name="mobile_settings_seek_thumb_picture">Kendi resminiz</string>
@@ -357,7 +357,7 @@
     <string name="mobile_settings_shorts_pip">Pencere içinde pencere</string>
     <string name="mobile_settings_shorts_pip_summary">Short oynarken uygulamadan çıkınca küçük bir pencereye küçülür</string>
     <string name="mobile_settings_shorts_background">Arka planda oynatma</string>
-    <string name="mobile_settings_shorts_background_summary">Fusion\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
+    <string name="mobile_settings_shorts_background_summary">AsarTube\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
     <string name="mobile_settings_group_videos">Videolar</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">Video bittiğinde</string>
@@ -376,7 +376,7 @@
     <string name="mobile_settings_remember_speed_video">Her video için ayrı</string>
     <string name="mobile_settings_remember_speed_all">Tüm videolar için aynı</string>
     <string name="mobile_settings_remember_speed_none">Hatırlama</string>
-    <string name="mobile_settings_remember_speed_none_desc">Fusion her açıldığında 1x hıza döner</string>
+    <string name="mobile_settings_remember_speed_none_desc">AsarTube her açıldığında 1x hıza döner</string>
     <string name="mobile_settings_speed_list">Diğer hızlar menüsündeki seçenekler</string>
     <string name="mobile_settings_speed_list_basic">Kısa liste</string>
     <string name="mobile_settings_speed_list_fine">Küçük adımlar</string>
@@ -421,7 +421,7 @@
     <string name="mobile_settings_hdr_summary">HDR videoları daha parlak ve daha zengin renklerle HDR olarak oynatır. Daha fazla veri kullanır. Açacağınız sonraki videodan itibaren geçerlidir.</string>
     <string name="mobile_settings_loudness">Ses düzeyini dengele</string>
     <string name="mobile_settings_loudness_summary">Yüksek sesli videoları YouTube’un normal ses düzeyine indirir</string>
-    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken Fusion, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
+    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken AsarTube, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
 
     <string name="mobile_settings_caption_style">Stil</string>
     <string name="mobile_settings_caption_size">Boyut</string>
@@ -456,7 +456,7 @@
     <string name="mobile_settings_dearrow_thumbnails_summary">Küçük resimler yerine topluluğun seçtiği video karelerini gösterir</string>
     <string name="mobile_settings_dearrow_note">Listelerde gördüğünüz videoların kimlikleri DeArrow’a gönderilir.</string>
 
-    <string name="mobile_settings_advanced_note">Bu ayarlar Fusion’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
+    <string name="mobile_settings_advanced_note">Bu ayarlar AsarTube’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
     <string name="mobile_settings_streaming">Video akışı</string>
     <string name="mobile_settings_buffer">Arabellek</string>
     <string name="mobile_settings_buffer_low_desc">Yaklaşık 25 saniye önceden yükler. En az belleği kullanır.</string>
@@ -487,7 +487,7 @@
     <string name="mobile_settings_chapter_popup_summary">Her bölüm başladığında adını gösterir. Sonraki bölüme geçmek için bildirime dokunun.</string>
     <string name="mobile_settings_network">Ağ</string>
     <string name="mobile_settings_proxy">Web proxy’si</string>
-    <string name="mobile_settings_proxy_summary">Fusion trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
+    <string name="mobile_settings_proxy_summary">AsarTube trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
     <string name="mobile_settings_dns">YouTube sunucularını bulma yöntemi</string>
     <string name="mobile_settings_dns_ipv4">Önce IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">Varsayılan. IPv6’nın düzgün çalışmadığı ağlarda bağlantı sorununu giderir.</string>
@@ -539,7 +539,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Oynatma listeleri</string>
     <string name="mobile_settings_playlists_style_rows_short">Videolar</string>
     <string name="mobile_settings_interface_size_sample">Video başlığı bu boyutta böyle görünür</string>
-    <string name="mobile_settings_interface_size_sample_meta">Fusion · 1,2 milyon görüntüleme · 2 gün önce</string>
+    <string name="mobile_settings_interface_size_sample_meta">AsarTube · 1,2 milyon görüntüleme · 2 gün önce</string>
     <string name="mobile_settings_tab_glow">Sekme parıltısı</string>
     <string name="mobile_settings_tab_glow_white">Beyaz</string>
     <string name="mobile_settings_tab_glow_white_desc">Sade beyaz bir parıltı (açık temada gri)</string>
@@ -548,7 +548,7 @@
     <string name="mobile_settings_tab_glow_tabs">Sekme renkleri</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Her sekme kendi renginde parlar</string>
     <string name="mobile_settings_tab_glow_accent">Vurgu rengi</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Tüm sekmeler Fusion kırmızısıyla parlar</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Tüm sekmeler AsarTube kırmızısıyla parlar</string>
     <string name="mobile_settings_tab_glow_off">Kapalı</string>
     <string name="mobile_settings_you_glow">Siz sayfasında parıltı</string>
     <string name="mobile_settings_you_glow_accent_desc">Siz sayfasının üst köşesindeki ışık seçtiğiniz vurgu rengini alır</string>
@@ -589,19 +589,19 @@
     <string name="mobile_settings_transfer_export_summary">Ayarlarınızı saklayın veya başka bir telefona taşıyın</string>
     <string name="mobile_settings_transfer_share">Ayarları bir arkadaşla paylaş</string>
     <string name="mobile_settings_transfer_share_summary">Ayar dosyanızı mesajla veya e-postayla gönderin</string>
-    <string name="mobile_settings_transfer_share_text">Fusion ayarlarım. Fusion’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
+    <string name="mobile_settings_transfer_share_text">AsarTube ayarlarım. AsarTube’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
     <string name="mobile_settings_transfer_import">Ayarları dosyadan içe aktar</string>
     <string name="mobile_settings_transfer_import_summary">Kaydettiğiniz veya bir arkadaşınızın gönderdiği ayar dosyasını yükleyin</string>
-    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve Fusion yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki Fusion Music çalma listeleri sizinkilere eklenir.</string>
+    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve AsarTube yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki AsarTube Music çalma listeleri sizinkilere eklenir.</string>
     <string name="mobile_settings_transfer_import_button">İçe aktar</string>
     <string name="mobile_settings_transfer_include">Neler dahil edilsin</string>
-    <string name="mobile_settings_transfer_meetube">Fusion ayarları</string>
-    <string name="mobile_settings_transfer_meetune">Fusion Music ayarları ve çalma listeleri</string>
+    <string name="mobile_settings_transfer_meetube">AsarTube ayarları</string>
+    <string name="mobile_settings_transfer_meetune">AsarTube Music ayarları ve çalma listeleri</string>
     <string name="mobile_settings_transfer_both">İkisi de</string>
     <string name="mobile_settings_transfer_saved">Ayarlar kaydedildi</string>
-    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. Fusion yeniden başlatılıyor.</string>
+    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. AsarTube yeniden başlatılıyor.</string>
     <string name="mobile_settings_transfer_failed">Ayar dosyası kaydedilemedi</string>
-    <string name="mobile_settings_transfer_not_settings">Bu bir Fusion ayar dosyası değil</string>
+    <string name="mobile_settings_transfer_not_settings">Bu bir AsarTube ayar dosyası değil</string>
 
     <string name="mobile_settings_stable_volume">Sabit ses düzeyi</string>
     <string name="mobile_settings_stable_volume_summary">YouTube’un sıkıştırılmış sesiyle yüksek ve düşük sesler arasındaki farkı azaltır. Açacağınız sonraki videodan itibaren geçerlidir.</string>
@@ -609,7 +609,7 @@
     <string name="mobile_settings_audio_language_original">Orijinal</string>
     <string name="mobile_settings_audio_language_original_desc">Videonun orijinal dili</string>
     <string name="mobile_settings_audio_language_app">Uygulama dili</string>
-    <string name="mobile_settings_audio_language_app_desc">Fusion’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
+    <string name="mobile_settings_audio_language_app_desc">AsarTube’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
     <string name="mobile_settings_audio_language_system">Sistem dilleri</string>
     <string name="mobile_settings_audio_language_system_desc">Android’de tercih ettiğiniz diller, belirlediğiniz sırayla</string>
     <string name="mobile_settings_auto_dubs">Otomatik dublaj</string>
@@ -663,16 +663,16 @@
     <string name="mobile_settings_coffee_footer">Tamamen isteğe bağlı. GitHub’da vereceğiniz bir ⭐ da bir o kadar değerli ❤️</string>
 
     <string name="mobile_settings_tv_title">TV’ye yükle</string>
-    <string name="mobile_settings_tv_summary">Fusion TV’yi bu telefondan Android TV’nize yükleyin</string>
+    <string name="mobile_settings_tv_summary">AsarTube TV’yi bu telefondan Android TV’nize yükleyin</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_code_title">Kodla</string>
-    <string name="mobile_settings_tv_code_steps">1. TV\'de Play Store\'dan (Fire TV: Appstore) AFTVnews\'in Downloader uygulamasını yükleyin.\n2. Downloader\'ı açın, yukarıdaki kodu yazın ve Go\'ya basın. Her zaman en yeni Fusion TV\'yi indirir.\n3. Yükle\'ye basın. İlk seferde TV, Downloader\'dan yüklemeye izin vermenizi ister: izni açın, geri dönün ve yeniden Yükle\'ye basın.\n4. Fusion TV\'yi açın. Kodla oturum açın veya bu adımı atlayın.</string>
+    <string name="mobile_settings_tv_code_steps">1. TV\'de Play Store\'dan (Fire TV: Appstore) AFTVnews\'in Downloader uygulamasını yükleyin.\n2. Downloader\'ı açın, yukarıdaki kodu yazın ve Go\'ya basın. Her zaman en yeni AsarTube TV\'yi indirir.\n3. Yükle\'ye basın. İlk seferde TV, Downloader\'dan yüklemeye izin vermenizi ister: izni açın, geri dönün ve yeniden Yükle\'ye basın.\n4. AsarTube TV\'yi açın. Kodla oturum açın veya bu adımı atlayın.</string>
     <string name="mobile_settings_tv_phone_title">Bu telefondan</string>
     <string name="mobile_settings_tv_code_hint">Kopyalamak için koda dokunun</string>
     <string name="mobile_settings_tv_code_copied">Kopyalandı! Şimdi Downloader\'a yazın</string>
     <string name="mobile_settings_tv_code_progress">Her adımı işaretleyin: %2$d adımdan %1$d tanesi tamam</string>
-    <string name="mobile_settings_tv_code_all_done">Her şey hazır! Fusion TV\'nin tadını büyük ekranda çıkarın 🎉</string>
+    <string name="mobile_settings_tv_code_all_done">Her şey hazır! AsarTube TV\'nin tadını büyük ekranda çıkarın 🎉</string>
     <string name="mobile_settings_tv_step_done">Tamam</string>
     <string name="mobile_settings_tv_step_todo">Henüz değil</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -694,19 +694,19 @@
     <string name="mobile_settings_tv_ip">TV’nin IP adresi</string>
     <string name="mobile_settings_tv_ip_invalid">TV’nin IPv4 adresini girin. Örnek: %1$s</string>
     <string name="mobile_settings_tv_install">Yükle</string>
-    <string name="mobile_settings_tv_install_button">Fusion TV’yi yükle</string>
+    <string name="mobile_settings_tv_install_button">AsarTube TV’yi yükle</string>
     <string name="mobile_settings_tv_connecting">%1$s adresine bağlanılıyor… TV’nizde “Her zaman izin ver” kutusunu işaretleyip “İzin ver” seçeneğini seçin.</string>
-    <string name="mobile_settings_tv_finding_release">Fusion TV’nin en son sürümü aranıyor…</string>
-    <string name="mobile_settings_tv_downloading">Fusion TV %1$s indiriliyor… %%%2$s</string>
-    <string name="mobile_settings_tv_downloading_unknown">Fusion TV %1$s indiriliyor…</string>
+    <string name="mobile_settings_tv_finding_release">AsarTube TV’nin en son sürümü aranıyor…</string>
+    <string name="mobile_settings_tv_downloading">AsarTube TV %1$s indiriliyor… %%%2$s</string>
+    <string name="mobile_settings_tv_downloading_unknown">AsarTube TV %1$s indiriliyor…</string>
     <string name="mobile_settings_tv_installing">TV’nize yükleniyor…</string>
-    <string name="mobile_settings_tv_done">Tamamlandı! Fusion TV televizyonunuzda açıldı 🎉</string>
+    <string name="mobile_settings_tv_done">Tamamlandı! AsarTube TV televizyonunuzda açıldı 🎉</string>
     <string name="mobile_settings_tv_unreachable">TV’ye ulaşılamadı. Hata ayıklama açık mı (2. adım)? IP adresi doğru mu?</string>
     <string name="mobile_settings_tv_auth_failed">TV bu telefona izin vermedi. Yeniden deneyip TV’de “İzin ver” seçeneğini seçin.</string>
-    <string name="mobile_settings_tv_download_failed">Fusion TV indirilemedi. İnternet bağlantınızı kontrol edin.</string>
+    <string name="mobile_settings_tv_download_failed">AsarTube TV indirilemedi. İnternet bağlantınızı kontrol edin.</string>
     <string name="mobile_settings_tv_install_failed">TV yüklemeyi reddetti: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Bilinmeyen hata</string>
-    <string name="mobile_settings_tv_launch_failed">Fusion TV yüklendi. TV’nizdeki uygulamalardan açabilirsiniz.</string>
+    <string name="mobile_settings_tv_launch_failed">AsarTube TV yüklendi. TV’nizdeki uygulamalardan açabilirsiniz.</string>
     <string name="mobile_settings_tv_busy">Bir yükleme zaten sürüyor. Biraz bekleyin.</string>
     <string name="mobile_settings_tv_permission">TV’nizi bulmak ve ona bağlanmak için yerel ağ erişimine izin verin.</string>
     <string name="mobile_settings_tv_footer">İşiniz bittiğinde TV’de hata ayıklamayı kapatabilirsiniz.</string>
@@ -768,7 +768,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Varsayılan</string>
     <string name="mobile_settings_seek_preview_quality_same">Videoyla aynı</string>
     <string name="mobile_settings_background_play">Arka planda oynatma</string>
-    <string name="mobile_settings_background_play_summary">Fusion\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (Fusion Music şarkıları çalmaya devam eder)</string>
+    <string name="mobile_settings_background_play_summary">AsarTube\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (AsarTube Music şarkıları çalmaya devam eder)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Açık</string>
     <string name="mobile_settings_smart_offline_summary">Ana sayfa, Shorts, abonelikler veya oynatma listelerinden bir grubu bağlantısız izlemek için Wi-Fi ile kaydeder. Sonraki grup, ancak bu gruptaki her videoyu izlediğinizde veya sildiğinizde gelir.</string>
@@ -809,10 +809,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Kiraz çiçeği yaprakları kartların arkasından savrulur</string>
     <string name="mobile_settings_home_effect_stars">Yıldızlar</string>
     <string name="mobile_settings_home_effect_stars_desc">Parıldayan sakin bir yıldızlı gökyüzü</string>
-    <string name="mobile_settings_home_effect_note">Fusion ve Fusion Music\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada Fusion Music kapak parıltısı dinlenir.</string>
+    <string name="mobile_settings_home_effect_note">AsarTube ve AsarTube Music\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada AsarTube Music kapak parıltısı dinlenir.</string>
     <string name="mobile_settings_home_effect_glow_rest">Bir arka plan efekti açıkken kaydırma akıcı kalsın diye duraklatılır</string>
     <string name="mobile_settings_home_effect_home_only">Yalnızca Ana Sayfada</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca Fusion ve Fusion Music Ana Sayfasında göster, diğer sayfalarda değil</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca AsarTube ve AsarTube Music Ana Sayfasında göster, diğer sayfalarda değil</string>
     <string name="mobile_effects_hint">Arka plan efektlerini deneyin</string>
     <string name="mobile_settings_shorts_side_place">Yan düğmeler</string>
     <string name="mobile_settings_shorts_side_right">Sağ</string>

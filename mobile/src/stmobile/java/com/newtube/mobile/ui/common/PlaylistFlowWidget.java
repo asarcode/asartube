@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** Fusion Playlist / Watch Later widget (Flow-style quick access card). */
+/** AsarTube Playlist / Watch Later widget (Flow-style quick access card). */
 public class PlaylistFlowWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

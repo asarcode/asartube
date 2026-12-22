@@ -100,7 +100,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> load(true));
 
     private static final String EXTRA_HISTORY = "history";
-    private static final String EXTRA_FROM = "fusion:notif_from";
+    private static final String EXTRA_FROM = "asartube:notif_from";
     /** The history page: MeeTube's own new-upload notifications of the last day (NotifyHistory). */
     private boolean mHistory;
 

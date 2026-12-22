@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- MeeTube branding: override SmartTube's app_name for the mobile flavor only -->
-    <string name="app_name" translatable="false">Fusion</string>
+    <string name="app_name" translatable="false">AsarTube</string>
     <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_audio_only">Audio only</string>
-    <string name="mobile_player_open_meetune">Open in Fusion Music</string>
+    <string name="mobile_player_open_meetune">Open in AsarTube Music</string>
     <string name="mobile_player_audio_off">Video on</string>
     <string name="mobile_player_play">Play</string>
     <string name="mobile_player_pause">Pause</string>
@@ -28,7 +28,7 @@
     <string name="mobile_voice_language_auto_found">Detect automatically (%1$s)</string>
     <string name="mobile_voice_volume">Translation volume</string>
     <string name="mobile_voice_original_volume">Original volume</string>
-    <string name="mobile_voice_note">Voices by Yandex. Fusion talks to the same service the Yandex Browser uses (through the open source vot.js), so it can stop working if Yandex changes it. The video\'s address and sound go to Yandex.</string>
+    <string name="mobile_voice_note">Voices by Yandex. AsarTube talks to the same service the Yandex Browser uses (through the open source vot.js), so it can stop working if Yandex changes it. The video\'s address and sound go to Yandex.</string>
     <string name="mobile_voice_status_off">Off</string>
     <string name="mobile_voice_status_asking">Asking Yandex…</string>
     <string name="mobile_voice_status_sending">Sending the video\'s sound to Yandex, %1$d%%</string>
@@ -196,10 +196,10 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Comments</string>
     <string name="mobile_settings_card_style">Card style</string>
-    <string name="mobile_you_support">Support Fusion</string>
+    <string name="mobile_you_support">Support AsarTube</string>
     <string name="mobile_card_style_plain">Minimal</string>
     <string name="mobile_card_style_plain_desc">Faint glass on black with a glass edge, no accent</string>
-    <string name="mobile_card_style_minimal">Fusion minimal</string>
+    <string name="mobile_card_style_minimal">AsarTube minimal</string>
     <string name="mobile_card_style_minimal_desc">A soft accent glow in the top right, the edge warming at the bottom right</string>
     <string name="mobile_card_style_ember">Corner ember</string>
     <string name="mobile_card_style_ember_desc">Almost black, with one accent light pooled in the bottom right</string>
@@ -429,7 +429,7 @@
     <string name="mobile_signin_step1_caption">Google\'s sign-in page opens right here.</string>
     <string name="mobile_signin_step2_title">Choose your account and allow access</string>
     <string name="mobile_signin_step2_caption">The page may mention a TV, that\'s normal. This one sign-in also covers live chat, posts and comments.</string>
-    <string name="mobile_signin_step3_title">Come back to Fusion</string>
+    <string name="mobile_signin_step3_title">Come back to AsarTube</string>
     <string name="mobile_signin_step3_caption">Sign-in finishes by itself \u2014 nothing else to do.</string>
     <string name="mobile_signin_code_label">Google will show this code \u2014 check it matches:</string>
     <string name="mobile_signin_copy_hint">Tap the code to copy it</string>
@@ -452,7 +452,7 @@
     <string name="mobile_accounts_sign_in_again">Sign in again to use it everywhere</string>
     <string name="mobile_accounts_sign_in_first">Sign in to %1$s first</string>
     <string name="mobile_accounts_sign_in_again_title">Sign in again</string>
-    <string name="mobile_accounts_sign_in_again_why">For a better experience, Fusion now has one sign-in instead of two. Sign in again once, and comments, live chat and Fusion Music use your account too.</string>
+    <string name="mobile_accounts_sign_in_again_why">For a better experience, AsarTube now has one sign-in instead of two. Sign in again once, and comments, live chat and AsarTube Music use your account too.</string>
     <string name="mobile_accounts_sign_in_again_button">Sign in</string>
     <string name="mobile_accounts_close_in">Close (%1$d)</string>
     <string name="mobile_accounts_sign_out_title">Sign out?</string>
@@ -473,7 +473,7 @@
     <string name="mobile_empty_generic">Nothing to show here yet</string>
     <string name="mobile_empty_subscriptions">Videos from channels you subscribe to show up here</string>
     <string name="mobile_empty_home_history_off">YouTube shows no Home feed while watch history is off for your account. Turn it on in YouTube history settings, watch a few videos, then pull to refresh.</string>
-    <string name="mobile_empty_my_videos">Your public uploads show up here. YouTube keeps private and unlisted videos out of the TV sign-in Fusion uses.</string>
+    <string name="mobile_empty_my_videos">Your public uploads show up here. YouTube keeps private and unlisted videos out of the TV sign-in AsarTube uses.</string>
     <!-- Same empty state, but the device has no working network: say so instead of blaming the feed. -->
     <string name="mobile_empty_no_connection">No connection. Check your network and try again.</string>
     <!-- Channel / uploads / playlist pages (MobileChannel*Activity): the first page failed with a
@@ -550,7 +550,7 @@
     <!-- Cast-device row: the default mode's promise, nothing else. -->
     <string name="mobile_cast_subtitle_no_ads">Quality controls on your phone</string>
     <!-- Lounge-only row (saved screen / DIAL TV): plain statement of what will play. -->
-    <string name="mobile_cast_subtitle_youtube_app">YouTube or Fusion TV / SmartTube TV on the TV</string>
+    <string name="mobile_cast_subtitle_youtube_app">YouTube or AsarTube TV / SmartTube TV on the TV</string>
     <!-- Chooser header for a Cast device offering both modes; tapping it goes back to the list. -->
     <string name="mobile_cast_chooser_title">Cast to %1$s</string>
     <!-- Chooser option 1 (default, listed first): Route A. Subtitle carries the one real cost. -->
@@ -562,28 +562,28 @@
     <!-- mdx shim in flight: launching the TV's YouTube app and reading its Lounge screenId. -->
     <string name="mobile_cast_connecting_youtube_app">Connecting to the YouTube app on the TV…</string>
     <!-- Route A load refusals: the session stays up, only this video can't be direct-cast. -->
-    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or Fusion TV / SmartTube TV on the TV</string>
+    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or AsarTube TV / SmartTube TV on the TV</string>
     <string name="mobile_cast_direct_incompatible">This video can\'t be direct-cast (no format the TV can play)</string>
     <string name="mobile_cast_direct_load_failed">Couldn\'t prepare this video for direct cast</string>
     <string name="mobile_cast_direct_no_wifi">Direct cast needs the phone and TV on the same Wi-Fi</string>
     <string name="mobile_cast_link_code">Link with TV code</string>
     <string name="mobile_cast_car">Car</string>
-    <string name="mobile_cast_car_subtitle">Fusion Music carries on in the car</string>
+    <string name="mobile_cast_car_subtitle">AsarTube Music carries on in the car</string>
     <string name="mobile_cast_car_playing">Playing in the car</string>
-    <string name="mobile_cast_link_code_subtitle">Works with YouTube and Fusion TV / SmartTube TV</string>
+    <string name="mobile_cast_link_code_subtitle">Works with YouTube and AsarTube TV / SmartTube TV</string>
     <string name="mobile_cast_code_hint">12-digit code</string>
     <string name="mobile_cast_code_title">Link TV</string>
     <string name="mobile_cast_code_app_label">TV app</string>
     <string name="mobile_cast_code_choose_app">Choose the app open on your TV.</string>
-    <string name="mobile_cast_code_open_smarttube">In Fusion TV / SmartTube TV on your TV, open:</string>
+    <string name="mobile_cast_code_open_smarttube">In AsarTube TV / SmartTube TV on your TV, open:</string>
     <string name="mobile_cast_code_open_youtube">In YouTube on your TV, open:</string>
     <string name="mobile_cast_code_find">Find the code in either TV app:</string>
     <string name="mobile_cast_code_youtube" translatable="false">YouTube</string>
     <string name="mobile_cast_code_youtube_path">Settings → Link with TV code</string>
-    <string name="mobile_cast_code_smarttube" translatable="false">Fusion TV / SmartTube TV</string>
+    <string name="mobile_cast_code_smarttube" translatable="false">AsarTube TV / SmartTube TV</string>
     <string name="mobile_cast_code_smarttube_path">Settings → Remote control</string>
     <string name="mobile_cast_code_helper">Dashes and spaces are okay</string>
-    <string name="mobile_cast_code_smarttube_benefit">Tip: with Fusion TV / SmartTube TV you get quality and subtitle controls on the TV.</string>
+    <string name="mobile_cast_code_smarttube_benefit">Tip: with AsarTube TV / SmartTube TV you get quality and subtitle controls on the TV.</string>
     <string name="mobile_cast_code_positive">Link</string>
     <string name="mobile_cast_code_invalid">The code should have 12 digits</string>
     <string name="mobile_cast_pairing">Linking with the TV…</string>
@@ -599,20 +599,20 @@
     <string name="mobile_cast_channel_desc">Controls for the TV casting session</string>
     <!-- Volume-key routing while a session is connected: lightweight toast indicator. -->
     <string name="mobile_cast_fallback_switching">Trying YouTube on the TV…</string>
-    <string name="mobile_cast_trying_smarttube">Trying Fusion TV / SmartTube TV on the TV…</string>
+    <string name="mobile_cast_trying_smarttube">Trying AsarTube TV / SmartTube TV on the TV…</string>
     <string name="mobile_cast_trying_direct">Trying direct cast…</string>
     <string name="mobile_cast_trying_saved">Trying the saved TV app…</string>
     <string name="mobile_cast_checking_ad_free">Checking the TV…</string>
-    <string name="mobile_cast_smarttube_title">Fusion TV / SmartTube TV</string>
-    <string name="mobile_cast_smarttube_subtitle">Fusion TV / SmartTube TV · your phone can leave</string>
+    <string name="mobile_cast_smarttube_title">AsarTube TV / SmartTube TV</string>
+    <string name="mobile_cast_smarttube_subtitle">AsarTube TV / SmartTube TV · your phone can leave</string>
     <string name="mobile_cast_youtube_title">YouTube</string>
     <string name="mobile_cast_youtube_subtitle">YouTube · fallback</string>
     <string name="mobile_cast_unknown_title">Saved TV app</string>
     <string name="mobile_cast_unknown_subtitle">TV app not identified · choose ⋮ to set it</string>
     <string name="mobile_cast_identify_app">Which TV app is this code from?</string>
-    <string name="mobile_cast_onboarding_title">Fusion TV / SmartTube TV on your TV?</string>
-    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in Fusion TV / SmartTube TV.</string>
-    <string name="mobile_cast_pair_smarttube">Pair Fusion TV / SmartTube TV</string>
+    <string name="mobile_cast_onboarding_title">AsarTube TV / SmartTube TV on your TV?</string>
+    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in AsarTube TV / SmartTube TV.</string>
+    <string name="mobile_cast_pair_smarttube">Pair AsarTube TV / SmartTube TV</string>
     <string name="mobile_cast_receiver_no_playback">The TV app did not start playback</string>
     <string name="mobile_cast_switching_tv_app">Opening YouTube controls on the TV…</string>
     <string name="mobile_cast_choose_method">Choose casting method</string>
@@ -628,7 +628,7 @@
     <string name="mobile_cast_subtitles_sent">Subtitle selection sent to the TV</string>
     <string name="mobile_cast_subtitles_failed">Couldn\'t change subtitles on this receiver</string>
     <string name="mobile_cast_switch_subtitles_title">Use the TV app for subtitles?</string>
-    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired Fusion TV / SmartTube TV first, then YouTube.</string>
+    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired AsarTube TV / SmartTube TV first, then YouTube.</string>
     <string name="mobile_cast_switch_subtitles_positive">Switch</string>
     <string name="mobile_cast_tv_volume_label">TV volume</string>
 
@@ -682,8 +682,8 @@
     <string name="mobile_download_folder">Download folder</string>
     <string name="mobile_download_folder_video">Video folder</string>
     <string name="mobile_download_folder_audio">Music folder</string>
-    <string name="mobile_download_folder_default_video" translatable="false">Movies/Fusion</string>
-    <string name="mobile_download_folder_default_audio" translatable="false">Music/Fusion</string>
+    <string name="mobile_download_folder_default_video" translatable="false">Movies/AsarTube</string>
+    <string name="mobile_download_folder_default_audio" translatable="false">Music/AsarTube</string>
     <string name="mobile_download_folder_title">Saving to: %1$s</string>
     <string name="mobile_download_folder_internal">Internal storage</string>
     <string name="mobile_download_folder_choose">Choose a folder</string>
@@ -714,13 +714,13 @@
     <!-- NEWTUBE(update-flow): the update sheet (Settings > About > Check for updates, the You tab's
          update row) and the notices around it. -->
     <string name="mobile_update_checking">Checking for updates…</string>
-    <string name="mobile_update_up_to_date">Fusion is up to date</string>
+    <string name="mobile_update_up_to_date">AsarTube is up to date</string>
     <string name="mobile_update_version">Version %1$s</string>
     <string name="mobile_update_check_failed_title">Couldn\'t check for updates</string>
     <string name="mobile_update_check_failed_body">Check your connection and try again.</string>
     <string name="mobile_update_available_title">Update available</string>
-    <string name="mobile_update_app_version">Fusion %1$s</string>
-    <string name="mobile_update_app_version_size">Fusion %1$s · %2$s</string>
+    <string name="mobile_update_app_version">AsarTube %1$s</string>
+    <string name="mobile_update_app_version_size">AsarTube %1$s · %2$s</string>
     <string name="mobile_update_metered">You\'re on mobile data.</string>
     <string name="mobile_update_whats_new_in">What\'s new in %1$s</string>
     <string name="mobile_update_release_notes">Full release notes</string>
@@ -734,26 +734,26 @@
     <string name="mobile_update_progress">%1$s of %2$s</string>
     <string name="mobile_update_cancel">Cancel</string>
     <string name="mobile_update_download_failed_title">The download didn\'t finish</string>
-    <string name="mobile_update_download_failed_body">Try again, or get Fusion %1$s from GitHub.</string>
+    <string name="mobile_update_download_failed_body">Try again, or get AsarTube %1$s from GitHub.</string>
     <string name="mobile_update_install_failed_title">Couldn\'t open the installer</string>
     <string name="mobile_update_github">Open GitHub</string>
     <string name="mobile_update_try_again">Try again</string>
     <string name="mobile_update_ready_title">Ready to install</string>
     <string name="mobile_update_install">Install</string>
-    <string name="mobile_update_permission_title">Allow Fusion to install updates</string>
+    <string name="mobile_update_permission_title">Allow AsarTube to install updates</string>
     <string name="mobile_update_permission_body">Android asks this once. On the next screen, turn on “Allow from this source”, then come back: the update installs right away.</string>
     <string name="mobile_update_open_settings">Open settings</string>
     <string name="mobile_update_not_now">Not now</string>
     <string name="mobile_update_done">Done</string>
     <string name="mobile_update_whats_new">What\'s new</string>
-    <string name="mobile_update_updated">Updated to Fusion %1$s</string>
+    <string name="mobile_update_updated">Updated to AsarTube %1$s</string>
     <string name="mobile_update_downloaded">Update downloaded</string>
     <string name="mobile_update_row_available">Update available</string>
     <string name="mobile_update_row_downloading">Downloading update</string>
-    <string name="mobile_update_row_downloading_percent">Fusion %1$s · %2$d%%</string>
+    <string name="mobile_update_row_downloading_percent">AsarTube %1$s · %2$d%%</string>
     <string name="mobile_update_row_ready">Update ready to install</string>
     <string name="mobile_update_channel_name">App updates</string>
-    <string name="mobile_update_channel_desc">Downloading a Fusion update</string>
+    <string name="mobile_update_channel_desc">Downloading a AsarTube update</string>
     <string name="mobile_new_uploads_channel">New uploads</string>
     <string name="mobile_new_uploads_channel_desc">New videos from the channels you subscribe to</string>
     <plurals name="mobile_new_uploads_summary">
@@ -770,10 +770,10 @@
     <string name="mobile_channel_bell_on_master_off">New-upload notifications are off in Settings</string>
     <string name="mobile_channel_bell_turn_on">Turn on</string>
     <string name="mobile_update_notify_channel">New versions</string>
-    <string name="mobile_update_notify_channel_desc">When a new Fusion version is out</string>
+    <string name="mobile_update_notify_channel_desc">When a new AsarTube version is out</string>
     <string name="mobile_update_notify_title">New update available ✨</string>
-    <string name="mobile_update_notify_text">Fusion %1$s is here. Tap to see what\'s new</string>
-    <string name="mobile_update_notify_love">Built with love and a few sleepless nights. If Fusion makes your day a little better, a coffee ☕ keeps it going. No pressure ❤️</string>
+    <string name="mobile_update_notify_text">AsarTube %1$s is here. Tap to see what\'s new</string>
+    <string name="mobile_update_notify_love">Built with love and a few sleepless nights. If AsarTube makes your day a little better, a coffee ☕ keeps it going. No pressure ❤️</string>
     <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Theme</string>
     <string name="mobile_theme_system">System default</string>
@@ -782,12 +782,12 @@
 
     <!-- NEWTUBE(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
          or counter. Never "ad-free" wording. -->
-    <string name="mobile_about_star">Star Fusion on GitHub</string>
+    <string name="mobile_about_star">Star AsarTube on GitHub</string>
     <string name="mobile_about_star_desc">Free and open source. A star helps others find it</string>
-    <string name="mobile_about_share">Share Fusion</string>
+    <string name="mobile_about_share">Share AsarTube</string>
     <string name="mobile_about_share_desc">Send the link to someone who\'d like it</string>
-    <string name="mobile_about_share_text">Fusion — a YouTube client for phones, built on SmartTube: %1$s</string>
-    <string name="mobile_about_repo_url" translatable="false">https://github.com/asarcode/fusion</string>
+    <string name="mobile_about_share_text">AsarTube — a YouTube client for phones, built on SmartTube: %1$s</string>
+    <string name="mobile_about_repo_url" translatable="false">https://github.com/asarcode/asartube</string>
     <!-- MEETUBE(about): the card at the top of About. -->
     <string name="mobile_about_dev_name" translatable="false">asarcode</string>
     <string name="mobile_about_dev_handle" translatable="false">github.com/asarcode</string>
@@ -796,12 +796,12 @@
     <string name="mobile_about_star_short">Star</string>
     <string name="mobile_about_share_short">Share</string>
     <string name="mobile_about_log_short">Send log</string>
-    <string name="mobile_report_heading">Report to Fusion</string>
+    <string name="mobile_report_heading">Report to AsarTube</string>
     <string name="mobile_report_bug">Bug</string>
     <string name="mobile_report_idea">Idea</string>
     <string name="mobile_report_title">Title (optional)</string>
     <string name="mobile_report_what_happened">What happened?</string>
-    <string name="mobile_report_what_idea">What would you like Fusion to do?</string>
+    <string name="mobile_report_what_idea">What would you like AsarTube to do?</string>
     <string name="mobile_report_video">Video link (optional)</string>
     <string name="mobile_report_how_use">How would you use it? (optional)</string>
     <string name="mobile_report_phone">Include phone details</string>
@@ -814,36 +814,36 @@
     <string name="mobile_report_copied">Report copied</string>
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
     <string name="mobile_about_creator">Creator</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> fusion --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
+    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> asartube --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
     <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
     <string name="mobile_stats_today">Today</string>
-    <string name="mobile_stats_hero_label">in Fusion today</string>
+    <string name="mobile_stats_hero_label">in AsarTube today</string>
     <string name="mobile_stats_videos">Videos</string>
     <string name="mobile_stats_week_title">Last 7 days · %1$s</string>
     <string name="mobile_stats_tap">Tap a bar to see that day</string>
     <string name="mobile_stats_avg">Daily average</string>
     <string name="mobile_stats_watched">Watched</string>
-    <string name="mobile_stats_day">%1$s: %2$s in Fusion, %3$s watched, %4$s videos</string>
+    <string name="mobile_stats_day">%1$s: %2$s in AsarTube, %3$s watched, %4$s videos</string>
     <string name="mobile_stats_storage_header">Your stats</string>
     <string name="mobile_stats_delete">Delete my stats</string>
     <string name="mobile_stats_delete_confirm">Delete your stats?</string>
     <string name="mobile_stats_delete_body">Time spent, watch time and videos counted, for every day. They start again from zero.</string>
-    <string name="mobile_stats_private">Your stats (time in Fusion, watch time, videos started) are kept only on this phone. They are never uploaded or shared: no data leaves your device.</string>
+    <string name="mobile_stats_private">Your stats (time in AsarTube, watch time, videos started) are kept only on this phone. They are never uploaded or shared: no data leaves your device.</string>
     <string name="mobile_stats_on_device">🔒 Only on this phone. Nothing leaves your device.</string>
     <plurals name="mobile_stats_delete_summary">
         <item quantity="one">%d day kept on this phone</item>
         <item quantity="other">%d days kept on this phone</item>
     </plurals>
     <string name="mobile_about_tv_badge">NEW</string>
-    <string name="mobile_about_tv_title">Fusion TV is here 📺</string>
+    <string name="mobile_about_tv_title">AsarTube TV is here 📺</string>
     <string name="mobile_about_tv_text">Everything you love here, now on the big screen. A glass sidebar, Shorts that glow in their own cards, and sign in with a code. Your couch is calling.</string>
     <string name="mobile_about_tv_button">Install on my TV</string>
     <string name="mobile_about_tv_repo">⭐ Star it on GitHub, or download the APK yourself</string>
-    <string name="mobile_about_tv_repo_url" translatable="false">github.com/asarcode/fusion</string>
-    <string name="mobile_about_tv_shot">Fusion TV’s Home on a TV</string>
+    <string name="mobile_about_tv_repo_url" translatable="false">github.com/asarcode/asartube</string>
+    <string name="mobile_about_tv_shot">AsarTube TV’s Home on a TV</string>
     <string name="mobile_about_reporters">Issue reporters</string>
     <string name="mobile_about_reporters_summary">Thanks to all issue reporters</string>
-    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made Fusion better.</string>
+    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made AsarTube better.</string>
     <string name="mobile_about_reporters_loading">Loading from GitHub…</string>
     <string name="mobile_about_reporters_failed">Couldn\'t load the list from GitHub. Check your connection and open this page again.</string>
     <plurals name="mobile_about_reporters_count">
@@ -851,7 +851,7 @@
         <item quantity="other">%d issues</item>
     </plurals>
     <string name="mobile_about_contributors">Contributors</string>
-    <string name="mobile_about_contributors_summary">Who helped build Fusion, and what they did</string>
+    <string name="mobile_about_contributors_summary">Who helped build AsarTube, and what they did</string>
     <string name="mobile_about_contributors_code">Code and translations</string>
     <string name="mobile_about_contributors_built_on">Built on</string>
     <string name="mobile_about_credit_zh_tw">Traditional Chinese translation (#14)</string>
@@ -863,11 +863,11 @@
     <string name="mobile_about_credit_signin">Web account sign-in fix for regions YouTube refuses (#422)</string>
     <string name="mobile_about_credit_storage">Smaller caches on phones low on storage or memory (#434)</string>
     <string name="mobile_about_credit_icons">Red CRT, Chrome Play, Pixel Play, Starry Night and GTA VI app icons (#193)</string>
-    <string name="mobile_about_credit_smarttube">SmartTube: the player and the YouTube backend Fusion runs on</string>
-    <string name="mobile_about_credit_newtube">Fusion: the phone app Fusion grew from</string>
+    <string name="mobile_about_credit_smarttube">SmartTube: the player and the YouTube backend AsarTube runs on</string>
+    <string name="mobile_about_credit_newtube">AsarTube: the phone app AsarTube grew from</string>
     <string name="mobile_about_credit_backdrop">Backdrop: the liquid glass lens on the bars</string>
     <string name="mobile_about_credit_autoeq">AutoEq: the headphone correction profiles</string>
-    <string name="mobile_about_site_url" translatable="false">https://github.com/asarcode/fusion</string>
+    <string name="mobile_about_site_url" translatable="false">https://github.com/asarcode/asartube</string>
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>
     <string name="sabr_vod_stopped">Experimental SABR playback stopped. Tap play to retry, or disable SABR in Settings.</string>
@@ -946,18 +946,18 @@
     <string name="widget_play_pause">Play or pause</string>
     <string name="widget_next">Next</string>
     <string name="mobile_widget_quick_actions">Quick actions</string>
-    <string name="widget_quick_actions_desc">The fastest way to search and open Fusion</string>
-    <string name="widget_search_hint">Search Fusion</string>
+    <string name="widget_quick_actions_desc">The fastest way to search and open AsarTube</string>
+    <string name="widget_search_hint">Search AsarTube</string>
     <string name="widget_voice">Voice search</string>
     <string name="mobile_widget_find_music">Find music</string>
     <string name="mobile_widget_find_music_hint">Tap to hum or listen</string>
     <string name="widget_find_music_desc">Listen, hum, or whistle to find a playing song</string>
     <string name="mobile_settings_widgets">Widgets</string>
-    <string name="mobile_settings_widgets_summary">Add Find music, Quick actions, and Fusion Music widgets</string>
+    <string name="mobile_settings_widgets_summary">Add Find music, Quick actions, and AsarTube Music widgets</string>
     <string name="mobile_settings_widgets_hint">Tap any widget below to pin it to your home screen, or add it from your launcher\'s widget picker.</string>
     <string name="mobile_settings_widgets_pinned">Pin request sent to your home screen</string>
     <string name="mobile_settings_widgets_unsupported">Your launcher doesn\'t support one-tap pinning. Long-press your home screen and add it from Widgets.</string>
-    <string name="mobile_settings_widget_meetune_pill_desc">Compact glass bar for your Fusion Music queue</string>
+    <string name="mobile_settings_widget_meetune_pill_desc">Compact glass bar for your AsarTube Music queue</string>
     <string name="mobile_settings_widget_meetune_square_desc">Album art card for your home screen</string>
     <string name="widget_turntable_label">Turntable</string>
     <string name="widget_turntable_description">Your music as a sleek vinyl card</string>
@@ -986,7 +986,7 @@
     <string name="no_match_found">No match found</string>
     <string name="recognition_error">Recognition failed</string>
     <string name="try_again">Try again</string>
-    <string name="search_in_fusion">Search in Fusion</string>
+    <string name="search_in_fusion">Search in AsarTube</string>
     <string name="recognition_no_match_hint">No match. Try closer to the speaker.</string>
     <string name="recognition_history_empty">Recognized songs will appear here</string>
     <string name="recognition_clear_history">Clear history?</string>
@@ -1031,7 +1031,7 @@
     <string name="mobile_notifications_new_videos">New Videos</string>
     <string name="mobile_notifications_history_clear">Delete all</string>
     <string name="mobile_notifications_history_clear_confirm">Delete all notification history?</string>
-    <string name="mobile_notifications_history_empty">No missed notifications. New uploads Fusion notified you about stay here for a day.</string>
+    <string name="mobile_notifications_history_empty">No missed notifications. New uploads AsarTube notified you about stay here for a day.</string>
     <string name="mobile_notifications_history_deleted">Removed from history</string>
     <string name="mobile_mini_needs_keep_activities">The mini player needs Don\'t keep activities turned off in Developer options</string>
     <string name="mobile_search_no_voice">No voice input app on this phone. Install Google or another voice typing app to search by voice.</string>
