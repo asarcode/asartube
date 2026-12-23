@@ -873,6 +873,31 @@ public class MobilePlaybackActivity extends MobileActivity
     private int mShortsNavLit;
     /** Opened from Browse and not yet in Shorts mode: the bar is up from the first frame all the same. */
     private boolean mShortsOpening;
+    /** Paused Shorts player kept alive when the user switches to Home/another tab so returning is instant. */
+    private static java.lang.ref.WeakReference<MobilePlaybackActivity> sPausedShorts;
+    private boolean mPausedByNavSwitch;
+
+    /** Bring a paused Shorts activity straight back to the front (zero reload, zero jerk). */
+    public static boolean resumePausedShorts(android.content.Context context) {
+        MobilePlaybackActivity live = sPausedShorts != null ? sPausedShorts.get() : null;
+        if (live == null || live.isFinishing() || live.isDestroyed() || !live.isShortsMode()) {
+            sPausedShorts = null;
+            return false;
+        }
+        android.content.Intent intent = new android.content.Intent(context, MobilePlaybackActivity.class);
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        context.startActivity(intent);
+        if (context instanceof android.app.Activity) {
+            ((android.app.Activity) context).overridePendingTransition(0, 0);
+        }
+        return true;
+    }
+
+    /** Drop any kept-alive Shorts instance (e.g. on pull-to-refresh or playing another video). */
+    public static void clearPausedShorts() {
+        sPausedShorts = null;
+    }
 
     /**
      * MEETUBE(shorts slide): the short rises from the bottom of the screen (or sinks off it) while
@@ -883,26 +908,22 @@ public class MobilePlaybackActivity extends MobileActivity
     private void slideShort(boolean in, @Nullable Runnable done) {
         setBackdropAlpha(0);
         mVideoArea.animate().cancel();
-        float lift = 28 * getResources().getDisplayMetrics().density;
+        mVideoArea.setTranslationY(0f);
         mVideoArea.setScaleX(1f);
         mVideoArea.setScaleY(1f);
         if (in) {
             mVideoArea.setAlpha(0f);
-            mVideoArea.setTranslationY(lift);
         }
         mVideoArea.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         float fromAlpha = mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
-        float fromY = mVideoArea.getTranslationY();
-        float toY = in ? 0f : lift;
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        anim.setDuration(in ? 190 : 160);
+        anim.setDuration(in ? 160 : 140);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
             float f = (float) a.getAnimatedValue();
             mVideoArea.setAlpha(fromAlpha + (toAlpha - fromAlpha) * f);
-            mVideoArea.setTranslationY(fromY + (toY - fromY) * f);
             setBackdropAlpha(0);
         });
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
@@ -2891,6 +2912,23 @@ public class MobilePlaybackActivity extends MobileActivity
         // In the foreground again: auto-PiP behaves normally from here on.
         mSuppressAutoPip = false;
         mDismissDragActive = false;
+        if (mPausedByNavSwitch) {
+            mPausedByNavSwitch = false;
+            if (sPausedShorts != null && sPausedShorts.get() == this) {
+                sPausedShorts = null;
+            }
+            if (mVideoArea != null) {
+                mVideoArea.animate().cancel();
+                mVideoArea.setTranslationY(0f);
+                mVideoArea.setScaleX(1f);
+                mVideoArea.setScaleY(1f);
+                mVideoArea.setAlpha(1f);
+            }
+            setBackdropAlpha(255);
+            if (mExoPlayerController != null && !mUserPausedBeforeNavSwitch) {
+                mExoPlayerController.setPlayWhenReady(true);
+            }
+        }
         if (mPipEnterPending) {
             // NEWTUBE(menu-pip): resumed while a PiP entry is still pending (accepted, no mode
             // callback yet), so the entry was undone - an activity in PiP is paused, not resumed.
@@ -9292,6 +9330,8 @@ public class MobilePlaybackActivity extends MobileActivity
         mShortsNav = pill;
     }
 
+    private boolean mUserPausedBeforeNavSwitch;
+
     private void onShortsNavTab(View bar, int itemId, int shorts) {
         if (itemId == shorts) {
             return;
@@ -9299,6 +9339,23 @@ public class MobilePlaybackActivity extends MobileActivity
         com.newtube.mobile.ui.common.Haptics.nav(bar, 40, 255);
         if (itemId == com.newtube.mobile.ui.browse.MobileBrowseActivity.SEARCH_ITEM_ID) {
             com.liskovsoft.smartyoutubetv2.common.app.presenters.SearchPresenter.instance(this).startSearch(null); // a button, as on Browse
+            return;
+        }
+        if (isShortsMode() && !isFinishing() && !isDestroyed()) {
+            mUserPausedBeforeNavSwitch = mExoPlayerController != null && !mExoPlayerController.getPlayWhenReady();
+            if (mExoPlayerController != null) {
+                mExoPlayerController.setPlayWhenReady(false);
+            }
+            mSuppressAutoPip = true;
+            mPausedByNavSwitch = true;
+            sPausedShorts = new java.lang.ref.WeakReference<>(this);
+            com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsLeaveTo = itemId;
+            com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsClosed = true;
+            android.content.Intent browse = new android.content.Intent(this, com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
+            browse.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                    | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            startActivity(browse);
+            overridePendingTransition(0, 0);
             return;
         }
         com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsLeaveTo = itemId;

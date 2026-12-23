@@ -681,6 +681,7 @@ public class MobileBrowseActivity extends MobileActivity
         com.newtube.mobile.ui.common.RefreshFeedback.play(mContentSwipe);
         if (mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
             mLastPlayedShort = null;
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.clearPausedShorts();
         }
         if (isHomeChip(mCurrentSectionId) && mHomeChip == null) {
             rememberSeenHome();
@@ -2231,6 +2232,15 @@ public class MobileBrowseActivity extends MobileActivity
             mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
             return;
         }
+        if (com.newtube.mobile.ui.playback.MobilePlaybackActivity.resumePausedShorts(this)) {
+            mShortsLaunchPending = false;
+            mShortsLaunchPages = 0;
+            View loading = findViewById(R.id.mobile_shorts_loading);
+            if (loading != null) {
+                loading.setVisibility(View.GONE);
+            }
+            return;
+        }
         if (mLastPlayedShort != null && mLastPlayedShort.hasVideo()) {
             launchShort(mLastPlayedShort);
             return;
@@ -3485,6 +3495,7 @@ public class MobileBrowseActivity extends MobileActivity
             com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
                     mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
         }
+        com.newtube.mobile.ui.playback.MobilePlaybackActivity.clearPausedShorts();
         mPresenter.onVideoItemClicked(video);
         if (openingShort) {
             overridePendingTransition(0, R.anim.mobile_stay);
