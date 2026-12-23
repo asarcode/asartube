@@ -34,15 +34,17 @@
     return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  function applyReleaseData({ url, name, version, size, date, sha256, htmlUrl }) {
+  function applyReleaseData({ url, v7aUrl, name, version, size, date, sha256, htmlUrl }) {
     [$("nav-download-btn"), $("hero-download-btn"), $("card-download-btn")].forEach((btn) => {
       if (btn && url) btn.href = url;
     });
+    if ($("card-download-v7a-btn") && v7aUrl) $("card-download-v7a-btn").href = v7aUrl;
     if (htmlUrl && $("release-notes-link")) $("release-notes-link").href = htmlUrl;
     if (version) {
       if ($("meta-version")) $("meta-version").textContent = version.startsWith("v") ? version : `v${version}`;
       if ($("spec-version")) $("spec-version").textContent = version;
-      if ($("card-download-label")) $("card-download-label").textContent = `Download AsarTube ${version}`;
+      if ($("card-download-label")) $("card-download-label").textContent = `Download AsarTube ${version} (arm64)`;
+      if ($("card-download-v7a-label")) $("card-download-v7a-label").textContent = `Download v7a ${version}`;
       if ($("hero-download-label")) $("hero-download-label").textContent = `Download v${version} APK`;
     }
     if (name && $("spec-file")) $("spec-file").textContent = name;
@@ -63,8 +65,13 @@
       const apk =
         assets.find((a) => /arm64-v8a\.apk$/i.test(a.name)) ||
         assets.find((a) => /\.apk$/i.test(a.name));
+      const v7a = assets.find((a) => /armeabi-v7a\.apk$/i.test(a.name));
       if (!apk) {
-        applyReleaseData({ url: FALLBACK_APK, htmlUrl: release.html_url });
+        applyReleaseData({
+          url: FALLBACK_APK,
+          v7aUrl: v7a ? v7a.browser_download_url : "",
+          htmlUrl: release.html_url,
+        });
         return;
       }
       const version = extractVersion(apk.name, release.name, release.tag_name);
@@ -74,6 +81,7 @@
       }
       applyReleaseData({
         url: apk.browser_download_url,
+        v7aUrl: v7a ? v7a.browser_download_url : "",
         name: apk.name,
         version,
         size: formatBytes(apk.size),

@@ -300,12 +300,13 @@ final class ShortsOverlay {
 
         CountUp likes = new CountUp(mLikes);
         CountUp comments = new CountUp(mComments);
-        CountUp meta = new CountUp(mMeta);
+        if (mMeta != null) {
+            mMeta.setVisibility(View.GONE);
+        }
         mirror(watch.likeCount, text -> likes.show(isCount(text) ? text
                 : mLikes.getContext().getString(R.string.mobile_watch_like), currentId()));
         mirror(watch.commentsCount, text -> comments.show(isCount(text) ? text
                 : mComments.getContext().getString(R.string.mobile_comments_title), currentId()));
-        mirror(watch.meta, text -> meta.show(text, currentId()));
         mirror(watch.subscribeLabel, mSubscribe::setText);
     }
 

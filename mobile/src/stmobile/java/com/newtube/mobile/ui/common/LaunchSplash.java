@@ -67,7 +67,8 @@ public final class LaunchSplash {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.CENTER);
         backdrop.addView(logo, lp);
 
-        // Start visible at full opacity so the handoff from the system splash is seamless (no black flash or sudden pop).
+        // Start visible at full opacity and constant scale so the icon never grows or shrinks across
+        // the handoff from the Android 12+ splash into Home (pure smooth fade-out reveal).
         logo.setScaleX(1f);
         logo.setScaleY(1f);
         logo.setAlpha(1f);
@@ -75,13 +76,6 @@ public final class LaunchSplash {
         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
         decor.addView(backdrop, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        logo.animate()
-                .scaleX(1.06f)
-                .scaleY(1.06f)
-                .setDuration(POP_MS)
-                .setInterpolator(Motion.EMPHASIZED_DECELERATE)
-                .start();
 
         backdrop.animate()
                 .alpha(0f)

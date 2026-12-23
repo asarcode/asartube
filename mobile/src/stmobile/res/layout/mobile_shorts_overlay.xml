@@ -256,6 +256,7 @@
             android:shadowRadius="4"
             android:textColor="#CCFFFFFF"
             android:textSize="12sp"
+            android:visibility="gone"
             tools:text="1.2M views · 3 days ago" />
 
     </LinearLayout>

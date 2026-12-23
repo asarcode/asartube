@@ -676,6 +676,9 @@ public class MobileBrowseActivity extends MobileActivity
     /** A pull to refresh, or (issue #130) a tap on the tab you are on with its feed at the top. */
     private void refreshFeed() {
         com.newtube.mobile.ui.common.RefreshFeedback.play(mContentSwipe);
+        if (mCurrentSectionId == MediaGroup.TYPE_SHORTS) {
+            mLastPlayedShort = null;
+        }
         if (isHomeChip(mCurrentSectionId) && mHomeChip == null) {
             rememberSeenHome();
         }
@@ -2209,6 +2212,8 @@ public class MobileBrowseActivity extends MobileActivity
     private final Runnable mLaunchShortsLater = this::maybeLaunchShorts;
     /** MEETUBE(shorts): the tab to come back to when the Shorts player closes. */
     private int mLastNonShortsNavItem = MediaGroup.TYPE_HOME + ITEM_ID_OFFSET;
+    /** Remember the last Short played from the Shorts tab until the user pulls to refresh. */
+    private Video mLastPlayedShort;
 
     private void maybeLaunchShorts() {
         if (!mShortsLaunchPending || mCurrentSectionId != MediaGroup.TYPE_SHORTS || mYouShowing || mNavLensGliding
@@ -2221,6 +2226,10 @@ public class MobileBrowseActivity extends MobileActivity
         if (navGoneIn > 0) {
             mBottomNav.removeCallbacks(mLaunchShortsLater);
             mBottomNav.postDelayed(mLaunchShortsLater, navGoneIn);
+            return;
+        }
+        if (mLastPlayedShort != null && mLastPlayedShort.hasVideo()) {
+            launchShort(mLastPlayedShort);
             return;
         }
         if (!hasValidatedNetwork()) {
@@ -2273,6 +2282,9 @@ public class MobileBrowseActivity extends MobileActivity
     private void launchShort(Video video) {
         mShortsLaunchPending = false;
         mShortsLaunchPages = 0;
+        if (mCurrentSectionId == MediaGroup.TYPE_SHORTS && video != null && video.hasVideo()) {
+            mLastPlayedShort = video;
+        }
         // The player covers the tab now (its window is translucent, so this one keeps
         // drawing): a spinner left turning here redrew this window ~100 times a second
         // under every short, GPU time taken from the player's own swipes.

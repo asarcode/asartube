@@ -125,47 +125,64 @@ jobs:
         if: always()
         run: rm -f keystore.properties "$RUNNER_TEMP/asarcode.jks" "$RUNNER_TEMP/temp.jks"
 
-      - name: Package & Verify arm64-v8a APK
+      - name: Package & Verify APKs (arm64-v8a + armeabi-v7a)
         id: pkg
         run: |
           set -euo pipefail
           mkdir -p dist
-          src_apk="$(ls mobile/build/outputs/renamed_apks/stmobileRelease/*_arm64-v8a.apk | head -n 1)"
-          if [ -z "$src_apk" ] || [ ! -f "$src_apk" ]; then
+          src_arm64="$(ls mobile/build/outputs/renamed_apks/stmobileRelease/*_arm64-v8a.apk | head -n 1)"
+          src_v7a="$(ls mobile/build/outputs/renamed_apks/stmobileRelease/*_armeabi-v7a.apk | head -n 1)"
+          if [ -z "$src_arm64" ] || [ ! -f "$src_arm64" ]; then
             echo "::error::No arm64-v8a APK found in mobile/build/outputs/renamed_apks/stmobileRelease/"
             ls -la mobile/build/outputs/renamed_apks/stmobileRelease/ || true
             exit 1
           fi
-          base="$(basename "$src_apk")"
+          base="$(basename "$src_arm64")"
           version="$(printf '%s' "$base" | sed -E 's/^[^_]+_([^_]+)_arm64-v8a\.apk$/\1/')"
-          out_apk="dist/AsarTube_${version}_arm64-v8a.apk"
-          cp "$src_apk" "$out_apk"
+          out_arm64="dist/AsarTube_${version}_arm64-v8a.apk"
+          cp "$src_arm64" "$out_arm64"
+          out_v7a=""
+          if [ -n "$src_v7a" ] && [ -f "$src_v7a" ]; then
+            out_v7a="dist/AsarTube_${version}_armeabi-v7a.apk"
+            cp "$src_v7a" "$out_v7a"
+          else
+            echo "::warning::No armeabi-v7a APK found in mobile/build/outputs/renamed_apks/stmobileRelease/"
+          fi
           apksigner="$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | sort -V | tail -1)/apksigner"
-          "$apksigner" verify --print-certs "$out_apk"
+          "$apksigner" verify --print-certs "$out_arm64"
+          if [ -n "$out_v7a" ]; then
+            "$apksigner" verify --print-certs "$out_v7a"
+          fi
           (cd dist && sha256sum -- *.apk > SHA256SUMS && cat SHA256SUMS)
           version_code="$(grep -E '^\s*versionCode\s+[0-9]+' mobile/build.gradle | tail -n 1 | awk '{print $2}')"
-          apk_name="$(basename "$out_apk")"
+          apk_name="$(basename "$out_arm64")"
+          v7a_name="${out_v7a:+$(basename "$out_v7a")}"
           commit_msg="$(git log -1 --pretty=%s)"
-          python3 - "$version" "$version_code" "$apk_name" "$commit_msg" "$out_apk" <<'PY'
+          python3 - "$version" "$version_code" "$apk_name" "$v7a_name" "$commit_msg" "$out_arm64" "$out_v7a" <<'PY'
           import json, os, sys
-          version, code, apk, msg, path = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+          version, code, apk, v7a, msg, path, v7a_path = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7]
           url = f"https://github.com/asarcode/asartube/releases/download/latest/{apk}"
           size = os.path.getsize(path)
+          pkg = {
+              "downloadUrl": url,
+              "downloadUrlList": [url],
+              "downloadUrlList_arm64-v8a": [url],
+              "downloadSize": size,
+              "downloadSize_arm64-v8a": size
+          }
+          if v7a and v7a_path and os.path.isfile(v7a_path):
+              v7a_url = f"https://github.com/asarcode/asartube/releases/download/latest/{v7a}"
+              pkg["downloadUrlList_armeabi-v7a"] = [v7a_url]
+              pkg["downloadSize_armeabi-v7a"] = os.path.getsize(v7a_path)
           data = {
-              "package": {
-                  "downloadUrl": url,
-                  "downloadUrlList": [url],
-                  "downloadUrlList_arm64-v8a": [url],
-                  "downloadSize": size,
-                  "downloadSize_arm64-v8a": size
-              },
+              "package": pkg,
               version: {
                   "versionCode": code,
                   "changelog": [
                       msg,
-                      "Fixed in-app updater manifest (asartube.json)",
-                      "Smoother Liquid Glass rendering & reduced UI lag",
-                      "Smooth Shorts opening & Recap 2026 morph on Notifications"
+                      "Includes both arm64-v8a and armeabi-v7a APKs",
+                      "Fixed Shorts stretch, tab persistence & removed views/time overlay",
+                      "Fixed constant-size launch splash icon"
                   ]
               }
           }
@@ -176,7 +193,7 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_OUTPUT"
           echo "APK_NAME=$apk_name" >> "$GITHUB_OUTPUT"
 
-      - name: Upload arm64-v8a APK Artifact
+      - name: Upload APK Artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ${{ steps.pkg.outputs.APK_NAME }}
@@ -200,11 +217,11 @@ jobs:
             SIGN_NOTE="Signed with temporary CI key (add \`SIGNING_KEYSTORE_BASE64\`, \`SIGNING_KEYSTORE_PASSWORD\`, \`SIGNING_KEY_ALIAS\`, \`SIGNING_KEY_PASSWORD\` secrets in repo Settings to pin the permanent \`asarcode\` key)"
           fi
           NOTES="$(cat <<EOF
-          Automated **AsarTube** (\`asarcode.asartube.app\`) \`arm64-v8a\` release build from \`main\` (\`${SHA_SHORT}\`).
+          Automated **AsarTube** (\`asarcode.asartube.app\`) release build from \`main\` (\`${SHA_SHORT}\`).
 
           - **Version**: \`${VERSION}\`
           - **Package ID**: \`asarcode.asartube.app\`
-          - **ABI**: \`arm64-v8a\`
+          - **ABIs**: \`arm64-v8a\` & \`armeabi-v7a\` (32-bit)
           - **Signing**: ${SIGN_NOTE}
           - **Commit**: ${COMMIT_MSG}
           - **Run**: #${{ github.run_number }}
@@ -212,21 +229,20 @@ jobs:
           )"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            old_assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^(Fusion|AsarTube)_.*_arm64-v8a\.apk$|^fusion\.json$' || true)"
+            old_assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' | grep -E '^(Fusion|AsarTube)_.*_(arm64-v8a|armeabi-v7a)\.apk$|^fusion\.json$' || true)"
             for asset in $old_assets; do
               gh release delete-asset "$TAG" "$asset" --yes || true
             done
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" \
               --target main \
-              --title "AsarTube ${VERSION} (Draft · arm64-v8a)" \
+              --title "AsarTube ${VERSION} (arm64-v8a · armeabi-v7a)" \
               --notes "$NOTES" \
-              --draft=true \
+              --draft=false \
               --prerelease=false
           else
             gh release create "$TAG" dist/* \
               --target main \
-              --title "AsarTube ${VERSION} (Draft · arm64-v8a)" \
-              --notes "$NOTES" \
-              --draft
+              --title "AsarTube ${VERSION} (arm64-v8a · armeabi-v7a)" \
+              --notes "$NOTES"
           fi

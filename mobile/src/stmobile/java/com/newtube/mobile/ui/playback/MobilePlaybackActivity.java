@@ -7544,8 +7544,22 @@ public class MobilePlaybackActivity extends MobileActivity
             if (videoSize.width > 0 && videoSize.height > 0) {
                 mVideoAspect = videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height;
                 if (isShortsMode()) {
-                    if (mPlayerView != null && mPlayerView.getResizeMode() != androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT) {
-                        setResizeMode(androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT);
+                    if (mPlayerView != null) {
+                        if (mPlayerView.getResizeMode() != androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT) {
+                            setResizeMode(androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT);
+                        }
+                        android.view.ViewGroup frame = mPlayerView.getContentFrame();
+                        if (frame instanceof androidx.media3.ui.AspectRatioFrameLayout) {
+                            ((androidx.media3.ui.AspectRatioFrameLayout) frame).setAspectRatio(mVideoAspect);
+                        }
+                        if (frame != null) {
+                            frame.setScaleX(1f);
+                            frame.setScaleY(1f);
+                        }
+                    }
+                    if (mVideoTexture != null) {
+                        mVideoTexture.setScaleX(1f);
+                        mVideoTexture.setScaleY(1f);
                     }
                     updatePipActions();
                     return;
