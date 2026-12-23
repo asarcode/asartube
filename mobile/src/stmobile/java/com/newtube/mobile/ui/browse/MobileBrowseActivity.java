@@ -2181,6 +2181,16 @@ public class MobileBrowseActivity extends MobileActivity
         // loads the feed (spinner only) and opens its first unseen short; leaving the player comes
         // back to the tab you were on (onResume).
         boolean shorts = itemId == toMenuItemId(MediaGroup.TYPE_SHORTS);
+        if (shorts && com.newtube.mobile.ui.playback.MobilePlaybackActivity.resumePausedShorts(this)) {
+            mShortsLaunchPending = false;
+            mShortsLaunchPages = 0;
+            hideYouPanel();
+            View loading = findViewById(R.id.mobile_shorts_loading);
+            if (loading != null) {
+                loading.setVisibility(View.GONE);
+            }
+            return;
+        }
         mShortsLaunchPending = shorts;
         if (!shorts) {
             mLastNonShortsNavItem = itemId;
@@ -2248,6 +2258,12 @@ public class MobileBrowseActivity extends MobileActivity
         if (!hasValidatedNetwork()) {
             launchSavedShorts();
             return;
+        }
+        if (mCurrentVideos.isEmpty()) {
+            List<Video> prefetched = com.newtube.mobile.ui.common.ShortsFeedTail.peekPrefetchedVideos();
+            if (!prefetched.isEmpty()) {
+                mCurrentVideos.addAll(prefetched);
+            }
         }
         // Three pages of nothing new: play what there is rather than spin forever (the YT client's
         // last pass of its freshness filter does the same).

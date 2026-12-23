@@ -85,6 +85,26 @@ public final class ShortsFeedTail {
                 error -> MAIN.post(() -> sPrefetchStarted = false));
     }
 
+    /** Return already-prefetched Shorts videos for instant first-tap opening, or empty list. */
+    public static List<Video> peekPrefetchedVideos() {
+        MediaGroup group = sPrefetched;
+        if (group == null) {
+            return new ArrayList<>();
+        }
+        List<Video> videos = VideoGroup.from(group).getVideos();
+        if (videos == null) {
+            return new ArrayList<>();
+        }
+        List<Video> out = new ArrayList<>();
+        for (Video v : videos) {
+            if (v != null && v.hasVideo()) {
+                v.markShorts();
+                out.add(v);
+            }
+        }
+        return out;
+    }
+
     /** The queue just built (Playlist) is one this tail keeps extending. */
     public static void arm() {
         List<Video> queue = Playlist.instance().getAll();

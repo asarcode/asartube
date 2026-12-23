@@ -306,7 +306,7 @@ public final class AmbientGlow implements Runnable {
             return;
         }
         if (mPauseCheck != null && mPauseCheck.getAsBoolean()) {
-            mHost.postDelayed(this, Math.max(250L, INTERVAL_MS));
+            mHost.postDelayed(this, Math.max(600L, INTERVAL_MS));
             return;
         }
         boolean fill = mFillHost != null && mFillHost.isShown();
@@ -611,7 +611,9 @@ public final class AmbientGlow implements Runnable {
             if (mFadeIn != null) {
                 mFadeIn.cancel();
             }
-            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(FADE_MS);
+            long fadeMs = Math.max(FADE_MS, 700L);
+            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
+            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
@@ -704,7 +706,9 @@ public final class AmbientGlow implements Runnable {
             if (mFadeIn != null) {
                 mFadeIn.cancel();
             }
-            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(mPrevious == null ? FADE_MS / 2 : FADE_MS);
+            long fadeMs = Math.max(FADE_MS, 700L);
+            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
+            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
@@ -778,7 +782,9 @@ public final class AmbientGlow implements Runnable {
             if (mFadeIn != null) {
                 mFadeIn.cancel();
             }
-            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(mPrevious == null ? FADE_MS / 2 : FADE_MS);
+            long fadeMs = Math.max(FADE_MS, 700L);
+            mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
+            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
