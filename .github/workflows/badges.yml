@@ -30,7 +30,7 @@ jobs:
           downloads=$(gh api --paginate "repos/$REPO/releases?per_page=100" \
             --jq '[.[].assets[] | select(.name | endswith(".apk")) | .download_count] | add // 0' \
             | awk '{ s += $1 } END { print s + 0 }')
-          tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+          tag=$(gh api "repos/$REPO/releases/latest" --jq .tag_name 2>/dev/null || gh api "repos/$REPO/releases?per_page=10" --jq '[.[] | select(.draft | not)][0].tag_name // "latest"')
           echo "APK downloads: $downloads, latest: $tag"
           mkdir out && cd out
           short=$(awk -v n="$downloads" 'BEGIN { if (n >= 1e6) printf "%.1fM", n / 1e6; else if (n >= 1000) printf "%dk", n / 1000; else print n }')

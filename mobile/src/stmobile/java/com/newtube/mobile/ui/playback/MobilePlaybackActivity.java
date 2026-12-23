@@ -2082,7 +2082,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchSubscribe.setOnClickListener(v -> onSubscribeTapped());
         mWatchShare.setOnClickListener(v -> shareCurrentVideo(false));
         mWatchShare.setOnLongClickListener(v -> shareCurrentVideo(true)); // from this second (#68)
-        findViewById(R.id.mobile_watch_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
+        findViewById(R.id.mobile_watch_ask).setVisibility(View.GONE); // Gemini Ask removed in AsarTube
         // Save opens the same add/remove-from-playlist sheet as gear -> More -> Save to playlist.
         mWatchSave.setOnClickListener(v -> {
             if (!WatchActionFeedback.blockIfSignedOut(this, R.string.msg_sign_in_to_save)) {
@@ -2102,7 +2102,7 @@ public class MobilePlaybackActivity extends MobileActivity
         View playerShare = findViewById(R.id.mobile_player_share);
         playerShare.setOnClickListener(v -> shareCurrentVideo(false));
         playerShare.setOnLongClickListener(v -> shareCurrentVideo(true));
-        findViewById(R.id.mobile_player_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
+        findViewById(R.id.mobile_player_ask).setVisibility(View.GONE); // Gemini Ask removed in AsarTube
         mPlayerComments.setOnClickListener(v -> {
             if (isLandscape()) { // beside the video, YouTube's
                 hideControls();
@@ -6598,8 +6598,6 @@ public class MobilePlaybackActivity extends MobileActivity
             addGearRow(content, sheet, R.drawable.ic_player_transcript, R.string.mobile_transcript,
                     null, true, this::showTranscriptSheet);
         }
-        // MEETUBE(ask): Ask about this video, here for Shorts too (their ⋮ opens this sheet).
-        addGearRow(content, sheet, R.drawable.ic_watch_ask, R.string.mobile_ask_title, null, true, this::showAskSheet);
         // Speed: the native preset sheet; the exhaustive TV dialog nests behind its "More speeds".
         addGearRow(content, sheet, R.drawable.ic_player_speed, R.string.mobile_player_speed,
                 currentSpeedLabel(), true, this::showSpeedSheet);

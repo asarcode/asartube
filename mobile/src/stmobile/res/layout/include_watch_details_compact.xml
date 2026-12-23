@@ -304,7 +304,8 @@
                 <!-- MEETUBE(ask): Ask about this video (AskSheet). -->
                 <LinearLayout
                     android:id="@+id/mobile_watch_ask"
-                    style="@style/MobileWatchIconPill">
+                    style="@style/MobileWatchIconPill"
+                    android:visibility="gone">
 
                     <ImageView
                         android:layout_width="19dp"

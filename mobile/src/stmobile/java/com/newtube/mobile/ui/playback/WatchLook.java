@@ -81,7 +81,7 @@ public final class WatchLook {
     public static final String KEY_ORDER = "watch_button_order";
     /** Layout id names, in the layouts' own order; Like stands for its Like / Dislike pill. */
     public static final String[] WATCH_BUTTONS = {"mobile_watch_like", "mobile_watch_save", "mobile_watch_share",
-            "mobile_watch_ask", "mobile_watch_music", "mobile_watch_download"};
+            "mobile_watch_music", "mobile_watch_download"};
 
     public static java.util.List<String> watchOrder(Context context) {
         return order(context, KEY_ORDER, WATCH_BUTTONS);

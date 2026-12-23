@@ -600,7 +600,8 @@
                         android:id="@+id/mobile_player_ask"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_ask"
-                        android:src="@drawable/ic_watch_ask" />
+                        android:src="@drawable/ic_watch_ask"
+                        android:visibility="gone" />
 
                 </LinearLayout>
 

@@ -1209,11 +1209,6 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_web_home_summary),
                 () -> webHome(context), on -> setWebHome(context, on)).needsRestart());
 
-        // MEETUBE(ask): the key Ask about this video sends to Gemini.
-        rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_gemini_key),
-                () -> context.getString(com.newtube.mobile.ui.playback.AskSheet.key(context).isEmpty()
-                        ? R.string.mobile_settings_gemini_key_unset : R.string.mobile_settings_gemini_key_set),
-                PlayerPages::editGeminiKey));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shake_report),
                 context.getString(R.string.mobile_settings_shake_report_summary),
                 () -> com.newtube.mobile.ui.common.ShakeReport.isOn(context),
