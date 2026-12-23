@@ -4423,7 +4423,7 @@ public class MobilePlaybackActivity extends MobileActivity
      * page lays out again.
      */
     private void setInlineAspect(float aspect) {
-        if (aspect <= 0f || Math.abs(aspect - mInlineAspect) < 0.01f) {
+        if (isShortsMode() || aspect <= 0f || Math.abs(aspect - mInlineAspect) < 0.01f) {
             return;
         }
         mInlineAspect = aspect;
@@ -7544,7 +7544,11 @@ public class MobilePlaybackActivity extends MobileActivity
             if (videoSize.width > 0 && videoSize.height > 0) {
                 mVideoAspect = videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height;
                 if (isShortsMode()) {
-                    setResizeMode(PlayerData.instance(MobilePlaybackActivity.this).getResizeMode()); // fill or whole, by shape
+                    if (mPlayerView != null && mPlayerView.getResizeMode() != androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT) {
+                        setResizeMode(androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT);
+                    }
+                    updatePipActions();
+                    return;
                 }
                 applyControlsInsets();
                 updatePipActions(); // a new shape reshapes the PiP window
@@ -7556,7 +7560,9 @@ public class MobilePlaybackActivity extends MobileActivity
         public void onTracksChanged(androidx.media3.common.Tracks tracks) {
             // MEETUBE(issue #13): the new video's shape before its first frame, so the box is
             // ready when the picture arrives instead of jumping under it.
-            setInlineAspect(tracksAspect(tracks));
+            if (!isShortsMode()) {
+                setInlineAspect(tracksAspect(tracks));
+            }
             mHdrTrack = isSurfaceViewTrack(tracks);
             updateHdrOutput();
             updateAudioTrackPill(); // a dubbed video's tracks are known now
@@ -15870,10 +15876,12 @@ public class MobilePlaybackActivity extends MobileActivity
             // to a band of its middle in the third above its comments (#27).
             mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
         }
-        if (mPlayerView != null) {
+        if (mPlayerView != null && mPlayerView.getResizeMode() != mode) {
             mPlayerView.setResizeMode(mode);
+            applyControlsInsets(); // fill/zoom: the controls span the width (controlsStrip)
+        } else if (!isShortsMode()) {
+            applyControlsInsets();
         }
-        applyControlsInsets(); // fill/zoom: the controls span the width (controlsStrip)
     }
 
     /**

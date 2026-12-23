@@ -61,7 +61,9 @@ public final class LaunchSplash {
         ImageView logo = new ImageView(activity);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         logo.setImageResource(R.drawable.ic_flow_launcher_fg);
-        int size = Math.round(168 * dp);
+        // Match Android 12+ system splash icon canvas (288dp, no background) so the A logo stays the
+        // exact same pixel size across the handoff instead of shrinking at the end.
+        int size = Math.round(288 * dp);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, Gravity.CENTER);
         backdrop.addView(logo, lp);
 
@@ -75,8 +77,8 @@ public final class LaunchSplash {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         logo.animate()
-                .scaleX(1.08f)
-                .scaleY(1.08f)
+                .scaleX(1.06f)
+                .scaleY(1.06f)
                 .setDuration(POP_MS)
                 .setInterpolator(Motion.EMPHASIZED_DECELERATE)
                 .start();
