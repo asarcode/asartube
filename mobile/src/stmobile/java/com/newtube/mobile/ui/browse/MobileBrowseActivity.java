@@ -449,6 +449,9 @@ public class MobileBrowseActivity extends MobileActivity
         underBars(findViewById(R.id.mobile_top_glass), PAD, KEEP); // MEETUBE(edge to edge): the pills sit below the status bar
         underBars(findViewById(R.id.mobile_you_top_fade), GROW, KEEP);
         com.newtube.mobile.ui.common.LaunchSplash.play(this);
+        // Silently preload first Shorts feed + portrait thumbnails after Home finishes rendering.
+        getWindow().getDecorView().postDelayed(
+                () -> com.newtube.mobile.ui.common.ShortsFeedTail.preloadFeed(this), 1500);
         MediaServiceManager.instance().addAccountListener(mAccountListener);
         PhoneSubs.listener = mPhoneSubsListener;
 
@@ -3474,7 +3477,18 @@ public class MobileBrowseActivity extends MobileActivity
         // -> PlaybackPresenter.openVideo() -> ViewManager.startView(PlaybackView.class) for plain
         // videos (now mapped to MobilePlaybackActivity - see MobileMainApplication); channel/
         // playlist items are routed elsewhere by the same presenter, which is fine here too.
+        boolean openingShort = video != null && video.hasVideo()
+                && (shelf != null || video.belongsToShorts() || ShortsFilter.isShort(video));
+        if (openingShort) {
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn =
+                    android.os.SystemClock.uptimeMillis();
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
+                    mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
+        }
         mPresenter.onVideoItemClicked(video);
+        if (openingShort) {
+            overridePendingTransition(0, R.anim.mobile_stay);
+        }
     }
 
     /**

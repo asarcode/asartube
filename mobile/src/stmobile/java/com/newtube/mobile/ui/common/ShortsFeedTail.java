@@ -36,10 +36,53 @@ public final class ShortsFeedTail {
     /** The feed page the next one continues, null before the first. */
     @Nullable
     private static MediaGroup sPage;
+    @Nullable
+    private static MediaGroup sPrefetched;
+    private static boolean sPrefetchStarted;
     private static boolean sFetching;
     private static int sEmptyPages;
 
     private ShortsFeedTail() {
+    }
+
+    /**
+     * Silently prefetch the first Shorts page shortly after app launch and warm Glide's cache
+     * for the first few portrait thumbnails so opening Shorts feels instant without stutter.
+     */
+    public static void preloadFeed(android.content.Context context) {
+        if (sPrefetchStarted || sPrefetched != null) {
+            return;
+        }
+        sPrefetchStarted = true;
+        android.content.Context app = context.getApplicationContext();
+        ContentService content = YouTubeServiceManager.instance().getContentService();
+        RxHelper.execute(content.getShortsObserve(),
+                group -> MAIN.post(() -> {
+                    if (group == null) {
+                        return;
+                    }
+                    sPrefetched = group;
+                    List<Video> videos = VideoGroup.from(group).getVideos();
+                    if (videos == null) {
+                        return;
+                    }
+                    int warmed = 0;
+                    for (Video v : videos) {
+                        if (v != null && v.hasVideo() && v.videoId != null) {
+                            com.bumptech.glide.Glide.with(app)
+                                    .load("https://i.ytimg.com/vi/" + v.videoId + "/oar2.jpg")
+                                    .diskCacheStrategy(com.bumptech.glide.load.engine.DiskCacheStrategy.ALL)
+                                    .format(com.bumptech.glide.load.DecodeFormat.PREFER_RGB_565)
+                                    .override(720, 1280)
+                                    .fitCenter()
+                                    .preload();
+                            if (++warmed >= 4) {
+                                break;
+                            }
+                        }
+                    }
+                }),
+                error -> MAIN.post(() -> sPrefetchStarted = false));
     }
 
     /** The queue just built (Playlist) is one this tail keeps extending. */
@@ -58,6 +101,14 @@ public final class ShortsFeedTail {
         }
         if (sFetching || (sPage != null && sPage.getNextPageKey() == null)) {
             return true;
+        }
+        if (sPage == null && sPrefetched != null) {
+            MediaGroup cached = sPrefetched;
+            sPrefetched = null;
+            int addedNow = onPage(tail, cached);
+            if (addedNow > 0) {
+                return true;
+            }
         }
         sFetching = true;
         ContentService content = YouTubeServiceManager.instance().getContentService();

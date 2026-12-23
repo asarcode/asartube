@@ -883,26 +883,33 @@ public class MobilePlaybackActivity extends MobileActivity
     private void slideShort(boolean in, @Nullable Runnable done) {
         setBackdropAlpha(0);
         mVideoArea.animate().cancel();
-        mVideoArea.setTranslationY(0f);
+        float lift = 28 * getResources().getDisplayMetrics().density;
         mVideoArea.setScaleX(1f);
         mVideoArea.setScaleY(1f);
         if (in) {
             mVideoArea.setAlpha(0f);
+            mVideoArea.setTranslationY(lift);
         }
+        mVideoArea.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         float fromAlpha = mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
+        float fromY = mVideoArea.getTranslationY();
+        float toY = in ? 0f : lift;
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        anim.setDuration(in ? 220 : 180);
+        anim.setDuration(in ? 190 : 160);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
             float f = (float) a.getAnimatedValue();
             mVideoArea.setAlpha(fromAlpha + (toAlpha - fromAlpha) * f);
+            mVideoArea.setTranslationY(fromY + (toY - fromY) * f);
             setBackdropAlpha(0);
         });
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(android.animation.Animator animation) {
+                mVideoArea.setLayerType(View.LAYER_TYPE_NONE, null);
+                mVideoArea.setTranslationY(0f);
                 if (in) {
                     mVideoArea.setScaleX(1f);
                     mVideoArea.setScaleY(1f);

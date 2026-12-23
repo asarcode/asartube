@@ -138,7 +138,7 @@ final class ShortsOverlay {
     private static final int PORTRAIT_W = 720;
     private static final int PORTRAIT_H = 1280;
     /** Shorts left in the queue when the next page is asked for. */
-    private static final int QUEUE_LOW = 8;
+    private static final int QUEUE_LOW = 12;
 
     private final View mOverlay;
     /** Every button, line and scrim of the overlay: all of it but the peek. */
@@ -1123,7 +1123,7 @@ final class ShortsOverlay {
         if (!mActive) {
             return;
         }
-        for (int step : new int[] {1, -1, 2, 3}) {
+        for (int step : new int[] {1, -1, 2, 3, 4}) {
             Video video = neighbour(step);
             if (video != null && video.videoId != null) {
                 portrait(mOverlay.getContext(), video.videoId).preload();
