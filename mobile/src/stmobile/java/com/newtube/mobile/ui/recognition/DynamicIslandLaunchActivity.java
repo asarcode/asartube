@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat;
  * (Android 10+), and starts {@link DynamicIslandMusicService} with automatic Mic fallback.
  */
 public class DynamicIslandLaunchActivity extends Activity {
+    public static final String EXTRA_REQUEST_INTERNAL = "request_internal";
     private static final int REQ_MIC = 9101;
     private static final int REQ_OVERLAY = 9102;
     private static final int REQ_PROJECTION = 9103;
@@ -30,6 +31,13 @@ public class DynamicIslandLaunchActivity extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        continueFlow();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
         continueFlow();
     }
 
@@ -46,7 +54,8 @@ public class DynamicIslandLaunchActivity extends Activity {
             startActivityForResult(intent, REQ_OVERLAY);
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        boolean wantInternal = getIntent() != null && getIntent().getBooleanExtra(EXTRA_REQUEST_INTERNAL, false);
+        if (wantInternal && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             MediaProjectionManager mgr =
                     (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
             if (mgr != null) {

@@ -261,14 +261,22 @@ public class DynamicIslandMusicService extends Service {
         mListenRow.addView(mStatusText, stLp);
 
         mModeBadge = new TextView(this);
-        mModeBadge.setText(mProjection != null ? "Internal" : "Mic");
+        mModeBadge.setText(mProjection != null ? "Internal" : "Mic · 🎧");
         mModeBadge.setTextColor(0xFFD0D0D8);
         mModeBadge.setTextSize(10f);
         GradientDrawable badgeBg = new GradientDrawable();
         badgeBg.setColor(0x28FFFFFF);
         badgeBg.setCornerRadius(dp(8));
         mModeBadge.setBackground(badgeBg);
-        mModeBadge.setPadding(dp(6), dp(2), dp(6), dp(2));
+        mModeBadge.setPadding(dp(7), dp(3), dp(7), dp(3));
+        mModeBadge.setOnClickListener(v -> {
+            if (mProjection == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                Intent req = new Intent(this, DynamicIslandLaunchActivity.class)
+                        .putExtra(DynamicIslandLaunchActivity.EXTRA_REQUEST_INTERNAL, true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(req);
+            }
+        });
         LinearLayout.LayoutParams badgeLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         badgeLp.setMarginStart(dp(8));
@@ -431,7 +439,7 @@ public class DynamicIslandMusicService extends Service {
             mPill.setPadding(dp(14), dp(9), dp(14), dp(9));
             mResultContainer.setVisibility(View.GONE);
             mListenRow.setVisibility(View.VISIBLE);
-            if (mModeBadge != null) mModeBadge.setText(modeLabel);
+            if (mModeBadge != null) mModeBadge.setText("Internal".equals(modeLabel) ? "Internal" : "Mic · 🎧");
             if (mStatusText != null) mStatusText.setText(message);
             startEqAnimation();
         });
