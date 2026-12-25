@@ -344,13 +344,13 @@ main, .hero, .section, .footer { position: relative; z-index: 2; }
 
 /* Layer reveal states — blank until agents build each frame */
 [data-b] {
-  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 body.building [data-b]:not(.built) {
   opacity: 0;
-  transform: translateY(22px) scale(0.985);
+  transform: translateY(18px) scale(0.985);
   pointer-events: none;
 }
 
@@ -990,9 +990,9 @@ html.inked .portrait img {
 
 .swarm-stage {
   position: relative;
-  width: min(720px, 92vw);
-  height: 170px;
-  margin-bottom: 18px;
+  width: min(860px, 94vw);
+  height: 220px;
+  margin-bottom: 20px;
 }
 
 #swarm {

@@ -1707,9 +1707,6 @@ public class MobilePlaybackActivity extends MobileActivity
                         reattachVideoTexture();
                         mVideoTexture.setVisibility(View.VISIBLE);
                         mVideoTexture.setAlpha(1f);
-                        if (mPlayer != null && mSessionSurface != null && mSessionSurface.isValid()) {
-                            mPlayer.setVideoSurface(mSessionSurface);
-                        }
                     }
                     setupShortsNav(); // Browse's tabs as they are now
                     com.newtube.mobile.ui.browse.MobileBrowseActivity.shortsOpening(); // a short from a card too
@@ -6816,13 +6813,22 @@ public class MobilePlaybackActivity extends MobileActivity
         // reachable for power users deeper in that sheet.
         addGearRow(content, sheet, R.drawable.ic_player_quality, R.string.mobile_player_quality,
                 currentQualityLabel(), true, this::showQualitySheet);
-        // Audio track, like YouTube: only on videos that ship more than one language (dubs).
+        // Audio track (Language): shown whenever multiple dubs exist, and always reachable in Shorts.
         List<AudioTrackChoices.Choice> audioChoices = audioTrackChoices();
-        if (audioChoices.size() > 1) {
+        if (audioChoices.size() > 1 || isShortsMode()) {
             AudioTrackChoices.Choice playing = AudioTrackChoices.selected(audioChoices);
+            String audioLabel = playing != null ? playing.label
+                    : (audioChoices.isEmpty() ? getString(R.string.mobile_audio_default) : audioChoices.get(0).label);
             addGearRow(content, sheet, R.drawable.ic_player_audio_track,
-                    R.string.mobile_player_audio_track, playing != null ? playing.label : null,
-                    true, this::showAudioTrackSheet);
+                    R.string.mobile_player_audio_track, audioLabel,
+                    true, () -> {
+                        if (audioTrackChoices().size() > 1) {
+                            showAudioTrackSheet();
+                        } else {
+                            com.newtube.mobile.ui.common.MobileSnackbar.show(this,
+                                    "Only one audio language is available for this Short");
+                        }
+                    });
         }
         // Captions: the native captions sheet (same target as long-pressing the overlay CC button).
         addGearRow(content, sheet, R.drawable.ic_player_cc, R.string.mobile_player_subtitles,
@@ -10492,7 +10498,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mMorphScaleY = scale;
     }
 
-    /** Start with the player hidden, reveal it centered on screen, then expand smoothly into place. */
+    /** Start with the player hidden, reveal it over the tapped card (or screen center), then expand. */
     private void startOpenMorph(Rect sourceBounds, @Nullable Bitmap frame, long durationMs) {
         if (mContainer == null || mVideoArea == null) {
             return;
@@ -10508,6 +10514,8 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mMeeTune != null && mMeeTune.isShown()) {
                 computeMorphTarget(sourceBounds);
                 mMeeTune.openFrom(sourceBounds, frame); // MEETUNE: a song card's cover
+            } else if (sourceBounds != null && !sourceBounds.isEmpty() && mVideoArea.getWidth() > 0) {
+                computeMorphTarget(sourceBounds);
             } else {
                 computeCenterMorphTarget();
             }
@@ -10523,6 +10531,13 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
             }));
         });
+        mContainer.postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed() && mContainer.getVisibility() != View.VISIBLE) {
+                mMorphStartPending = false;
+                resetMorph();
+                mContainer.setVisibility(View.VISIBLE);
+            }
+        }, 420);
     }
 
     /** Map the video box to a centered scaled-down start rect in the middle of the screen. */

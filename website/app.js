@@ -128,23 +128,27 @@
     } catch {}
   }
 
-  // ===== Footer Cursor Swarm Canvas (ravi-paribrajak style) =====
+  // ===== Footer Cursor Swarm Canvas (dense interactive "ASAR" pointer cloud) =====
   function initSwarm() {
     const canvas = $("swarm");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const COLORS = ["#1f9dff", "#56c2ff", "#ff6b5e", "#ffb02e", "#7dff8f", "#a78bfa", "#35e0c2"];
-    let w = 640, h = 160;
-    const dots = [];
-    const shapes = ["ASAR", "HEART", "TUBE"];
+    const COLORS = ["#1f9dff", "#56c2ff", "#74d4ff", "#38bdf8", "#a78bfa", "#35e0c2", "#7dff8f", "#ffb02e", "#ff6b5e"];
+    const COUNT = 180;
+    const shapes = ["ASAR", "ASAR", "TUBE", "HEART"];
+    let w = 780, h = 210;
     let shapeIdx = 0;
+    const dots = [];
+    const mouse = { x: -9999, y: -9999, active: false };
 
     function resize() {
       const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.max(300, Math.round(r.width));
-      h = Math.max(120, Math.round(r.height));
-      canvas.width = w;
-      canvas.height = h;
+      h = Math.max(140, Math.round(r.height));
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function sampleShape(name) {
@@ -155,69 +159,118 @@
       if (name === "HEART") {
         o.translate(w / 2, h / 2 + 12);
         o.beginPath();
-        for (let t = 0; t < Math.PI * 2; t += 0.05) {
-          const x = 16 * Math.pow(Math.sin(t), 3) * 3.8;
-          const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 3.8;
+        const s = Math.min(w, h) / 48;
+        for (let t = 0; t < Math.PI * 2; t += 0.04) {
+          const x = 16 * Math.pow(Math.sin(t), 3) * s;
+          const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
           if (t === 0) o.moveTo(x, y); else o.lineTo(x, y);
         }
         o.fill();
       } else {
-        o.font = `900 ${Math.round(Math.min(h * 0.85, w * 0.24))}px "Big Shoulders Display", Impact, sans-serif`;
+        const fontSize = Math.round(Math.min(h * 0.92, w * (name === "ASAR" ? 0.32 : 0.28)));
+        o.font = `900 ${fontSize}px "Big Shoulders Display", Impact, sans-serif`;
         o.textAlign = "center";
         o.textBaseline = "middle";
-        o.fillText(name, w / 2, h / 2 + 4);
+        o.fillText(name, w / 2, h / 2 + 6);
       }
       const data = o.getImageData(0, 0, w, h).data;
       const pts = [];
-      const step = 8;
+      const step = Math.max(6, Math.round(Math.sqrt((w * h) / 3600)));
       for (let y = 0; y < h; y += step) {
         for (let x = 0; x < w; x += step) {
           if (data[(y * w + x) * 4 + 3] > 140) pts.push({ x, y });
         }
       }
+      // Shuffle lightly so cursors spread evenly across all letters
+      for (let i = pts.length - 1; i > 0; i--) {
+        const j = (i * 2654435761 >>> 0) % (i + 1);
+        const tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+      }
       return pts;
     }
 
+    function applyTargets(name) {
+      const pts = sampleShape(name);
+      if (!pts.length) return;
+      dots.forEach((d, i) => {
+        const t = pts[i % pts.length];
+        d.tx = t.x;
+        d.ty = t.y;
+      });
+    }
+
     resize();
-    let targets = sampleShape(shapes[0]);
-    for (let i = 0; i < 120; i++) {
-      const t = targets[i % targets.length] || { x: w / 2, y: h / 2 };
+    const initial = sampleShape(shapes[0]);
+    for (let i = 0; i < COUNT; i++) {
+      const t = initial[i % Math.max(1, initial.length)] || { x: w / 2, y: h / 2 };
       dots.push({
-        x: Math.random() * w, y: Math.random() * h,
-        tx: t.x, ty: t.y,
-        c: COLORS[i % COLORS.length],
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: 0,
+        vy: 0,
+        tx: t.x,
+        ty: t.y,
+        c: i < COUNT * 0.55 ? COLORS[i % 4] : COLORS[i % COLORS.length],
         p: Math.random() * Math.PI * 2,
+        s: 0.9 + (i % 3) * 0.14,
       });
     }
 
     setInterval(() => {
       shapeIdx = (shapeIdx + 1) % shapes.length;
-      targets = sampleShape(shapes[shapeIdx]);
-      dots.forEach((d, i) => {
-        const t = targets[i % Math.max(1, targets.length)] || { x: w / 2, y: h / 2 };
-        d.tx = t.x; d.ty = t.y;
-      });
-    }, 3400);
+      applyTargets(shapes[shapeIdx]);
+    }, 3800);
+
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    });
+    canvas.addEventListener("pointerleave", () => { mouse.active = false; });
 
     window.addEventListener("resize", () => {
       resize();
-      targets = sampleShape(shapes[shapeIdx]);
+      applyTargets(shapes[shapeIdx]);
     });
 
     function draw(ts) {
-      const time = ts * 0.002;
+      const time = ts * 0.0022;
       ctx.clearRect(0, 0, w, h);
       for (const d of dots) {
-        d.x += (d.tx + Math.sin(time + d.p) * 2.2 - d.x) * 0.085;
-        d.y += (d.ty + Math.cos(time * 0.9 + d.p) * 2.2 - d.y) * 0.085;
+        const gx = d.tx + Math.sin(time + d.p) * 1.9;
+        const gy = d.ty + Math.cos(time * 0.9 + d.p) * 1.9;
+        let ax = (gx - d.x) * 0.045;
+        let ay = (gy - d.y) * 0.045;
+
+        if (mouse.active) {
+          const dx = d.x - mouse.x;
+          const dy = d.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          const radius = 92;
+          if (dist > 0.1 && dist < radius) {
+            const push = ((radius - dist) / radius) * 3.8;
+            ax += (dx / dist) * push;
+            ay += (dy / dist) * push;
+          }
+        }
+
+        d.vx = (d.vx + ax) * 0.78;
+        d.vy = (d.vy + ay) * 0.78;
+        d.x += d.vx;
+        d.y += d.vy;
+
         ctx.save();
         ctx.translate(d.x, d.y);
+        ctx.scale(d.s, d.s);
         ctx.fillStyle = d.c;
+        ctx.shadowColor = d.c;
+        ctx.shadowBlur = 7;
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(7, 4.5);
-        ctx.lineTo(3.2, 5.2);
-        ctx.lineTo(2, 8.5);
+        ctx.lineTo(8.5, 5.2);
+        ctx.lineTo(3.8, 6);
+        ctx.lineTo(2.4, 10.2);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
@@ -431,14 +484,14 @@
         return;
       }
 
-      // Signature color picker moment right after Hero finishes -> monochrome to blue liquid glass!
-      if (idx === 6 && !document.documentElement.classList.contains("inked")) {
+      // Signature color picker moment right after Hero finishes (all 16 hero layers) -> monochrome to blue liquid glass!
+      if (idx === 16 && !document.documentElement.classList.contains("inked")) {
         runColorPickerMoment();
         return;
       }
 
       const block = blocks[idx];
-      if (statusEl) statusEl.textContent = autoScroll && idx > 6 ? "Touring" : "Building";
+      if (statusEl) statusEl.textContent = autoScroll && idx > 16 ? "Touring" : "Building";
 
       const r0 = block.getBoundingClientRect();
       const needsScroll = autoScroll && (r0.top < 56 || r0.bottom > window.innerHeight - 96);
@@ -446,24 +499,24 @@
         block.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
-      // Phase 1: wait for scroll to settle cleanly, then glide cursors & Figma wireframe
-      wait(needsScroll ? 520 : 110, () => {
+      // Phase 1: settle scroll cleanly, then glide cursors & Figma wireframe
+      wait(needsScroll ? 320 : 60, () => {
         activeBlock = block;
         syncWire();
         const rect = block.getBoundingClientRect();
-        const glideMs = Math.round(480 / speed);
+        const glideMs = Math.round(280 / speed);
         sendCursorsForBlock(idx, rect, glideMs);
 
         // Phase 2: arrive, click ripple, reveal frame
-        wait(460, () => {
+        wait(220, () => {
           [0, 1, 2].forEach((k) => rippleCursor(agents[(idx * 2 + k) % agents.length]));
           tick(420 + (idx % 6) * 55);
           block.classList.add("built");
           idx++;
           updateHud();
 
-          // Phase 3: linger gracefully (extra time for giant ASARTUBE stroke-draw wordmark)
-          const dwell = block.dataset.b === "2" ? 1450 : 420;
+          // Phase 3: balanced dwell (extra time for giant ASARTUBE stroke-draw wordmark)
+          const dwell = block.dataset.b === "2" ? 950 : 185;
           wait(dwell, runStep);
         });
       });

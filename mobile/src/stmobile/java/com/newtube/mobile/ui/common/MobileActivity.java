@@ -92,7 +92,6 @@ public abstract class MobileActivity extends MotherActivity {
         }
         View decor = getWindow().peekDecorView();
         Haptics.onTouch(decor, event); // MEETUBE(haptics): every tap clicks
-        SpringPress.onTouch(decor, event); // smooth spring press bounce on every tap
         return super.dispatchTouchEvent(event);
     }
 
