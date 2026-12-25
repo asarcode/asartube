@@ -216,11 +216,13 @@ final class DownloadPages {
     private static void pick(SettingsPageFragment page, boolean channels, Map<String, String> current,
                              java.util.function.Consumer<Map<String, String>> save) {
         Context context = page.requireContext();
+        int title = channels ? R.string.mobile_settings_auto_channels : R.string.mobile_settings_auto_playlists;
+        android.app.Dialog loading = page.showLoading(title);
         Observable<MediaGroup> fetch = channels
                 ? YouTubeServiceManager.instance().getContentService().getSubscribedChannelsByNameObserve()
                 : YouTubeServiceManager.instance().getContentService().getPlaylistsObserve();
         fetch.observeOn(AndroidSchedulers.mainThread()).subscribe(group -> {
-            if (!page.isAdded()) {
+            if (!page.isAdded() || !loading.isShowing()) {
                 return;
             }
             Map<String, String> offered = new LinkedHashMap<>();
@@ -236,6 +238,7 @@ final class DownloadPages {
                 }
             }
             if (offered.isEmpty()) {
+                loading.dismiss();
                 MobileSnackbar.show(context, R.string.mobile_settings_auto_sign_in);
                 return;
             }
@@ -247,7 +250,7 @@ final class DownloadPages {
                 checked[i] = picked.containsKey(ids.get(i));
             }
             page.showDialog(new MaterialAlertDialogBuilder(page.requireActivity(), R.style.MobileAlertDialog_GlassCheck)
-                    .setTitle(channels ? R.string.mobile_settings_auto_channels : R.string.mobile_settings_auto_playlists)
+                    .setTitle(title)
                     .setMultiChoiceItems(titles, checked, (dialog, which, on) -> {
                         if (on) {
                             picked.put(ids.get(which), titles[which].toString());
@@ -262,7 +265,8 @@ final class DownloadPages {
                     .setNegativeButton(android.R.string.cancel, null)
                     .show());
         }, error -> {
-            if (page.isAdded()) {
+            if (page.isAdded() && loading.isShowing()) {
+                loading.dismiss();
                 MobileSnackbar.show(context, R.string.mobile_settings_auto_sign_in);
             }
         });

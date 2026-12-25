@@ -1524,7 +1524,8 @@ public final class MeeTunePlayerSkin {
                 height = foot - under;
                 top = under;
             } else if (foot > height) {
-                top = foot - height;
+                // Best part off, no pill to sit on: in the middle, or the gap above it was half the screen.
+                top = com.newtube.mobile.ui.meetune.MeeTune.bestPart(mRoot.getContext()) || foot - under < height ? foot - height : under + (foot - under - height) / 2;
             }
         }
         boolean glide = mArtGlide;
@@ -2267,7 +2268,7 @@ public final class MeeTunePlayerSkin {
     /** No lyrics to read: for 6 s the line over the bar offers the games instead (once a song). */
     private void offerGames() {
         String id = mVideoId;
-        if (id == null || id.equals(mGamesHintFor)) return;
+        if (id == null || id.equals(mGamesHintFor) || !MeeTune.lyricsLine(mRoot.getContext())) return;
         mGamesHintFor = id;
         mGamesHint = true;
         mLineRow.setVisibility(View.VISIBLE);
