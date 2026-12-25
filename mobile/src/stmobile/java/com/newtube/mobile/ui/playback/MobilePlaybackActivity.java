@@ -846,6 +846,7 @@ public class MobilePlaybackActivity extends MobileActivity
         finishIfNothingToPlay(savedInstanceState);
         // A recent tap only: a launch that never came must not slide some later video in.
         if (android.os.SystemClock.uptimeMillis() - sShortsSlideIn < 2000) {
+            mShortsCenteredOpen = !sShortsFromTab;
             // The bar is on screen from the very first frame, over Browse's identical one, so the
             // short slides up under a bar that never moves, blinks or swaps.
             mShortsNavLit = sShortsNavLit;
@@ -863,11 +864,16 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         sShortsSlideIn = 0;
         sShortsNavLit = 0;
+        sShortsFromTab = false;
     }
 
     /** MEETUBE(shorts slide): Browse's Shorts tab is opening this short, with no window animation. */
     public static long sShortsSlideIn;
+    /** True when the Short was opened from the Shorts tab; false when opened from Home/Search/Channel. */
+    public static boolean sShortsFromTab;
+    private boolean mShortsCenteredOpen;
     private boolean mShortsSlidingOut;
+    private boolean mRefreshingShorts;
     /** MEETUBE(shorts nav): the tab Browse's bar has lit as it opens a short; the copy lights the same. */
     public static int sShortsNavLit;
     private int mShortsNavLit;
@@ -925,9 +931,8 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts slide): the short fades smoothly in (or out) while the nav bar holds still.
-     * Avoids LAYER_TYPE_HARDWARE on mVideoArea (which wraps a video surface and can cause black
-     * frames or stutter during transition).
+     * Smooth Shorts open/close animation: scales from/to screen center when opened from outside the
+     * Shorts tab (Home/Search/Channel) and never leaves mVideoArea invisible if cancelled.
      */
     private void slideShort(boolean in, @Nullable Runnable done) {
         if (mSlideShortAnim != null) {
@@ -936,22 +941,37 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         setBackdropAlpha(0);
         mVideoArea.animate().cancel();
-        mVideoArea.setTranslationY(0f);
-        mVideoArea.setScaleX(1f);
-        mVideoArea.setScaleY(1f);
-        if (in) {
-            mVideoArea.setAlpha(0f);
+        mVideoArea.setVisibility(View.VISIBLE);
+        if (mContainer != null) {
+            mContainer.setVisibility(View.VISIBLE);
         }
-        float fromAlpha = mVideoArea.getAlpha();
+        mVideoArea.setTranslationY(0f);
+        mVideoArea.setTranslationX(0f);
+        boolean centerZoom = mShortsCenteredOpen;
+        float w = mVideoArea.getWidth() > 0 ? mVideoArea.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
+        mVideoArea.setPivotX(w * 0.5f);
+        mVideoArea.setPivotY(h * 0.5f);
+        float fromScale = in ? (centerZoom ? 0.86f : 1f) : 1f;
+        float toScale = in ? 1f : (centerZoom ? 0.86f : 1f);
+        float fromAlpha = in ? 0f : mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
+        mVideoArea.setScaleX(fromScale);
+        mVideoArea.setScaleY(fromScale);
+        mVideoArea.setAlpha(fromAlpha);
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
         mSlideShortAnim = anim;
-        anim.setDuration(in ? 160 : 140);
+        anim.setDuration(in ? (centerZoom ? 220 : 160) : 180);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
             float f = (float) a.getAnimatedValue();
             mVideoArea.setAlpha(fromAlpha + (toAlpha - fromAlpha) * f);
+            if (centerZoom) {
+                float s = fromScale + (toScale - fromScale) * f;
+                mVideoArea.setScaleX(s);
+                mVideoArea.setScaleY(s);
+            }
         });
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
             private boolean mCancelled;
@@ -959,6 +979,13 @@ public class MobilePlaybackActivity extends MobileActivity
             @Override
             public void onAnimationCancel(android.animation.Animator animation) {
                 mCancelled = true;
+                if (in) {
+                    mVideoArea.setAlpha(1f);
+                    mVideoArea.setScaleX(1f);
+                    mVideoArea.setScaleY(1f);
+                    mVideoArea.setTranslationY(0f);
+                    setBackdropAlpha(255);
+                }
             }
 
             @Override
@@ -984,38 +1011,50 @@ public class MobilePlaybackActivity extends MobileActivity
         mVideoArea.postOnAnimation(() -> {
             if (mSlideShortAnim == anim && !isFinishing() && !isDestroyed()) {
                 anim.start();
+            } else if (in && mSlideShortAnim == null) {
+                mVideoArea.setAlpha(1f);
+                mVideoArea.setScaleX(1f);
+                mVideoArea.setScaleY(1f);
+                setBackdropAlpha(255);
             }
         });
     }
 
     /**
-     * MEETUBE(issue #440): the whole window fades, the video's surface too, as the window's own
-     * alpha, which the system composes: nothing here redraws for it. A slide drawn by the app
-     * shared the render thread with the tab opening beneath and stuttered; a window animation was
-     * skipped on some phones (vivo, Android 16). Fading, the bar over the short melts into the
-     * tab's identical one, so it holds still.
+     * Smoothly collapse and fade the Short back into the center of the screen (zero per-frame blur
+     * so closing stays 60/120fps smooth with no lag).
      */
     private void fadeWindowOut(Runnable done) {
         if (mFadeWindowAnim != null) {
             mFadeWindowAnim.cancel();
             mFadeWindowAnim = null;
         }
+        if (mSlideShortAnim != null) {
+            mSlideShortAnim.cancel();
+            mSlideShortAnim = null;
+        }
+        if (mVideoArea != null) {
+            float w = mVideoArea.getWidth() > 0 ? mVideoArea.getWidth() : getResources().getDisplayMetrics().widthPixels;
+            float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
+            mVideoArea.setPivotX(w * 0.5f);
+            mVideoArea.setPivotY(h * 0.5f);
+        }
+        setBackdropAlpha(0);
         android.animation.ValueAnimator fade = android.animation.ValueAnimator.ofFloat(1f, 0f);
         mFadeWindowAnim = fade;
-        fade.setDuration(240);
-        // The short blurs away as it fades (Android 12+; the video is a TextureView, so it blurs too).
-        View content = findViewById(android.R.id.content);
-        float blur = 28 * getResources().getDisplayMetrics().density;
+        fade.setDuration(190);
+        fade.setInterpolator(Motion.EMPHASIZED_ACCELERATE);
         fade.addUpdateListener(a -> {
             float alpha = (float) a.getAnimatedValue();
+            if (mVideoArea != null) {
+                float s = 0.86f + 0.14f * alpha;
+                mVideoArea.setScaleX(s);
+                mVideoArea.setScaleY(s);
+                mVideoArea.setAlpha(alpha);
+            }
             WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.alpha = alpha;
             getWindow().setAttributes(lp);
-            float r = blur * (1f - alpha);
-            if (android.os.Build.VERSION.SDK_INT >= 31 && content != null && r >= 0.5f) {
-                content.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(
-                        r, r, android.graphics.Shader.TileMode.CLAMP));
-            }
         });
         fade.addListener(new android.animation.AnimatorListenerAdapter() {
             private boolean mCancelled;
@@ -1148,6 +1187,22 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mSlideShortAnim != null) {
             mSlideShortAnim.cancel();
             mSlideShortAnim = null;
+        }
+        if (mVideoArea != null) {
+            mVideoArea.setVisibility(View.VISIBLE);
+            mVideoArea.setAlpha(1f);
+            mVideoArea.setScaleX(1f);
+            mVideoArea.setScaleY(1f);
+            mVideoArea.setTranslationX(0f);
+            mVideoArea.setTranslationY(0f);
+        }
+        if (mContainer != null) {
+            mContainer.setVisibility(View.VISIBLE);
+        }
+        if (android.os.SystemClock.uptimeMillis() - sShortsSlideIn < 2000) {
+            mShortsCenteredOpen = !sShortsFromTab;
+            sShortsSlideIn = 0;
+            sShortsFromTab = false;
         }
         if (intent == null || !intent.getBooleanExtra(EXTRA_RESUME_PAUSED_SHORTS, false)) {
             mPausedByNavSwitch = false;
@@ -1619,6 +1674,22 @@ public class MobilePlaybackActivity extends MobileActivity
                 // No double-tap seek ripple over a short: double tap likes it instead.
                 mPlayerView.controller(on ? null : mYouTubeOverlay);
                 if (on) {
+                    if (mContainer != null && !mMorphStartPending) {
+                        mContainer.setVisibility(View.VISIBLE);
+                    }
+                    if (mVideoArea != null) {
+                        mVideoArea.setVisibility(View.VISIBLE);
+                        if (mSlideShortAnim == null) {
+                            mVideoArea.setAlpha(1f);
+                            mVideoArea.setScaleX(1f);
+                            mVideoArea.setScaleY(1f);
+                            mVideoArea.setTranslationY(0f);
+                        }
+                    }
+                    if (mVideoTexture != null) {
+                        mVideoTexture.setVisibility(View.VISIBLE);
+                        mVideoTexture.setAlpha(mHdrOutput ? 0f : 1f);
+                    }
                     setupShortsNav(); // Browse's tabs as they are now
                     com.newtube.mobile.ui.browse.MobileBrowseActivity.shortsOpening(); // a short from a card too
                 }
@@ -1667,6 +1738,11 @@ public class MobilePlaybackActivity extends MobileActivity
                 if (mPresenter != null) {
                     mPresenter.onPreviousClicked();
                 }
+            }
+
+            @Override
+            public void refreshShortsFeed() {
+                MobilePlaybackActivity.this.refreshShortsFeed();
             }
 
             @Override
@@ -3942,7 +4018,15 @@ public class MobilePlaybackActivity extends MobileActivity
             mWatchScroll.getBackground().mutate().setAlpha(Math.round(255f * backdrop));
         }
         setWindowBackdropAlpha(backdrop);
-        mVideoArea.setTranslationY(drop * p);
+        float w = mVideoArea.getWidth() > 0 ? mVideoArea.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
+        mVideoArea.setPivotX(w * 0.5f);
+        mVideoArea.setPivotY(h * 0.5f);
+        float scale = 1f - 0.14f * p;
+        mVideoArea.setTranslationY(0f);
+        mVideoArea.setTranslationX(0f);
+        mVideoArea.setScaleX(scale);
+        mVideoArea.setScaleY(scale);
         mVideoArea.setAlpha(1f - p);
     }
 
@@ -9417,6 +9501,8 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private void onShortsNavTab(View bar, int itemId, int shorts) {
         if (itemId == shorts) {
+            com.newtube.mobile.ui.common.Haptics.nav(bar, 40, 255);
+            refreshShortsFeed();
             return;
         }
         com.newtube.mobile.ui.common.Haptics.nav(bar, 40, 255);
@@ -9444,6 +9530,62 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsLeaveTo = itemId;
         getOnBackPressedDispatcher().onBackPressed(); // the short's own close, onto that tab
+    }
+
+    /** Fetch a fresh Shorts feed, replace the queue, and play the first fresh Short. */
+    private void refreshShortsFeed() {
+        if (mRefreshingShorts || isFinishing() || isDestroyed() || !isShortsMode()) {
+            return;
+        }
+        mRefreshingShorts = true;
+        com.newtube.mobile.ui.common.ShortsFeedTail.reset();
+        com.newtube.mobile.ui.common.MobileSnackbar.show(this, "Refreshing Shorts...");
+        com.liskovsoft.mediaserviceinterfaces.ContentService content =
+                com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService();
+        if (content == null) {
+            mRefreshingShorts = false;
+            return;
+        }
+        java.util.List<Video> fresh = new java.util.ArrayList<>();
+        RxHelper.execute(content.getShortsObserve(),
+                group -> runOnUiThread(() -> {
+                    if (group == null) {
+                        return;
+                    }
+                    java.util.List<Video> items =
+                            com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup.from(group).getVideos();
+                    if (items == null) {
+                        return;
+                    }
+                    for (Video v : items) {
+                        if (v != null && v.hasVideo()) {
+                            v.markShorts();
+                            fresh.add(v);
+                        }
+                    }
+                }),
+                error -> runOnUiThread(() -> {
+                    mRefreshingShorts = false;
+                    if (!isFinishing() && !isDestroyed()) {
+                        com.newtube.mobile.ui.common.MobileSnackbar.show(this, getString(R.string.mobile_watch_offline));
+                    }
+                }),
+                () -> runOnUiThread(() -> {
+                    mRefreshingShorts = false;
+                    if (isFinishing() || isDestroyed() || fresh.isEmpty()) {
+                        return;
+                    }
+                    com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist playlist =
+                            com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist.instance();
+                    playlist.clear();
+                    playlist.addAll(fresh);
+                    com.newtube.mobile.ui.common.ShortsFeedTail.arm();
+                    Video first = fresh.get(0);
+                    playlist.setCurrent(first);
+                    if (mPresenter != null) {
+                        mPresenter.openVideo(first);
+                    }
+                }));
     }
 
     /** MEETUBE(shorts nav): the pill's measured height plus its own margin; the usual clearance until laid out. */
@@ -10283,7 +10425,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mMorphScaleY = scale;
     }
 
-    /** Start with the player hidden, reveal it exactly over the tapped card, then expand. */
+    /** Start with the player hidden, reveal it centered on screen, then expand smoothly into place. */
     private void startOpenMorph(Rect sourceBounds, @Nullable Bitmap frame, long durationMs) {
         if (mContainer == null || mVideoArea == null) {
             return;
@@ -10296,12 +10438,16 @@ public class MobilePlaybackActivity extends MobileActivity
             if (isFinishing() || isDestroyed()) {
                 return;
             }
-            computeMorphTarget(sourceBounds);
-            if (mMeeTune != null && mMeeTune.isShown()) mMeeTune.openFrom(sourceBounds, frame); // MEETUNE: a song card's cover
+            if (mMeeTune != null && mMeeTune.isShown()) {
+                computeMorphTarget(sourceBounds);
+                mMeeTune.openFrom(sourceBounds, frame); // MEETUNE: a song card's cover
+            } else {
+                computeCenterMorphTarget();
+            }
             applyMorph(1f);
             mContainer.setVisibility(View.VISIBLE);
             PlayerTransitionBridge.trace("posted target=" + mMorphScaleX + "x" + mMorphScaleY);
-            mContainer.postOnAnimation(() -> animateMorph(0f, durationMs, OPEN_FLY, () -> {
+            mContainer.postOnAnimation(() -> animateMorph(0f, Math.min(durationMs, 260L), OPEN_FLY, () -> {
                 resetMorph();
                 // The launch thumbnail may now yield to the next actual frame. If a new stream is
                 // still loading, mStillAwaitReady keeps it up until STATE_READY first.
@@ -10310,6 +10456,21 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
             }));
         });
+    }
+
+    /** Map the video box to a centered scaled-down start rect in the middle of the screen. */
+    private void computeCenterMorphTarget() {
+        mMorphCropX = 0f;
+        mMorphCropY = 0f;
+        Rect video = new Rect(0, 0, mVideoArea.getWidth(), mVideoArea.getHeight());
+        mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
+        float scale = 0.86f;
+        mMorphScaleX = scale;
+        mMorphScaleY = scale;
+        float cx = mContainer.getWidth() * 0.5f;
+        float cy = mContainer.getHeight() * 0.5f;
+        mMorphTx = cx - video.width() * scale * 0.5f - video.left;
+        mMorphTy = cy - video.height() * scale * 0.5f - video.top;
     }
 
     /** Apply the morph at fraction f (0 = fullscreen player, 1 = sitting on the mini card). */

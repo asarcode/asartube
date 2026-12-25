@@ -109,6 +109,15 @@ public final class ShortsFeedTail {
         return out;
     }
 
+    /** Clear cached/prefetched pages so a manual refresh fetches a brand-new Shorts feed. */
+    public static void reset() {
+        sPage = null;
+        sPrefetched = null;
+        sPrefetchStarted = false;
+        sEmptyPages = 0;
+        sTail = null;
+    }
+
     /** The queue just built (Playlist) is one this tail keeps extending. */
     public static void arm() {
         List<Video> queue = Playlist.instance().getAll();

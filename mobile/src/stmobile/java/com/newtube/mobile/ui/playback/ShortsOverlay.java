@@ -64,6 +64,9 @@ final class ShortsOverlay {
 
         void playPreviousShort();
 
+        /** User pulled down on the first Short: fetch a fresh Shorts feed. */
+        default void refreshShortsFeed() {}
+
         /** Hold (or drop) the playing short's last frame over the video while the next one opens. */
         void freezeShortFrame(boolean freeze);
 
@@ -788,6 +791,10 @@ final class ShortsOverlay {
         mDragFrom = Float.NaN;
         boolean fling = Math.abs(yVelocity) > FLING_PX_PER_S && Math.signum(yVelocity) == Math.signum(dy);
         if (dy == 0 || mPeekVideo == null || !(far || fling)) {
+            if (swiped && dy > height * 0.12f && mPeekVideo == null && mPeekDir == -1) {
+                com.newtube.mobile.ui.common.Haptics.tick(mVideo);
+                mHost.refreshShortsFeed();
+            }
             mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(new DecelerateInterpolator())
                     .withEndAction(this::hidePeek).start();
             return;

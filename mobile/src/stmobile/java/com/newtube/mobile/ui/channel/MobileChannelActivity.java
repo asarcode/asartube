@@ -1032,7 +1032,19 @@ public class MobileChannelActivity extends MobileActivity
         if (mPreview != null) {
             mPreview.continueInto(video);
         }
+        boolean openingShort = video != null && video.hasVideo()
+                && (video.belongsToShorts() || ShortsFilter.isShort(video));
+        if (openingShort) {
+            com.newtube.mobile.ui.playback.PlayerTransitionBridge.clear();
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn =
+                    android.os.SystemClock.uptimeMillis();
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsFromTab = false;
+            com.newtube.mobile.ui.playback.MobilePlaybackActivity.clearPausedShorts();
+        }
         mPresenter.onVideoItemClicked(video);
+        if (openingShort) {
+            overridePendingTransition(0, R.anim.mobile_stay);
+        }
     }
 
     private boolean onVideoLongClicked(Video video) {
