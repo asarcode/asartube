@@ -970,12 +970,12 @@
     <string name="mobile_settings_fixed_top_summary">The top bar stays on screen while you scroll</string>
     <string name="mobile_settings_fixed_nav">Fixed Nav Bar</string>
     <string name="mobile_settings_fixed_nav_summary">The bottom bar stays on screen while you scroll</string>
-    <string name="mobile_settings_youtube_mode">OG Mode</string>
+    <string name="mobile_settings_youtube_mode">YouTube Mode</string>
     <string name="mobile_settings_corners">Corners</string>
     <string name="mobile_settings_corners_summary">How round video cards and Shorts are, from square to very round</string>
     <string name="mobile_settings_video_corners">Video cards</string>
     <string name="mobile_settings_short_corners">Shorts</string>
-    <string name="mobile_settings_youtube_mode_summary">Square video cards everywhere and the bottom bar docked to the bottom edge, frosted glass, like YouTube</string>
+    <string name="mobile_settings_youtube_mode_summary">Solid YouTube-style header, rounded-rect chips, square cards, docked bottom bar, and bare icons on Shorts &amp; Watch</string>
     <string name="settings_what_this_does">What this does</string>
     <string name="mobile_settings_force_quality">Force quality</string>
     <string name="mobile_settings_codec">Preferred codec</string>
