@@ -162,6 +162,10 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         super.onViewCreated(view, savedInstanceState);
         // MEETUBE(glass): the top bar frosts the rows scrolling under it.
         com.newtube.mobile.ui.common.Glass.blur(view.findViewById(R.id.settings_bar), view.findViewById(R.id.settings_blur_target));
+        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(requireContext())) {
+            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(view.findViewById(R.id.settings_bar), true);
+            view.setBackgroundColor(com.newtube.mobile.ui.common.YouTubeMode.surfaceColor(requireContext()));
+        }
         blendIntoStatusBar(view);
         if (SettingsPages.ROOT.equals(mPageId)) {
             View search = view.findViewById(R.id.settings_search_field);

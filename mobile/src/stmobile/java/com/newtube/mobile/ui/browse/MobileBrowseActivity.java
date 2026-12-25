@@ -568,18 +568,33 @@ public class MobileBrowseActivity extends MobileActivity
         // pad itself by that inset too - Material does, whatever paddingBottomSystemWindowInsets says.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
+            com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
             // MEETUBE(youtube mode): docked to the bottom edge; the pages end above its full height.
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(findViewById(R.id.mobile_nav_glass), height -> {
+            com.newtube.mobile.ui.common.GlassView navBar = findViewById(R.id.mobile_nav_glass);
+            com.newtube.mobile.ui.common.YouTubeMode.dockBar(navBar, height -> {
                 for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
                     com.newtube.mobile.ui.common.YouTubeMode.padBottom(findViewById(id), height);
                 }
             });
+            com.newtube.mobile.ui.common.YouTubeMode.styleNavBar(navBar);
+            View ytYouGlow = findViewById(R.id.mobile_you_glow);
+            if (ytYouGlow != null) ytYouGlow.setVisibility(View.GONE);
+            com.newtube.mobile.ui.common.YouTubeMode.flattenGlass(findViewById(R.id.mobile_you_panel));
+            View accountsBtn = findViewById(R.id.mobile_you_accounts);
+            if (accountsBtn != null && accountsBtn.getParent() instanceof View) {
+                com.newtube.mobile.ui.common.YouTubeMode.stylePill((View) accountsBtn.getParent(), 999f);
+            }
+            View settingsBtn = findViewById(R.id.mobile_you_settings);
+            if (settingsBtn != null && settingsBtn.getParent() instanceof View) {
+                com.newtube.mobile.ui.common.YouTubeMode.stylePill((View) settingsBtn.getParent(), 999f);
+            }
         }
         // The top pills are glass over the page: the page's lists start under their row, padded by
         // its height.
         View topGlass = findViewById(R.id.mobile_top_glass);
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
             setUpYouTubeTopBar();
+            com.newtube.mobile.ui.common.YouTubeMode.styleHeader(topGlass, findViewById(R.id.mobile_brand_glass));
         } else {
             com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_brand_glass), findViewById(R.id.mobile_blur_target));
             com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_actions_glass), findViewById(R.id.mobile_blur_target));

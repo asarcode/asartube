@@ -180,6 +180,11 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         // frost runs up under the status bar and the list scrolls under the gesture bar.
         Glass.blur((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.mobile_notif_bar),
                 findViewById(R.id.mobile_notif_source));
+        com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
+        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
+            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(findViewById(R.id.mobile_notif_bar), true);
+            com.newtube.mobile.ui.common.YouTubeMode.flattenGlass(findViewById(R.id.mobile_notif_chip_track));
+        }
         underBars(findViewById(R.id.mobile_notif_bar), GROW, KEEP);
         underBars(mList, PAD, PAD);
         underBars(findViewById(R.id.mobile_notif_chip_track), MARGIN, KEEP);

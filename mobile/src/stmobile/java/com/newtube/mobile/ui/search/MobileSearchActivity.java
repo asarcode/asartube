@@ -185,6 +185,11 @@ public class MobileSearchActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_search);
+        com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
+        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
+            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(findViewById(R.id.mobile_search_frost), true);
+            com.newtube.mobile.ui.common.YouTubeMode.flattenGlass(findViewById(R.id.mobile_search_shell));
+        }
 
         View morphRoot = findViewById(R.id.mobile_search_shell);
         int[] from = sPendingFrom;

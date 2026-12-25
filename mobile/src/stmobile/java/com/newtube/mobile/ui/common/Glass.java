@@ -67,6 +67,9 @@ public final class Glass {
      * unset, its player's switch above. The lock and its locked twin share one.
      */
     public static boolean buttonBubble(android.content.Context context, String id) {
+        if (YouTubeMode.isOn(context)) {
+            return false;
+        }
         if ("mobile_player_unlock".equals(id)) {
             id = "mobile_player_lock";
         }

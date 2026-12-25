@@ -98,26 +98,104 @@ public final class YouTubeMode {
         return ThemeMode.isLight(context) ? 0xFFFFFFFF : 0xFF0F0F0F;
     }
 
+    /** Crisp YouTube secondary pill / button color (#272727 dark, #F2F2F2 light). */
+    public static int pillColor(Context context) {
+        return ThemeMode.isLight(context) ? 0xFFF2F2F2 : 0xFF272727;
+    }
+
     /** Subtle YouTube divider hairline (#E5E5E5 light, #262626 dark). */
     public static int dividerColor(Context context) {
         return ThemeMode.isLight(context) ? 0xFFE5E5E5 : 0xFF262626;
     }
 
-    /** Style the top header bar and brand container as a solid flat YouTube-style header. */
+    /** Primary text/icon ink (#0F0F0F light, #F1F1F1 dark). */
+    public static int onSurfaceColor(Context context) {
+        return ThemeMode.isLight(context) ? 0xFF0F0F0F : 0xFFF1F1F1;
+    }
+
+    /** Recursively remove glass tint, rim, and elevation so floating pills become flat YouTube chrome. */
+    public static void flattenGlass(@androidx.annotation.Nullable View view) {
+        if (view == null) {
+            return;
+        }
+        if (view instanceof GlassView) {
+            GlassView gv = (GlassView) view;
+            gv.setTint(0x00000000);
+            gv.setRim(false);
+            gv.setElevation(0f);
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) view;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                flattenGlass(vg.getChildAt(i));
+            }
+        }
+    }
+
+    /** Apply solid YouTube surface color to an Activity root/content background. */
+    public static void styleScreenRoot(@androidx.annotation.Nullable android.app.Activity activity) {
+        if (activity == null || !isOn(activity)) {
+            return;
+        }
+        int bg = surfaceColor(activity);
+        if (activity.getWindow() != null) {
+            activity.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bg));
+        }
+        View content = activity.findViewById(android.R.id.content);
+        if (content != null) {
+            content.setBackgroundColor(bg);
+        }
+    }
+
+    /** Give any bar a solid YouTube surface background with an optional top or bottom hairline divider. */
+    public static void styleHairlineBar(@androidx.annotation.Nullable View bar, boolean bottomHairline) {
+        if (bar == null || !isOn(bar.getContext())) {
+            return;
+        }
+        Context context = bar.getContext();
+        int surface = surfaceColor(context);
+        if (bar instanceof GlassView) {
+            GlassView gv = (GlassView) bar;
+            gv.setTint(surface);
+            gv.setRim(false);
+            gv.setElevation(0f);
+        } else {
+            bar.setElevation(0f);
+        }
+        int h = Math.max(1, Math.round(context.getResources().getDisplayMetrics().density * 0.75f));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(surface);
+        android.graphics.drawable.GradientDrawable hairline = new android.graphics.drawable.GradientDrawable();
+        hairline.setColor(dividerColor(context));
+        hairline.setSize(-1, h);
+        android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[] {bg, hairline});
+        ld.setLayerGravity(1, (bottomHairline ? android.view.Gravity.BOTTOM : android.view.Gravity.TOP)
+                | android.view.Gravity.FILL_HORIZONTAL);
+        ld.setLayerHeight(1, h);
+        bar.setBackground(ld);
+    }
+
+    /** Style a button/tile/card as a flat YouTube rounded pill (#272727 dark, #F2F2F2 light). */
+    public static void stylePill(@androidx.annotation.Nullable View view, float cornerDp) {
+        if (view == null || !isOn(view.getContext())) {
+            return;
+        }
+        float dp = view.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(pillColor(view.getContext()));
+        d.setCornerRadius(cornerDp * dp);
+        view.setBackground(d);
+        view.setElevation(0f);
+    }
+
+    /** Style the top header bar and all glass pills inside it as a solid flat YouTube-style header. */
     public static void styleHeader(@androidx.annotation.Nullable View topBar, @androidx.annotation.Nullable View brandGlass) {
         if (topBar == null || !isOn(topBar.getContext())) {
             return;
         }
-        Context context = topBar.getContext();
-        float dp = context.getResources().getDisplayMetrics().density;
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(surfaceColor(context));
-        android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
-        line.setColor(dividerColor(context));
-        android.graphics.drawable.LayerDrawable layers = new android.graphics.drawable.LayerDrawable(
-                new android.graphics.drawable.Drawable[] {bg, line});
-        layers.setLayerInset(1, 0, Math.round(55 * dp), 0, 0);
-        topBar.setBackground(bg);
+        styleHairlineBar(topBar, true);
+        flattenGlass(topBar);
         if (brandGlass instanceof GlassView) {
             GlassView gv = (GlassView) brandGlass;
             gv.setTint(0x00000000);
@@ -134,19 +212,6 @@ public final class YouTubeMode {
         if (bar == null || !isOn(bar.getContext())) {
             return;
         }
-        Context context = bar.getContext();
-        bar.setTint(surfaceColor(context));
-        bar.setRim(false);
-        bar.setElevation(0f);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(surfaceColor(context));
-        android.graphics.drawable.GradientDrawable hairline = new android.graphics.drawable.GradientDrawable();
-        hairline.setColor(dividerColor(context));
-        hairline.setSize(-1, Math.max(1, Math.round(context.getResources().getDisplayMetrics().density * 0.75f)));
-        android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(
-                new android.graphics.drawable.Drawable[] {bg, hairline});
-        ld.setLayerGravity(1, android.view.Gravity.TOP | android.view.Gravity.FILL_HORIZONTAL);
-        ld.setLayerHeight(1, Math.max(1, Math.round(context.getResources().getDisplayMetrics().density * 0.75f)));
-        bar.setBackground(ld);
+        styleHairlineBar(bar, false);
     }
 }
