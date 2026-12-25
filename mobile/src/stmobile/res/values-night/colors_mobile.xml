@@ -43,7 +43,7 @@
     <color name="meetube_glass_tint">#66000000</color>
     <!-- MEETUBE(stats): a milky frost over a blurred page, for a card on the greeting's glass. -->
     <color name="meetube_frost_tint">#2EFFFFFF</color>
-    <color name="meetube_youtube_nav_tint">#C70A0A0A</color>
+    <color name="meetube_youtube_nav_tint">#FF0F0F0F</color>
     <color name="meetube_glass_button">#66000000</color>
     <color name="meetube_watch_card">#17FFFFFF</color>
     <!-- MEETUBE(issue #250): dark like the rest of the app's glass, not a white lift. -->

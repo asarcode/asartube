@@ -64,6 +64,7 @@ public final class GlassNavBar {
         ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
         if (YouTubeMode.isOn(activity)) {
             YouTubeMode.dockBar(bar, null);
+            YouTubeMode.styleNavBar(bar);
         } else {
             capWidth();
         }

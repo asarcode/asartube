@@ -26,6 +26,9 @@ final class BrowseTopBar {
         mBack = activity.findViewById(R.id.mobile_title_back);
         mMark = activity.findViewById(R.id.mobile_brand_mark);
         syncMark(activity);
+        com.newtube.mobile.ui.common.YouTubeMode.styleHeader(
+                activity.findViewById(R.id.mobile_top_glass),
+                activity.findViewById(R.id.mobile_brand_glass));
         mBack.setOnClickListener(v -> onBack.run());
         // MEETUNE: on a tab the brand pill opens MeeTune; on a sub-screen it goes back.
         activity.findViewById(R.id.mobile_brand_glass).setOnClickListener(v -> {

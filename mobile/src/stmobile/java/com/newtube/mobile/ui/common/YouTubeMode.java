@@ -92,4 +92,61 @@ public final class YouTubeMode {
             view.requestLayout();
         }
     }
+
+    /** Crisp YouTube surface color (#0F0F0F dark, #FFFFFF light). */
+    public static int surfaceColor(Context context) {
+        return ThemeMode.isLight(context) ? 0xFFFFFFFF : 0xFF0F0F0F;
+    }
+
+    /** Subtle YouTube divider hairline (#E5E5E5 light, #262626 dark). */
+    public static int dividerColor(Context context) {
+        return ThemeMode.isLight(context) ? 0xFFE5E5E5 : 0xFF262626;
+    }
+
+    /** Style the top header bar and brand container as a solid flat YouTube-style header. */
+    public static void styleHeader(@androidx.annotation.Nullable View topBar, @androidx.annotation.Nullable View brandGlass) {
+        if (topBar == null || !isOn(topBar.getContext())) {
+            return;
+        }
+        Context context = topBar.getContext();
+        float dp = context.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(surfaceColor(context));
+        android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
+        line.setColor(dividerColor(context));
+        android.graphics.drawable.LayerDrawable layers = new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[] {bg, line});
+        layers.setLayerInset(1, 0, Math.round(55 * dp), 0, 0);
+        topBar.setBackground(bg);
+        if (brandGlass instanceof GlassView) {
+            GlassView gv = (GlassView) brandGlass;
+            gv.setTint(0x00000000);
+            gv.setRim(false);
+            gv.setElevation(0f);
+        } else if (brandGlass != null) {
+            brandGlass.setBackground(null);
+            brandGlass.setElevation(0f);
+        }
+    }
+
+    /** Style the docked bottom nav bar as a solid flat YouTube bottom bar with top hairline. */
+    public static void styleNavBar(@androidx.annotation.Nullable GlassView bar) {
+        if (bar == null || !isOn(bar.getContext())) {
+            return;
+        }
+        Context context = bar.getContext();
+        bar.setTint(surfaceColor(context));
+        bar.setRim(false);
+        bar.setElevation(0f);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(surfaceColor(context));
+        android.graphics.drawable.GradientDrawable hairline = new android.graphics.drawable.GradientDrawable();
+        hairline.setColor(dividerColor(context));
+        hairline.setSize(-1, Math.max(1, Math.round(context.getResources().getDisplayMetrics().density * 0.75f)));
+        android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(
+                new android.graphics.drawable.Drawable[] {bg, hairline});
+        ld.setLayerGravity(1, android.view.Gravity.TOP | android.view.Gravity.FILL_HORIZONTAL);
+        ld.setLayerHeight(1, Math.max(1, Math.round(context.getResources().getDisplayMetrics().density * 0.75f)));
+        bar.setBackground(ld);
+    }
 }
