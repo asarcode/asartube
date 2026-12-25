@@ -466,48 +466,15 @@ public class PinchZoomLayout extends FrameLayout {
             mGlowTop = e.top;
             mGlowBottom = e.bottom;
         }
-        if (sharpEnds) {
-            // MEETUBE(issue #437): a clip, not an offscreen layer erased outside the picture: on an
-            // Android 13 phone that layer left the whole short black. Square corners, as before.
-            int clip = canvas.save();
-            if (!e.isEmpty()) canvas.clipRect(e);
-            boolean more = super.drawChild(canvas, child, drawingTime);
-            canvas.restoreToCount(clip);
-            return more;
+        // Always clip directly instead of wrapping the TextureView in an offscreen saveLayer +
+        // DST_OUT erase: offscreen layers can leave Shorts completely black (audio plays, no video)
+        // on many Android devices (see issue #437) and cost a full-screen GPU pass every frame.
+        int clip = canvas.save();
+        if (!e.isEmpty()) {
+            canvas.clipRect(e);
         }
-        boolean fadeBottom = mFadeBottom && com.newtube.mobile.ui.browse.NavTabs.shortsNav(getContext());
-        if (e.left <= left && e.right >= right) {
-            // MEETUBE(shorts swipe): a full-width picture with square ends erases at most a strip at
-            // its foot. The whole short in an offscreen layer every frame (even with nothing to
-            // erase) was a full-screen pass of GPU time on each frame of a swipe; now only the
-            // strip, if any, goes through a layer.
-            int strip = fadeBottom ? Math.max(top, e.bottom - fadeY) : bottom;
-            int plain = canvas.save();
-            canvas.clipRect(left, top, right, strip);
-            boolean more = super.drawChild(canvas, child, drawingTime);
-            canvas.restoreToCount(plain);
-            if (strip < bottom) {
-                int layer = canvas.saveLayer(left, strip, right, bottom, null);
-                super.drawChild(canvas, child, drawingTime);
-                mFadePaint.setShader(mFadeBottomShader);
-                canvas.drawRect(e.left, e.bottom - fadeY, e.right, e.bottom, mFadePaint);
-                mFadePaint.setShader(null);
-                canvas.restoreToCount(layer);
-            }
-            return more;
-        }
-        int save = canvas.saveLayer(left, top, right, bottom, null);
         boolean more = super.drawChild(canvas, child, drawingTime);
-        // The top stays a hard edge. MEETUBE(issue #447): full screen the bottom is hard too:
-        // buttons held away, or no tab bar under the short (turned off, or a low-end phone).
-        if (fadeBottom) {
-            mFadePaint.setShader(mFadeBottomShader);
-            canvas.drawRect(e.left, e.bottom - fadeY, e.right, e.bottom, mFadePaint);
-            mFadePaint.setShader(null);
-        }
-        if (e.left > left) canvas.drawRect(left, e.top, e.left, e.bottom, mFadePaint);
-        if (e.right < right) canvas.drawRect(e.right, e.top, right, e.bottom, mFadePaint);
-        canvas.restoreToCount(save);
+        canvas.restoreToCount(clip);
         return more;
     }
 

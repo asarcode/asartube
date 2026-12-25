@@ -1696,6 +1696,15 @@ public class MobilePlaybackActivity extends MobileActivity
                             mVideoArea.setTranslationY(0f);
                         }
                     }
+                    if (mHdrSurface != null) {
+                        mHdrSurface.setVisibility(View.GONE);
+                    }
+                    mHdrOutput = false;
+                    mHdrSwapPending = false;
+                    if (mShortFreeze != null) {
+                        mShortFreeze.setVisibility(View.GONE);
+                        mShortFreeze.setImageDrawable(null);
+                    }
                     if (mVideoTexture != null) {
                         reattachVideoTexture();
                         mVideoTexture.setVisibility(View.VISIBLE);
