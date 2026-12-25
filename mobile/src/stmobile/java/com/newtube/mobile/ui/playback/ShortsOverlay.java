@@ -791,7 +791,8 @@ final class ShortsOverlay {
         mDragFrom = Float.NaN;
         boolean fling = Math.abs(yVelocity) > FLING_PX_PER_S && Math.signum(yVelocity) == Math.signum(dy);
         if (dy == 0 || mPeekVideo == null || !(far || fling)) {
-            if (swiped && dy > height * 0.12f && mPeekVideo == null && mPeekDir == -1) {
+            float minPull = Math.min(height * 0.08f, 72f * mVideo.getResources().getDisplayMetrics().density);
+            if (swiped && dy > minPull && mPeekVideo == null && mPeekDir <= 0) {
                 com.newtube.mobile.ui.common.Haptics.tick(mVideo);
                 mHost.refreshShortsFeed();
             }

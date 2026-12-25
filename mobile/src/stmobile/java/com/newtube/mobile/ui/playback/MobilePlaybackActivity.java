@@ -952,16 +952,16 @@ public class MobilePlaybackActivity extends MobileActivity
         float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
         mVideoArea.setPivotX(w * 0.5f);
         mVideoArea.setPivotY(h * 0.5f);
-        float fromScale = in ? (centerZoom ? 0.86f : 1f) : 1f;
-        float toScale = in ? 1f : (centerZoom ? 0.86f : 1f);
-        float fromAlpha = in ? 0f : mVideoArea.getAlpha();
+        float fromScale = in ? (centerZoom ? 0.65f : 1f) : 1f;
+        float toScale = in ? 1f : (centerZoom ? 0.65f : 1f);
+        float fromAlpha = in ? 0.25f : mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
         mVideoArea.setScaleX(fromScale);
         mVideoArea.setScaleY(fromScale);
         mVideoArea.setAlpha(fromAlpha);
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
         mSlideShortAnim = anim;
-        anim.setDuration(in ? (centerZoom ? 220 : 160) : 180);
+        anim.setDuration(in ? (centerZoom ? 240 : 160) : 180);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
@@ -1018,6 +1018,16 @@ public class MobilePlaybackActivity extends MobileActivity
                 setBackdropAlpha(255);
             }
         });
+        if (in) {
+            mVideoArea.postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed() && mSlideShortAnim == null && mVideoArea.getAlpha() < 0.99f) {
+                    mVideoArea.setAlpha(1f);
+                    mVideoArea.setScaleX(1f);
+                    mVideoArea.setScaleY(1f);
+                    setBackdropAlpha(255);
+                }
+            }, 350);
+        }
     }
 
     /**
@@ -1042,12 +1052,12 @@ public class MobilePlaybackActivity extends MobileActivity
         setBackdropAlpha(0);
         android.animation.ValueAnimator fade = android.animation.ValueAnimator.ofFloat(1f, 0f);
         mFadeWindowAnim = fade;
-        fade.setDuration(190);
+        fade.setDuration(200);
         fade.setInterpolator(Motion.EMPHASIZED_ACCELERATE);
         fade.addUpdateListener(a -> {
             float alpha = (float) a.getAnimatedValue();
             if (mVideoArea != null) {
-                float s = 0.86f + 0.14f * alpha;
+                float s = 0.65f + 0.35f * alpha;
                 mVideoArea.setScaleX(s);
                 mVideoArea.setScaleY(s);
                 mVideoArea.setAlpha(alpha);
@@ -1687,8 +1697,12 @@ public class MobilePlaybackActivity extends MobileActivity
                         }
                     }
                     if (mVideoTexture != null) {
+                        reattachVideoTexture();
                         mVideoTexture.setVisibility(View.VISIBLE);
-                        mVideoTexture.setAlpha(mHdrOutput ? 0f : 1f);
+                        mVideoTexture.setAlpha(1f);
+                        if (mPlayer != null && mSessionSurface != null && mSessionSurface.isValid()) {
+                            mPlayer.setVideoSurface(mSessionSurface);
+                        }
                     }
                     setupShortsNav(); // Browse's tabs as they are now
                     com.newtube.mobile.ui.browse.MobileBrowseActivity.shortsOpening(); // a short from a card too
@@ -4022,7 +4036,7 @@ public class MobilePlaybackActivity extends MobileActivity
         float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
         mVideoArea.setPivotX(w * 0.5f);
         mVideoArea.setPivotY(h * 0.5f);
-        float scale = 1f - 0.14f * p;
+        float scale = 1f - 0.35f * p;
         mVideoArea.setTranslationY(0f);
         mVideoArea.setTranslationX(0f);
         mVideoArea.setScaleX(scale);
@@ -8574,6 +8588,16 @@ public class MobilePlaybackActivity extends MobileActivity
                 : ImageView.ScaleType.FIT_CENTER);
         if (item.belongsToShorts() && !isFinishing() && !isDestroyed()) {
             ShortsOverlay.portrait(this, item.videoId).placeholder(seed).error(seed).into(mVideoStill);
+            final String shortId = item.videoId;
+            mVideoStill.postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed() && Helpers.equals(shortId, mStillVideoId)
+                        && mPlayer != null && mPlayer.getPlaybackState() == Player.STATE_READY
+                        && mVideoStill != null && mVideoStill.getVisibility() == View.VISIBLE) {
+                    mStillAwaitReady = false;
+                    mStillAwaitFrame = false;
+                    hideVideoStill(false, "shorts-fallback");
+                }
+            }, 900);
             return;
         }
         String thumb = ClickbaitRemover.updateThumbnail(item, MainUIData.instance(this).getThumbQuality());
@@ -9577,10 +9601,19 @@ public class MobilePlaybackActivity extends MobileActivity
                     }
                     com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist playlist =
                             com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist.instance();
+                    Video first = fresh.get(0);
+                    if (fresh.size() > 1 && Helpers.equals(first.videoId, mWatchVideoId)) {
+                        for (int i = 1; i < fresh.size(); i++) {
+                            if (!Helpers.equals(fresh.get(i).videoId, mWatchVideoId)) {
+                                first = fresh.remove(i);
+                                fresh.add(0, first);
+                                break;
+                            }
+                        }
+                    }
                     playlist.clear();
                     playlist.addAll(fresh);
                     com.newtube.mobile.ui.common.ShortsFeedTail.arm();
-                    Video first = fresh.get(0);
                     playlist.setCurrent(first);
                     if (mPresenter != null) {
                         mPresenter.openVideo(first);
@@ -10462,13 +10495,19 @@ public class MobilePlaybackActivity extends MobileActivity
     private void computeCenterMorphTarget() {
         mMorphCropX = 0f;
         mMorphCropY = 0f;
-        Rect video = new Rect(0, 0, mVideoArea.getWidth(), mVideoArea.getHeight());
-        mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
-        float scale = 0.86f;
+        int vw = mVideoArea.getWidth() > 0 ? mVideoArea.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        int vh = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
+        Rect video = new Rect(0, 0, vw, vh);
+        if (mVideoArea.getWidth() > 0 && mVideoArea.getHeight() > 0) {
+            mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
+        }
+        float scale = 0.65f;
         mMorphScaleX = scale;
         mMorphScaleY = scale;
-        float cx = mContainer.getWidth() * 0.5f;
-        float cy = mContainer.getHeight() * 0.5f;
+        float cw = mContainer.getWidth() > 0 ? mContainer.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        float ch = mContainer.getHeight() > 0 ? mContainer.getHeight() : getResources().getDisplayMetrics().heightPixels;
+        float cx = cw * 0.5f;
+        float cy = ch * 0.5f;
         mMorphTx = cx - video.width() * scale * 0.5f - video.left;
         mMorphTy = cy - video.height() * scale * 0.5f - video.top;
     }
