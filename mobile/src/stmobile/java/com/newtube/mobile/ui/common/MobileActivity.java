@@ -90,7 +90,9 @@ public abstract class MobileActivity extends MotherActivity {
         if (mScreenPeek != null && (mScreenPeek.isLeaving() || isFinishing())) {
             return true; // MEETUBE(back peek): not for the page sliding off
         }
-        Haptics.onTouch(getWindow().peekDecorView(), event); // MEETUBE(haptics): every tap clicks
+        View decor = getWindow().peekDecorView();
+        Haptics.onTouch(decor, event); // MEETUBE(haptics): every tap clicks
+        SpringPress.onTouch(decor, event); // smooth spring press bounce on every tap
         return super.dispatchTouchEvent(event);
     }
 

@@ -215,6 +215,13 @@ final class ShortsOverlay {
     /** The new short's bind, held until the old one has slid away (its text slides with it). */
     @Nullable
     private Video mPendingBind;
+    @Nullable
+    private FrameLayout mRefreshBadge;
+    @Nullable
+    private android.widget.ImageView mRefreshArrow;
+    @Nullable
+    private android.widget.ProgressBar mRefreshSpinner;
+    private boolean mRefreshing;
 
     ShortsOverlay(@NonNull View root, @NonNull View video, @NonNull Host host, @NonNull Watch watch) {
         mOverlay = root.findViewById(R.id.mobile_shorts_overlay);
@@ -243,6 +250,7 @@ final class ShortsOverlay {
         mPeekPlayer = new ShortsPeekPlayer(root.getContext(), mPeekFrame, this::onPeekFrame);
         mProgress = root.findViewById(R.id.mobile_shorts_progress);
         ShortsSeen.load(root.getContext());
+        setupRefreshBadge(root.getContext());
 
         forward(R.id.mobile_shorts_like, watch.like, () -> mLikeTapAt = android.os.SystemClock.uptimeMillis());
         forward(R.id.mobile_shorts_dislike, watch.dislike, () -> mDislikeTapAt = android.os.SystemClock.uptimeMillis());
@@ -759,6 +767,118 @@ final class ShortsOverlay {
         return mPaging || mPeekDir != 0;
     }
 
+    private void setupRefreshBadge(@NonNull Context context) {
+        if (!(mOverlay instanceof FrameLayout)) {
+            return;
+        }
+        float d = context.getResources().getDisplayMetrics().density;
+        int size = Math.round(44 * d);
+        FrameLayout badge = new FrameLayout(context);
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        bg.setColor(0xE618181E);
+        bg.setStroke(Math.round(d), 0x44FFFFFF);
+        badge.setBackground(bg);
+        badge.setElevation(10 * d);
+        badge.setAlpha(0f);
+        badge.setScaleX(0.6f);
+        badge.setScaleY(0.6f);
+        badge.setTranslationY(-size);
+        badge.setVisibility(View.GONE);
+
+        android.widget.ImageView arrow = new android.widget.ImageView(context);
+        arrow.setImageResource(R.drawable.ic_menu_refresh);
+        arrow.setColorFilter(android.graphics.Color.WHITE);
+        int pad = Math.round(10 * d);
+        arrow.setPadding(pad, pad, pad, pad);
+        badge.addView(arrow, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        android.widget.ProgressBar spinner = new android.widget.ProgressBar(context);
+        spinner.setIndeterminate(true);
+        spinner.getIndeterminateDrawable().setColorFilter(
+                android.graphics.Color.WHITE, android.graphics.PorterDuff.Mode.SRC_IN);
+        spinner.setPadding(pad, pad, pad, pad);
+        spinner.setVisibility(View.GONE);
+        badge.addView(spinner, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size, android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
+        lp.topMargin = Math.round(52 * d);
+        ((FrameLayout) mOverlay).addView(badge, lp);
+
+        mRefreshBadge = badge;
+        mRefreshArrow = arrow;
+        mRefreshSpinner = spinner;
+    }
+
+    private void updateRefreshPull(float dy) {
+        if (mRefreshBadge == null || mRefreshing) {
+            return;
+        }
+        float d = mVideo.getResources().getDisplayMetrics().density;
+        float height = Math.max(1, mVideo.getHeight());
+        float threshold = Math.min(height * 0.08f, 72f * d);
+        if (dy > 4f * d && mPeekVideo == null && mPeekDir <= 0) {
+            float p = Math.min(1.2f, dy / Math.max(1f, threshold));
+            mRefreshBadge.animate().cancel();
+            mRefreshBadge.setVisibility(View.VISIBLE);
+            mRefreshBadge.setAlpha(Math.min(1f, p));
+            float s = 0.6f + 0.4f * Math.min(1f, p);
+            mRefreshBadge.setScaleX(s);
+            mRefreshBadge.setScaleY(s);
+            mRefreshBadge.setTranslationY(Math.min(dp(56), dy * 0.35f) - dp(16));
+            if (mRefreshArrow != null) {
+                mRefreshArrow.setVisibility(View.VISIBLE);
+                mRefreshArrow.setRotation(p * 270f);
+            }
+            if (mRefreshSpinner != null) {
+                mRefreshSpinner.setVisibility(View.GONE);
+            }
+        } else if (mRefreshBadge.getVisibility() == View.VISIBLE) {
+            mRefreshBadge.setVisibility(View.GONE);
+        }
+    }
+
+    void setRefreshing(boolean refreshing) {
+        mRefreshing = refreshing;
+        if (mRefreshBadge == null) {
+            return;
+        }
+        mRefreshBadge.animate().cancel();
+        if (refreshing) {
+            mRefreshBadge.setVisibility(View.VISIBLE);
+            if (mRefreshArrow != null) mRefreshArrow.setVisibility(View.GONE);
+            if (mRefreshSpinner != null) mRefreshSpinner.setVisibility(View.VISIBLE);
+            mRefreshBadge.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .translationY(dp(24))
+                    .setDuration(180)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        } else {
+            mRefreshBadge.animate()
+                    .alpha(0f)
+                    .scaleX(0.5f)
+                    .scaleY(0.5f)
+                    .translationY(-dp(36))
+                    .setDuration(200)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .withEndAction(() -> {
+                        if (mRefreshBadge != null && !mRefreshing) {
+                            mRefreshBadge.setVisibility(View.GONE);
+                        }
+                    })
+                    .start();
+        }
+    }
+
+    private float dp(float v) {
+        return v * mVideo.getResources().getDisplayMetrics().density;
+    }
+
     /** The short follows the finger; the neighbour's thumbnail comes in behind it. */
     void drag(float dy) {
         int dir = dy < 0 ? 1 : dy > 0 ? -1 : 0; // finger up: the next short comes up from below
@@ -775,6 +895,7 @@ final class ShortsOverlay {
         }
         mVideo.animate().cancel();
         mVideo.setTranslationY(mPeekVideo != null ? dy : dy * RUBBER_BAND);
+        updateRefreshPull(dy);
     }
 
     void release(float dy, float yVelocity) {
@@ -792,9 +913,12 @@ final class ShortsOverlay {
         boolean fling = Math.abs(yVelocity) > FLING_PX_PER_S && Math.signum(yVelocity) == Math.signum(dy);
         if (dy == 0 || mPeekVideo == null || !(far || fling)) {
             float minPull = Math.min(height * 0.08f, 72f * mVideo.getResources().getDisplayMetrics().density);
-            if (swiped && dy > minPull && mPeekVideo == null && mPeekDir <= 0) {
+            if (swiped && dy > minPull && mPeekVideo == null && mPeekDir <= 0 && !mRefreshing) {
                 com.newtube.mobile.ui.common.Haptics.tick(mVideo);
+                setRefreshing(true);
                 mHost.refreshShortsFeed();
+            } else if (!mRefreshing) {
+                setRefreshing(false);
             }
             mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(new DecelerateInterpolator())
                     .withEndAction(this::hidePeek).start();

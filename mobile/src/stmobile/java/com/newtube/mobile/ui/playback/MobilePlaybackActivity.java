@@ -1673,9 +1673,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // MEETUBE(issue #265): sideways the whole short has crisp left and right edges on the blur.
             // MEETUBE(shorts-pip): none in PiP - the short fills the little window, and its faded,
             // rounded ends there showed as blurred corners.
-            mVideoArea.setEdgeFade(isShortsMode() && !isLandscape() && !mIsInPip ? glass : null,
-                    mPlayerView != null ? mPlayerView.getContentFrame() : null,
-                    dp(24));
+            mVideoArea.setEdgeFade(null, null, 0);
             return insets;
         });
         mShorts = new ShortsOverlay(getWindow().getDecorView(), mVideoArea, new ShortsOverlay.Host() {
@@ -7954,6 +7952,11 @@ public class MobilePlaybackActivity extends MobileActivity
                     liftLoadingStill("hdr");
                 }
             }
+            if (isShortsMode() && mVideoStill != null && mVideoStill.getVisibility() == View.VISIBLE) {
+                mStillAwaitReady = false;
+                mStillAwaitFrame = false;
+                hideVideoStill(false, "shorts-first-frame");
+            }
             maybeLiftStillAtFrame();
             onVideoShapeKnown();
             MiniPlayerBridge.releaseFreeze(); // back from a short: the card may show the video now
@@ -9571,12 +9574,27 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         mRefreshingShorts = true;
+        if (mShorts != null) {
+            mShorts.setRefreshing(true);
+        }
+        if (mVideoArea != null) {
+            mVideoArea.postDelayed(() -> {
+                if (mRefreshingShorts) {
+                    mRefreshingShorts = false;
+                    if (mShorts != null) {
+                        mShorts.setRefreshing(false);
+                    }
+                }
+            }, 10_000);
+        }
         com.newtube.mobile.ui.common.ShortsFeedTail.reset();
-        com.newtube.mobile.ui.common.MobileSnackbar.show(this, "Refreshing Shorts...");
         com.liskovsoft.mediaserviceinterfaces.ContentService content =
                 com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService();
         if (content == null) {
             mRefreshingShorts = false;
+            if (mShorts != null) {
+                mShorts.setRefreshing(false);
+            }
             return;
         }
         java.util.List<Video> fresh = new java.util.ArrayList<>();
@@ -9599,12 +9617,18 @@ public class MobilePlaybackActivity extends MobileActivity
                 }),
                 error -> runOnUiThread(() -> {
                     mRefreshingShorts = false;
+                    if (mShorts != null) {
+                        mShorts.setRefreshing(false);
+                    }
                     if (!isFinishing() && !isDestroyed()) {
                         com.newtube.mobile.ui.common.MobileSnackbar.show(this, getString(R.string.mobile_watch_offline));
                     }
                 }),
                 () -> runOnUiThread(() -> {
                     mRefreshingShorts = false;
+                    if (mShorts != null) {
+                        mShorts.setRefreshing(false);
+                    }
                     if (isFinishing() || isDestroyed() || fresh.isEmpty()) {
                         return;
                     }
@@ -9624,6 +9648,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     playlist.addAll(fresh);
                     com.newtube.mobile.ui.common.ShortsFeedTail.arm();
                     playlist.setCurrent(first);
+                    mStillVideoId = null;
                     if (mPresenter != null) {
                         mPresenter.openVideo(first);
                     }

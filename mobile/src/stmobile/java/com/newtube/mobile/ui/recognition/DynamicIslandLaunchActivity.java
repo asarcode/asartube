@@ -110,8 +110,12 @@ public class DynamicIslandLaunchActivity extends Activity {
     }
 
     private void launchService(int projectionCode, @Nullable Intent projectionData) {
+        overridePendingTransition(0, 0);
         Intent svc = new Intent(this, DynamicIslandMusicService.class)
                 .setAction(DynamicIslandMusicService.ACTION_START);
+        if (getIntent() != null && getIntent().getSourceBounds() != null) {
+            svc.putExtra(DynamicIslandMusicService.EXTRA_SOURCE_BOUNDS, getIntent().getSourceBounds());
+        }
         if (projectionCode != 0 && projectionData != null) {
             svc.putExtra(DynamicIslandMusicService.EXTRA_PROJECTION_CODE, projectionCode);
             svc.putExtra(DynamicIslandMusicService.EXTRA_PROJECTION_DATA, projectionData);
