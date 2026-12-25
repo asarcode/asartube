@@ -1,0 +1,216 @@
+name: Auto Sync MeeTube Updates
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: sync-meetube
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      UPSTREAM_REPO: https://github.com/yashoncode/meetube.git
+      TRACK_FILE: .github/meetube-last-sync.sha
+
+    steps:
+      - name: Checkout AsarTube
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: recursive
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git author (asarcode only)
+        run: |
+          git config user.name "asarcode"
+          git config user.email "371380062+asarcode@users.noreply.github.com"
+
+      - name: Fetch upstream MeeTube commits & apply safe patches
+        id: apply
+        run: |
+          set -euo pipefail
+          git remote add meetube "$UPSTREAM_REPO" 2>/dev/null || git remote set-url meetube "$UPSTREAM_REPO"
+          git fetch --depth 50 meetube main
+
+          LAST_SHA="$(tr -d '[:space:]' < "$TRACK_FILE")"
+          NEW_HEAD="$(git rev-parse meetube/main)"
+          echo "Last synced: $LAST_SHA"
+          echo "Upstream HEAD: $NEW_HEAD"
+
+          if [ "$LAST_SHA" = "$NEW_HEAD" ]; then
+            echo "No new upstream commits."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Collect commits in chronological order (oldest -> newest)
+          COMMITS="$(git rev-list --reverse "${LAST_SHA}..${NEW_HEAD}" --no-merges 2>/dev/null || true)"
+          if [ -z "$COMMITS" ]; then
+            echo "No linear non-merge commits found between $LAST_SHA and $NEW_HEAD."
+            echo "$NEW_HEAD" > "$TRACK_FILE"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "summary=Updated upstream tracker to ${NEW_HEAD:0:7}" >> "$GITHUB_OUTPUT"
+            echo "applied=0" >> "$GITHUB_OUTPUT"
+            echo "skipped=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          EXCLUDES=(
+            ':!.github/**'
+            ':!website/**'
+            ':!README.md'
+            ':!CHANGELOG.md'
+            ':!LICENSE'
+            ':!vercel.json'
+            ':!mobile/build.gradle'
+            ':!mobile/src/stmobile/AndroidManifest.xml'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/MobileMainApplication.java'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/ui/recognition/**'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/ui/common/FindMusicWidget.java'
+            ':!mobile/src/stmobile/res/layout/mobile_shorts_overlay.xml'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/player/**'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/downloads/**'
+            ':!mobile/src/stmobile/java/com/newtube/mobile/casting/**'
+            ':!common/src/main/java/com/liskovsoft/smartyoutubetv2/common/exoplayer/**'
+            ':!common/src/main/java/com/liskovsoft/smartyoutubetv2/common/proxy/**'
+            ':!MediaServiceCore'
+            ':!SharedModules'
+            ':!sabr-media3/**'
+            ':!doubletapplayerview-media3/**'
+          )
+
+          APPLIED=0
+          SKIPPED=0
+          APPLIED_LIST=""
+          SKIPPED_LIST=""
+
+          for sha in $COMMITS; do
+            msg="$(git log -1 --format='%s' "$sha")"
+            patch_file="/tmp/meetube_${sha:0:7}.patch"
+            git show --format= "$sha" -- "${EXCLUDES[@]}" > "$patch_file"
+
+            if [ ! -s "$patch_file" ]; then
+              continue
+            fi
+
+            # Skip upstream branding/donation commits automatically
+            if echo "$msg" | grep -iqE "boosty|coffee|sponsor|patreon|banner|party"; then
+              echo "SKIP (branding/feature): ${sha:0:7} $msg"
+              SKIPPED=$((SKIPPED + 1))
+              SKIPPED_LIST+="- \`${sha:0:7}\` $msg (skipped: branding/feature)\n"
+              continue
+            fi
+
+            if git apply --check "$patch_file" 2>/dev/null; then
+              git apply "$patch_file"
+              echo "APPLIED: ${sha:0:7} $msg"
+              APPLIED=$((APPLIED + 1))
+              APPLIED_LIST+="- \`${sha:0:7}\` $msg\n"
+            else
+              echo "SKIP (conflict): ${sha:0:7} $msg"
+              SKIPPED=$((SKIPPED + 1))
+              SKIPPED_LIST+="- \`${sha:0:7}\` $msg (skipped: conflict)\n"
+            fi
+          done
+
+          echo "applied=$APPLIED" >> "$GITHUB_OUTPUT"
+          echo "skipped=$SKIPPED" >> "$GITHUB_OUTPUT"
+          echo "new_head=$NEW_HEAD" >> "$GITHUB_OUTPUT"
+
+          if [ "$APPLIED" -gt 0 ]; then
+            echo "$NEW_HEAD" > "$TRACK_FILE"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "summary=Auto-sync $APPLIED MeeTube update(s) up to ${NEW_HEAD:0:7}" >> "$GITHUB_OUTPUT"
+            {
+              echo "report<<EOF"
+              echo -e "### Applied\n$APPLIED_LIST"
+              if [ -n "$SKIPPED_LIST" ]; then
+                echo -e "\n### Skipped\n$SKIPPED_LIST"
+              fi
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            # Advance tracker so we don't repeatedly retry non-applicable commits
+            echo "$NEW_HEAD" > "$TRACK_FILE"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No safe patches applied ($SKIPPED skipped)."
+          fi
+
+      - name: Set up JDK 21
+        if: steps.apply.outputs.applied != '0' && steps.apply.outputs.changed == 'true'
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Configure Maven Central mirror (avoid HTTP 429)
+        if: steps.apply.outputs.applied != '0' && steps.apply.outputs.changed == 'true'
+        run: |
+          cat <<'EOF' > "$RUNNER_TEMP/maven-mirror.init.gradle"
+          def mirrorUrl = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def replaceCentral = { RepositoryHandler repos ->
+            repos.all { ArtifactRepository repo ->
+              if (repo instanceof MavenArtifactRepository) {
+                def url = repo.url.toString()
+                if (url.contains("repo.maven.apache.org/maven2") || url.contains("repo1.maven.org/maven2")) {
+                  repo.url = mirrorUrl
+                }
+              }
+            }
+          }
+          gradle.projectsLoaded { g ->
+            replaceCentral(g.rootProject.buildscript.repositories)
+            g.rootProject.allprojects { p ->
+              replaceCentral(p.buildscript.repositories)
+              replaceCentral(p.repositories)
+            }
+          }
+          EOF
+
+      - name: Verify Android compile before committing
+        id: build
+        if: steps.apply.outputs.applied != '0' && steps.apply.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :mobile:compileStmobileReleaseJavaWithJavac --no-daemon -I "$RUNNER_TEMP/maven-mirror.init.gradle"
+
+      - name: Commit, push, and trigger signed APK release
+        if: steps.apply.outputs.changed == 'true' && (steps.apply.outputs.applied == '0' || steps.build.outcome == 'success')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing staged."
+            exit 0
+          fi
+          git commit -m "${{ steps.apply.outputs.summary }}"
+          git push origin main
+          if [ "${{ steps.apply.outputs.applied }}" != "0" ]; then
+            gh workflow run CI.yml --ref main
+          fi
+
+      - name: Open issue if auto-sync patch broke compile
+        if: steps.apply.outputs.applied != '0' && steps.build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout -- .
+          git clean -fd
+          gh issue create \
+            --title "Auto-sync MeeTube (${{ steps.apply.outputs.new_head }}) failed compile" \
+            --body "Applied patches failed \`:mobile:compileStmobileReleaseJavaWithJavac\`. Nothing was pushed to \`main\`.\n\n${{ steps.apply.outputs.report }}"
