@@ -248,14 +248,6 @@ public class DynamicIslandMusicService extends Service {
         lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         lp.y = targetY;
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            try {
-                lp.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
-                lp.setBlurBehindRadius(dp(20));
-            } catch (Throwable ignored) {
-            }
-        }
-
         mRoot = new FrameLayout(this);
         mRoot.setClipChildren(false);
         mRoot.setClipToPadding(false);
@@ -447,29 +439,25 @@ public class DynamicIslandMusicService extends Service {
         mRoot.addView(mPill);
         mWindowManager.addView(mRoot, lp);
 
-        // Smooth widget-to-top Dynamic Island rise animation (no harsh flash/crash feel!)
-        int screenH = getResources().getDisplayMetrics().heightPixels;
-        float startY = mSourceBounds != null
-                ? Math.max(0f, mSourceBounds.centerY() - targetY - dp(24))
-                : Math.min(screenH * 0.45f, dp(320));
-        mPill.setTranslationY(startY);
-        mPill.setScaleX(0.38f);
-        mPill.setScaleY(0.72f);
-        mPill.setAlpha(0.25f);
+        // Clean unclipped Dynamic Island pop-in animation right at the top notch.
+        mPill.setTranslationY(-dp(24));
+        mPill.setScaleX(0.72f);
+        mPill.setScaleY(0.84f);
+        mPill.setAlpha(0f);
 
         SpringAnimation riseY = new SpringAnimation(mPill, SpringAnimation.TRANSLATION_Y, 0f);
-        riseY.getSpring().setStiffness(300f).setDampingRatio(0.74f);
+        riseY.getSpring().setStiffness(340f).setDampingRatio(0.76f);
         riseY.start();
 
         SpringAnimation sx = new SpringAnimation(mPill, SpringAnimation.SCALE_X, 1f);
-        sx.getSpring().setStiffness(360f).setDampingRatio(0.7f);
+        sx.getSpring().setStiffness(360f).setDampingRatio(0.74f);
         sx.start();
 
         SpringAnimation sy = new SpringAnimation(mPill, SpringAnimation.SCALE_Y, 1f);
-        sy.getSpring().setStiffness(360f).setDampingRatio(0.7f);
+        sy.getSpring().setStiffness(360f).setDampingRatio(0.74f);
         sy.start();
 
-        mPill.animate().alpha(1f).setDuration(190).setInterpolator(new DecelerateInterpolator()).start();
+        mPill.animate().alpha(1f).setDuration(170).setInterpolator(new DecelerateInterpolator()).start();
         startEqAnimation();
     }
 
