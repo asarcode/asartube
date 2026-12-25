@@ -2332,7 +2332,6 @@ public class MobileBrowseActivity extends MobileActivity
         }
         // MEETUBE(shorts slide): the player slides the short up itself, the nav bar held still.
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn = android.os.SystemClock.uptimeMillis();
-        com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsFromTab = true;
         // The player's bar lights what this one does (Shorts, or Home under a card's short),
         // and this one rests in place under it.
         if (mNavHider != null && NavTabs.shortsNav(this)) {
@@ -3562,22 +3561,8 @@ public class MobileBrowseActivity extends MobileActivity
         // -> PlaybackPresenter.openVideo() -> ViewManager.startView(PlaybackView.class) for plain
         // videos (now mapped to MobilePlaybackActivity - see MobileMainApplication); channel/
         // playlist items are routed elsewhere by the same presenter, which is fine here too.
-        boolean openingShort = video != null && video.hasVideo()
-                && (shelf != null || video.belongsToShorts() || ShortsFilter.isShort(video));
-        if (openingShort) {
-            com.newtube.mobile.ui.playback.PlayerTransitionBridge.clear();
-            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn =
-                    android.os.SystemClock.uptimeMillis();
-            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsFromTab =
-                    mCurrentSectionId == MediaGroup.TYPE_SHORTS;
-            com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsNavLit =
-                    mCurrentSectionId == MediaGroup.TYPE_SHORTS ? shortsNavItemId() : mBottomNav.getSelectedItemId();
-        }
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.clearPausedShorts();
         mPresenter.onVideoItemClicked(video);
-        if (openingShort) {
-            overridePendingTransition(0, R.anim.mobile_stay);
-        }
     }
 
     /**

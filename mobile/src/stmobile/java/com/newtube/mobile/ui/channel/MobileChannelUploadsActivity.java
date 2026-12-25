@@ -580,20 +580,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
             return;
         }
         if (mPresenter != null) {
-            Video target = mHeaderAdapter.hasHeader() ? queueShorts(video) : video;
-            boolean openingShort = target != null && target.hasVideo()
-                    && (target.belongsToShorts() || com.newtube.mobile.ui.common.ShortsFilter.isShort(target));
-            if (openingShort) {
-                com.newtube.mobile.ui.playback.PlayerTransitionBridge.clear();
-                com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn =
-                        android.os.SystemClock.uptimeMillis();
-                com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsFromTab = false;
-                com.newtube.mobile.ui.playback.MobilePlaybackActivity.clearPausedShorts();
-            }
-            mPresenter.onVideoItemClicked(target);
-            if (openingShort) {
-                overridePendingTransition(0, R.anim.mobile_stay);
-            }
+            mPresenter.onVideoItemClicked(mHeaderAdapter.hasHeader() ? queueShorts(video) : video);
         }
     }
 

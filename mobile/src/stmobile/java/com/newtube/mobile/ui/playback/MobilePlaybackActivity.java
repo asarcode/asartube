@@ -939,53 +939,37 @@ public class MobilePlaybackActivity extends MobileActivity
             mSlideShortAnim.cancel();
             mSlideShortAnim = null;
         }
-        setBackdropAlpha(0);
+        clearWindowFade();
+        setBackdropAlpha(in ? 255 : 0);
         mVideoArea.animate().cancel();
         mVideoArea.setVisibility(View.VISIBLE);
         if (mContainer != null) {
             mContainer.setVisibility(View.VISIBLE);
         }
-        mVideoArea.setTranslationY(0f);
         mVideoArea.setTranslationX(0f);
-        boolean centerZoom = mShortsCenteredOpen;
-        float w = mVideoArea.getWidth() > 0 ? mVideoArea.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
-        mVideoArea.setPivotX(w * 0.5f);
-        mVideoArea.setPivotY(h * 0.5f);
-        float fromScale = in ? (centerZoom ? 0.78f : 1f) : 1f;
-        float toScale = in ? 1f : (centerZoom ? 0.75f : 1f);
-        float fromAlpha = in ? 0.72f : mVideoArea.getAlpha();
-        float toAlpha = in ? 1f : 0f;
-        mVideoArea.setScaleX(fromScale);
-        mVideoArea.setScaleY(fromScale);
-        mVideoArea.setAlpha(fromAlpha);
-        android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        mSlideShortAnim = anim;
-        anim.setDuration(in ? 180 : 150);
-        anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
-                ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
-        anim.addUpdateListener(a -> {
-            float f = (float) a.getAnimatedValue();
-            mVideoArea.setAlpha(fromAlpha + (toAlpha - fromAlpha) * f);
-            if (centerZoom) {
-                float s = fromScale + (toScale - fromScale) * f;
-                mVideoArea.setScaleX(s);
-                mVideoArea.setScaleY(s);
+        mVideoArea.setTranslationY(0f);
+        mVideoArea.setScaleX(1f);
+        mVideoArea.setScaleY(1f);
+        if (in) {
+            mVideoArea.setAlpha(1f);
+            if (done != null) {
+                done.run();
             }
-        });
+            return;
+        }
+        float fromAlpha = mVideoArea.getAlpha();
+        android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(fromAlpha, 0f);
+        mSlideShortAnim = anim;
+        anim.setDuration(140);
+        anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this,
+                R.interpolator.meetube_emphasized_accelerate));
+        anim.addUpdateListener(a -> mVideoArea.setAlpha((float) a.getAnimatedValue()));
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
             private boolean mCancelled;
 
             @Override
             public void onAnimationCancel(android.animation.Animator animation) {
                 mCancelled = true;
-                if (in) {
-                    mVideoArea.setAlpha(1f);
-                    mVideoArea.setScaleX(1f);
-                    mVideoArea.setScaleY(1f);
-                    mVideoArea.setTranslationY(0f);
-                    setBackdropAlpha(255);
-                }
             }
 
             @Override
@@ -993,41 +977,12 @@ public class MobilePlaybackActivity extends MobileActivity
                 if (mSlideShortAnim == animation) {
                     mSlideShortAnim = null;
                 }
-                if (mCancelled) {
-                    return;
-                }
-                mVideoArea.setTranslationY(0f);
-                if (in) {
-                    mVideoArea.setScaleX(1f);
-                    mVideoArea.setScaleY(1f);
-                    mVideoArea.setAlpha(1f);
-                    setBackdropAlpha(255);
-                }
-                if (done != null) {
+                if (!mCancelled && done != null) {
                     done.run();
                 }
             }
         });
-        mVideoArea.postOnAnimation(() -> {
-            if (mSlideShortAnim == anim && !isFinishing() && !isDestroyed()) {
-                anim.start();
-            } else if (in && mSlideShortAnim == null) {
-                mVideoArea.setAlpha(1f);
-                mVideoArea.setScaleX(1f);
-                mVideoArea.setScaleY(1f);
-                setBackdropAlpha(255);
-            }
-        });
-        if (in) {
-            mVideoArea.postDelayed(() -> {
-                if (!isFinishing() && !isDestroyed() && mSlideShortAnim == null && mVideoArea.getAlpha() < 0.99f) {
-                    mVideoArea.setAlpha(1f);
-                    mVideoArea.setScaleX(1f);
-                    mVideoArea.setScaleY(1f);
-                    setBackdropAlpha(255);
-                }
-            }, 350);
-        }
+        anim.start();
     }
 
     /**
