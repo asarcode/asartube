@@ -288,23 +288,39 @@
       if (barEl) barEl.style.width = `${Math.round((idx / Math.max(1, total)) * 100)}%`;
     }
 
-    // Idle orbit (on boot screen) or soft live roam (after Done)
+    let activeBlock = null;
+
+    function syncWire() {
+      if (!wire || !activeBlock) return;
+      const rect = activeBlock.getBoundingClientRect();
+      wire.style.opacity = "1";
+      wire.style.left = `${rect.left - 4}px`;
+      wire.style.top = `${rect.top - 4}px`;
+      wire.style.width = `${rect.width + 8}px`;
+      wire.style.height = `${rect.height + 8}px`;
+      if (wireSize) wireSize.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+    }
+
+    // Idle orbit (on boot screen), live wireframe tracking (while building), or soft roam (after Done)
     function loop(ts) {
       const t = ts * 0.001;
       const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
       if (!boot.classList.contains("hidden")) {
         agents.forEach((ag, i) => {
-          const ang = ag.a + t * (i % 2 === 0 ? 0.85 : -0.7);
+          const ang = ag.a + t * (i % 2 === 0 ? 0.65 : -0.55);
           const x = cx + Math.cos(ang) * ag.r;
           const y = cy + Math.sin(ang) * (ag.r * 0.62);
+          ag.el.style.transition = "none";
           ag.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         });
+      } else if (running && activeBlock) {
+        syncWire();
       } else if (done && !running) {
         agents.forEach((ag, i) => {
           if (i >= 6) return;
-          const x = cx + Math.cos(t * 0.35 + i * 1.1) * (window.innerWidth * 0.36);
-          const y = cy + Math.sin(t * 0.28 + i * 1.4) * (window.innerHeight * 0.34);
-          ag.el.style.transition = "transform 120ms linear";
+          const x = cx + Math.cos(t * 0.28 + i * 1.1) * (window.innerWidth * 0.36);
+          const y = cy + Math.sin(t * 0.22 + i * 1.4) * (window.innerHeight * 0.34);
+          ag.el.style.transition = "transform 220ms linear";
           ag.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         });
       }
@@ -312,36 +328,91 @@
     }
     requestAnimationFrame(loop);
 
-    function showWire(rect) {
-      if (!wire) return;
-      wire.style.opacity = "1";
-      wire.style.left = `${rect.left - 3}px`;
-      wire.style.top = `${rect.top - 3}px`;
-      wire.style.width = `${rect.width + 6}px`;
-      wire.style.height = `${rect.height + 6}px`;
-      if (wireSize) wireSize.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+    function sendCursorTo(ag, tx, ty, durMs) {
+      const x = Math.max(16, Math.min(window.innerWidth - 36, tx));
+      const y = Math.max(16, Math.min(window.innerHeight - 86, ty));
+      ag.el.style.transition = `transform ${durMs}ms cubic-bezier(.22,1,.36,1)`;
+      ag.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     }
 
-    function sendCursor(i, rect) {
-      const ag = agents[i % agents.length];
-      const tx = Math.max(20, Math.min(window.innerWidth - 40, rect.left + rect.width * (0.2 + ((i * 19) % 60) / 100)));
-      const ty = Math.max(20, Math.min(window.innerHeight - 90, rect.top + rect.height * 0.4));
-      ag.el.style.transition = `transform ${Math.round(280 / speed)}ms cubic-bezier(.22,1,.36,1)`;
-      ag.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    function rippleCursor(ag) {
       ag.el.classList.remove("click");
       void ag.el.offsetWidth;
       ag.el.classList.add("click");
     }
 
+    function sendCursorsForBlock(i, rect, durMs) {
+      const spots = [
+        [0.14, 0.25],
+        [0.84, 0.32],
+        [0.48, 0.72],
+      ];
+      spots.forEach((pt, k) => {
+        const ag = agents[(i * 2 + k) % agents.length];
+        sendCursorTo(ag, rect.left + rect.width * pt[0], rect.top + rect.height * pt[1], durMs + k * 55);
+      });
+    }
+
     function triggerScan() {
       if (!scan) return;
+      const scanMs = Math.round(1450 / speed);
       scan.style.transition = "none";
       scan.style.opacity = "1";
       scan.style.top = "-4px";
       void scan.offsetWidth;
-      scan.style.transition = `top ${Math.round(850 / speed)}ms cubic-bezier(.22,1,.36,1), opacity 250ms ease ${Math.round(700 / speed)}ms`;
+      scan.style.transition = `top ${scanMs}ms cubic-bezier(.22,1,.36,1), opacity 380ms ease ${Math.round(scanMs * 0.78)}ms`;
       scan.style.top = "100vh";
       scan.style.opacity = "0";
+    }
+
+    function wait(ms, fn) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (running) fn();
+      }, Math.max(40, Math.round(ms / speed)));
+    }
+
+    function runColorPickerMoment() {
+      if (statusEl) statusEl.textContent = "Coloring";
+      activeBlock = null;
+      if (wire) wire.style.opacity = "0";
+      picker?.classList.add("show");
+      const swatches = Array.from(picker?.querySelectorAll(".swatch") || []);
+      const colorAgent = agents[2]; // "color" labeled agent
+      let sIdx = 0;
+
+      function stepSwatch() {
+        if (!running) return;
+        const target = swatches[sIdx];
+        if (target) {
+          swatches.forEach((el) => el.classList.toggle("active", el === target));
+          const sr = target.getBoundingClientRect();
+          sendCursorTo(colorAgent, sr.left + sr.width / 2, sr.top + sr.height / 2, Math.round(280 / speed));
+          wait(260, () => {
+            rippleCursor(colorAgent);
+            tick(520 + sIdx * 90);
+            if (sIdx < 2) {
+              sIdx++;
+              wait(260, stepSwatch);
+            } else {
+              // Landed on electric blue #1f9dff!
+              wait(280, () => {
+                document.documentElement.classList.add("inked");
+                picker?.classList.remove("show");
+                triggerScan();
+                tick(880);
+                wait(1050, runStep);
+              });
+            }
+          });
+        } else {
+          document.documentElement.classList.add("inked");
+          picker?.classList.remove("show");
+          triggerScan();
+          wait(800, runStep);
+        }
+      }
+      wait(260, stepSwatch);
     }
 
     function runStep() {
@@ -349,51 +420,53 @@
       if (idx >= total) {
         running = false;
         done = true;
+        activeBlock = null;
         document.body.classList.remove("building");
         if (wire) wire.style.opacity = "0";
         if (statusEl) statusEl.textContent = "Done";
         setIcon("replay");
         tick(780);
-        // Keep 6 labeled agents gently alive; dim the others
+        // Keep 6 labeled agents gently alive; fade the others
         agents.forEach((ag, i) => { ag.el.style.opacity = i < 6 ? "0.7" : "0"; });
         return;
       }
 
-      // Signature color picker moment when Hero finishes -> Ink blue glass!
+      // Signature color picker moment right after Hero finishes -> monochrome to blue liquid glass!
       if (idx === 6 && !document.documentElement.classList.contains("inked")) {
-        if (statusEl) statusEl.textContent = "Coloring";
-        picker?.classList.add("show");
-        tick(660);
-        timer = setTimeout(() => {
-          document.documentElement.classList.add("inked");
-          picker?.classList.remove("show");
-          triggerScan();
-          tick(880);
-          timer = setTimeout(runStep, Math.round(320 / speed));
-        }, Math.round(680 / speed));
+        runColorPickerMoment();
         return;
       }
 
       const block = blocks[idx];
-      if (autoScroll) {
-        const r0 = block.getBoundingClientRect();
-        if (r0.top < 40 || r0.bottom > window.innerHeight - 90) {
-          block.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+      if (statusEl) statusEl.textContent = autoScroll && idx > 6 ? "Touring" : "Building";
+
+      const r0 = block.getBoundingClientRect();
+      const needsScroll = autoScroll && (r0.top < 56 || r0.bottom > window.innerHeight - 96);
+      if (needsScroll) {
+        block.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
-      const rect = block.getBoundingClientRect();
-      showWire(rect);
-      sendCursor(idx, rect);
-      sendCursor(idx + 3, rect);
-      sendCursor(idx + 7, rect);
-      tick(420 + (idx % 6) * 55);
+      // Phase 1: wait for scroll to settle cleanly, then glide cursors & Figma wireframe
+      wait(needsScroll ? 520 : 110, () => {
+        activeBlock = block;
+        syncWire();
+        const rect = block.getBoundingClientRect();
+        const glideMs = Math.round(480 / speed);
+        sendCursorsForBlock(idx, rect, glideMs);
 
-      block.classList.add("built");
-      idx++;
-      updateHud();
-      if (statusEl) statusEl.textContent = autoScroll && idx > 6 ? "Touring" : "Building";
-      timer = setTimeout(runStep, Math.round(240 / speed));
+        // Phase 2: arrive, click ripple, reveal frame
+        wait(460, () => {
+          [0, 1, 2].forEach((k) => rippleCursor(agents[(idx * 2 + k) % agents.length]));
+          tick(420 + (idx % 6) * 55);
+          block.classList.add("built");
+          idx++;
+          updateHud();
+
+          // Phase 3: linger gracefully (extra time for giant ASARTUBE stroke-draw wordmark)
+          const dwell = block.dataset.b === "2" ? 1450 : 420;
+          wait(dwell, runStep);
+        });
+      });
     }
 
     function start(reset = false) {
@@ -401,6 +474,9 @@
       if (reset) {
         idx = 0;
         done = false;
+        activeBlock = null;
+        if (wire) wire.style.opacity = "0";
+        picker?.classList.remove("show");
         document.documentElement.classList.remove("inked");
         blocks.forEach((b) => b.classList.remove("built"));
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -413,7 +489,7 @@
       setIcon("pause");
       if (statusEl) statusEl.textContent = "Building";
       updateHud();
-      runStep();
+      wait(260, runStep);
     }
 
     function pause() {

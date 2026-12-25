@@ -234,9 +234,15 @@ main, .hero, .section, .footer { position: relative; z-index: 2; }
   position: fixed;
   pointer-events: none;
   z-index: 88;
-  border: 1px solid var(--sel);
+  border: 1.5px solid var(--sel);
   background: rgba(31, 157, 255, 0.08);
-  transition: opacity 0.3s ease;
+  transition:
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+  will-change: left, top, width, height, opacity;
 }
 
 .wire u {
@@ -300,7 +306,7 @@ main, .hero, .section, .footer { position: relative; z-index: 2; }
   gap: 10px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .picker.show {
@@ -327,7 +333,7 @@ main, .hero, .section, .footer { position: relative; z-index: 2; }
   height: 28px;
   border-radius: 8px;
   border: 2px solid transparent;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
 }
 
 .swatch.active {
@@ -336,14 +342,16 @@ main, .hero, .section, .footer { position: relative; z-index: 2; }
   box-shadow: 0 0 18px rgba(31, 157, 255, 0.85);
 }
 
-/* Layer reveal states */
+/* Layer reveal states — blank until agents build each frame */
 [data-b] {
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 body.building [data-b]:not(.built) {
-  opacity: 0.08;
-  transform: translateY(16px);
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  pointer-events: none;
 }
 
 /* Hero Grid (Exact ravi-paribrajak 3-column layout) */
@@ -353,54 +361,63 @@ body.building [data-b]:not(.built) {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr 0.9fr;
   grid-template-rows: auto auto 1fr auto;
+  align-items: start;
   gap: 0 clamp(20px, 3vw, 44px);
   max-width: 1480px;
   margin: 0 auto;
 }
 
-/* Top Navigation Bar */
+/* Slim Top Navigation Bar (never thick on desktop) */
 .nav {
   grid-column: 1 / -1;
+  align-self: start;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 16px 18px;
-  margin-top: 14px;
+  gap: 20px;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  padding: 0 10px 0 14px;
+  margin-top: 12px;
   border-radius: 999px;
-  background: rgba(11, 20, 40, 0.55);
+  background: rgba(11, 20, 40, 0.56);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--line);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   margin-right: auto;
+  white-space: nowrap;
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   border-radius: 7px;
   background: var(--acc);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--acc) 45%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 45%, transparent);
   transition: background 0.55s ease;
+  flex-shrink: 0;
 }
 
-.brand-mark img { width: 22px; height: 22px; border-radius: 4px; }
-.brand-name { font-weight: 700; font-size: 14.5px; }
-.brand-name small { color: var(--mute); font-weight: 500; margin-left: 6px; font-size: 12px; }
+.brand-mark img { width: 20px; height: 20px; border-radius: 4px; }
+.brand-name { font-weight: 700; font-size: 14px; line-height: 1; }
+.brand-name small { color: var(--mute); font-weight: 500; margin-left: 5px; font-size: 11.5px; }
 
 .nav-links {
   display: flex;
-  gap: 22px;
-  font-size: 14px;
+  align-items: center;
+  gap: 20px;
+  font-size: 13.5px;
   color: var(--mute);
+  white-space: nowrap;
 }
 
 .nav-links a:hover { color: var(--paper); }
@@ -408,18 +425,20 @@ body.building [data-b]:not(.built) {
 .avail {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: rgba(31, 157, 255, 0.1);
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .avail-dot {
-  width: 7px;
-  height: 7px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   background: #3ddc84;
   animation: ping 2s infinite;
@@ -457,7 +476,7 @@ body.building [data-b]:not(.built) {
   stroke-dasharray: 2200;
   stroke-dashoffset: 0;
   filter: drop-shadow(0 0 24px color-mix(in srgb, var(--acc) 45%, transparent));
-  transition: stroke 0.55s ease, fill 0.55s ease, stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke 0.55s ease, fill 0.55s ease, stroke-dashoffset 2.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.building .mega-wrap:not(.built) .mega text {
@@ -577,7 +596,7 @@ body.building .mega-wrap:not(.built) .mega text {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 22%;
   display: block;
   filter: grayscale(1) contrast(1.08);
   transition: filter 0.75s ease;
