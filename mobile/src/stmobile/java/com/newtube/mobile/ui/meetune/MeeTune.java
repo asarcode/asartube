@@ -269,6 +269,11 @@ public final class MeeTune {
             private boolean mLeft;
 
             @Override
+            public void onPause(LifecycleOwner owner) {
+                mLeft = true;
+            }
+
+            @Override
             public void onStop(LifecycleOwner owner) {
                 mLeft = true;
             }
@@ -277,6 +282,7 @@ public final class MeeTune {
             public void onResume(LifecycleOwner owner) {
                 if (!mLeft) return; // the catch-up call when added
                 owner.getLifecycle().removeObserver(this);
+                away.cancel();
                 content.setTag(R.id.meetune_switching, null);
                 Motion.frostIn(content);
             }

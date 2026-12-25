@@ -46,7 +46,7 @@ public final class LaunchSplash {
     }
 
     public static void play(Activity activity) {
-        if (sPlayed) {
+        if (sPlayed || activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
         sPlayed = true;
@@ -83,6 +83,7 @@ public final class LaunchSplash {
                 .setDuration(FADE_MS)
                 .setInterpolator(Motion.STANDARD)
                 .withEndAction(() -> {
+                    backdrop.setClickable(false);
                     if (backdrop.getParent() instanceof ViewGroup) {
                         ((ViewGroup) backdrop.getParent()).removeView(backdrop);
                     }

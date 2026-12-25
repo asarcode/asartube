@@ -50,6 +50,8 @@ public final class AmbientGlow implements Runnable {
     private static long INTERVAL_MS = INTERVALS_MS[2];
     private static long FADE_MS = FADES_MS[2];
     private static final int GLOW_ALPHA = 210; // ~0.8: YouTube's glow reads strong right under the video
+    private static final android.view.animation.Interpolator FADE_INTERPOLATOR =
+            new android.view.animation.DecelerateInterpolator(1.6f);
 
     private static final String PREFS = "meetube_player";
     private static final String KEY_ON = "ambient_mode";
@@ -265,6 +267,10 @@ public final class AmbientGlow implements Runnable {
     void stop() {
         mRunning = false;
         mHost.removeCallbacks(this);
+        mDrawable.cancelFade();
+        mFill.cancelFade();
+        mBar.cancelFade();
+        mSideGlow.cancelFade();
     }
 
     /** {@code area} (the video box) gets the ambient fill as its background; null gives it back black. */
@@ -613,12 +619,21 @@ public final class AmbientGlow implements Runnable {
             }
             long fadeMs = Math.max(FADE_MS, 700L);
             mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
-            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+            mFadeIn.setInterpolator(FADE_INTERPOLATOR);
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
             });
             mFadeIn.start();
+        }
+
+        void cancelFade() {
+            if (mFadeIn != null) {
+                mFadeIn.cancel();
+                mFadeIn = null;
+            }
+            mMix = 1f;
+            mPrevious = null;
         }
 
         @Override
@@ -708,12 +723,21 @@ public final class AmbientGlow implements Runnable {
             }
             long fadeMs = Math.max(FADE_MS, 700L);
             mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
-            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+            mFadeIn.setInterpolator(FADE_INTERPOLATOR);
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
             });
             mFadeIn.start();
+        }
+
+        void cancelFade() {
+            if (mFadeIn != null) {
+                mFadeIn.cancel();
+                mFadeIn = null;
+            }
+            mMix = 1f;
+            mPrevious = null;
         }
 
         @Override
@@ -784,12 +808,21 @@ public final class AmbientGlow implements Runnable {
             }
             long fadeMs = Math.max(FADE_MS, 700L);
             mFadeIn = ValueAnimator.ofFloat(0f, 1f).setDuration(fadeMs);
-            mFadeIn.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+            mFadeIn.setInterpolator(FADE_INTERPOLATOR);
             mFadeIn.addUpdateListener(a -> {
                 mMix = (float) a.getAnimatedValue();
                 invalidateSelf();
             });
             mFadeIn.start();
+        }
+
+        void cancelFade() {
+            if (mFadeIn != null) {
+                mFadeIn.cancel();
+                mFadeIn = null;
+            }
+            mMix = 1f;
+            mPrevious = null;
         }
 
         @Override

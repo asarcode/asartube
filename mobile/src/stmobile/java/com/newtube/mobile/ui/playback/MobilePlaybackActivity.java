@@ -874,17 +874,23 @@ public class MobilePlaybackActivity extends MobileActivity
     /** Opened from Browse and not yet in Shorts mode: the bar is up from the first frame all the same. */
     private boolean mShortsOpening;
     /** Paused Shorts player kept alive when the user switches to Home/another tab so returning is instant. */
+    private static final String EXTRA_RESUME_PAUSED_SHORTS = "resume_paused_shorts";
     private static java.lang.ref.WeakReference<MobilePlaybackActivity> sPausedShorts;
     private boolean mPausedByNavSwitch;
+    @Nullable
+    private android.animation.ValueAnimator mSlideShortAnim;
+    @Nullable
+    private android.animation.ValueAnimator mFadeWindowAnim;
 
     /** Bring a paused Shorts activity straight back to the front (zero reload, zero jerk). */
     public static boolean resumePausedShorts(android.content.Context context) {
         MobilePlaybackActivity live = sPausedShorts != null ? sPausedShorts.get() : null;
-        if (live == null || live.isFinishing() || live.isDestroyed() || !live.isShortsMode()) {
+        if (live == null || live.isFinishing() || live.isDestroyed() || !live.isShortsMode() || !live.mPausedByNavSwitch) {
             sPausedShorts = null;
             return false;
         }
         android.content.Intent intent = new android.content.Intent(context, MobilePlaybackActivity.class);
+        intent.putExtra(EXTRA_RESUME_PAUSED_SHORTS, true);
         intent.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
                 | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
         context.startActivity(intent);
@@ -899,13 +905,35 @@ public class MobilePlaybackActivity extends MobileActivity
         sPausedShorts = null;
     }
 
+    /** Reset window alpha and blur effect left behind by fadeWindowOut. */
+    private void clearWindowFade() {
+        if (mFadeWindowAnim != null) {
+            mFadeWindowAnim.cancel();
+            mFadeWindowAnim = null;
+        }
+        WindowManager.LayoutParams lp = getWindow().getAttributes();
+        if (lp.alpha != 1f) {
+            lp.alpha = 1f;
+            getWindow().setAttributes(lp);
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            View content = findViewById(android.R.id.content);
+            if (content != null) {
+                content.setRenderEffect(null);
+            }
+        }
+    }
+
     /**
-     * MEETUBE(shorts slide): the short rises from the bottom of the screen (or sinks off it) while
-     * the nav bar holds still - the bar undoes the video area's slide, as on a swipe, and Browse's
-     * identical bar is under it. The backdrop goes see-through meanwhile, so the tab shows above.
-     * (A window animation moved the whole window, bar and all.)
+     * MEETUBE(shorts slide): the short fades smoothly in (or out) while the nav bar holds still.
+     * Avoids LAYER_TYPE_HARDWARE on mVideoArea (which wraps a video surface and can cause black
+     * frames or stutter during transition).
      */
     private void slideShort(boolean in, @Nullable Runnable done) {
+        if (mSlideShortAnim != null) {
+            mSlideShortAnim.cancel();
+            mSlideShortAnim = null;
+        }
         setBackdropAlpha(0);
         mVideoArea.animate().cancel();
         mVideoArea.setTranslationY(0f);
@@ -914,22 +942,33 @@ public class MobilePlaybackActivity extends MobileActivity
         if (in) {
             mVideoArea.setAlpha(0f);
         }
-        mVideoArea.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         float fromAlpha = mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        mSlideShortAnim = anim;
         anim.setDuration(in ? 160 : 140);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
             float f = (float) a.getAnimatedValue();
             mVideoArea.setAlpha(fromAlpha + (toAlpha - fromAlpha) * f);
-            setBackdropAlpha(0);
         });
         anim.addListener(new android.animation.AnimatorListenerAdapter() {
+            private boolean mCancelled;
+
+            @Override
+            public void onAnimationCancel(android.animation.Animator animation) {
+                mCancelled = true;
+            }
+
             @Override
             public void onAnimationEnd(android.animation.Animator animation) {
-                mVideoArea.setLayerType(View.LAYER_TYPE_NONE, null);
+                if (mSlideShortAnim == animation) {
+                    mSlideShortAnim = null;
+                }
+                if (mCancelled) {
+                    return;
+                }
                 mVideoArea.setTranslationY(0f);
                 if (in) {
                     mVideoArea.setScaleX(1f);
@@ -942,7 +981,11 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
             }
         });
-        mVideoArea.postOnAnimation(anim::start);
+        mVideoArea.postOnAnimation(() -> {
+            if (mSlideShortAnim == anim && !isFinishing() && !isDestroyed()) {
+                anim.start();
+            }
+        });
     }
 
     /**
@@ -953,7 +996,12 @@ public class MobilePlaybackActivity extends MobileActivity
      * tab's identical one, so it holds still.
      */
     private void fadeWindowOut(Runnable done) {
+        if (mFadeWindowAnim != null) {
+            mFadeWindowAnim.cancel();
+            mFadeWindowAnim = null;
+        }
         android.animation.ValueAnimator fade = android.animation.ValueAnimator.ofFloat(1f, 0f);
+        mFadeWindowAnim = fade;
         fade.setDuration(240);
         // The short blurs away as it fades (Android 12+; the video is a TextureView, so it blurs too).
         View content = findViewById(android.R.id.content);
@@ -970,9 +1018,21 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         });
         fade.addListener(new android.animation.AnimatorListenerAdapter() {
+            private boolean mCancelled;
+
+            @Override
+            public void onAnimationCancel(android.animation.Animator animation) {
+                mCancelled = true;
+            }
+
             @Override
             public void onAnimationEnd(android.animation.Animator animation) {
-                done.run();
+                if (mFadeWindowAnim == animation) {
+                    mFadeWindowAnim = null;
+                }
+                if (!mCancelled && !isFinishing() && !isDestroyed()) {
+                    done.run();
+                }
             }
         });
         fade.start();
@@ -1084,6 +1144,17 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     protected void onNewIntent(Intent intent) {
         cancelClose();
+        clearWindowFade();
+        if (mSlideShortAnim != null) {
+            mSlideShortAnim.cancel();
+            mSlideShortAnim = null;
+        }
+        if (intent == null || !intent.getBooleanExtra(EXTRA_RESUME_PAUSED_SHORTS, false)) {
+            mPausedByNavSwitch = false;
+            if (sPausedShorts != null && sPausedShorts.get() == this) {
+                sPausedShorts = null;
+            }
+        }
         super.onNewIntent(intent);
         // REORDER_TO_FRONT reuses this instance after mini mode. The pending card snapshot means
         // this is a new feed selection, not a plain mini-card expansion.
@@ -2912,6 +2983,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // In the foreground again: auto-PiP behaves normally from here on.
         mSuppressAutoPip = false;
         mDismissDragActive = false;
+        clearWindowFade();
         if (mPausedByNavSwitch) {
             mPausedByNavSwitch = false;
             if (sPausedShorts != null && sPausedShorts.get() == this) {
@@ -2925,7 +2997,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 mVideoArea.setAlpha(1f);
             }
             setBackdropAlpha(255);
-            if (mExoPlayerController != null && !mUserPausedBeforeNavSwitch) {
+            if (isShortsMode() && mExoPlayerController != null && !mUserPausedBeforeNavSwitch) {
                 mExoPlayerController.setPlayWhenReady(true);
             }
         }
@@ -3251,6 +3323,17 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected void onDestroy() {
+        if (mSlideShortAnim != null) {
+            mSlideShortAnim.cancel();
+            mSlideShortAnim = null;
+        }
+        if (mFadeWindowAnim != null) {
+            mFadeWindowAnim.cancel();
+            mFadeWindowAnim = null;
+        }
+        if (sPausedShorts != null && sPausedShorts.get() == this) {
+            sPausedShorts = null;
+        }
         mCrossfade.stop();
         mVoiceOver.release();
         mWatchtime.stop();
@@ -9351,6 +9434,7 @@ public class MobilePlaybackActivity extends MobileActivity
             sPausedShorts = new java.lang.ref.WeakReference<>(this);
             com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsLeaveTo = itemId;
             com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsClosed = true;
+            com.newtube.mobile.ui.browse.MobileBrowseActivity.unveilImmediate();
             android.content.Intent browse = new android.content.Intent(this, com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
             browse.addFlags(android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
                     | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);

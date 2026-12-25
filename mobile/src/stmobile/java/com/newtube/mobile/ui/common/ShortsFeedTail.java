@@ -56,6 +56,10 @@ public final class ShortsFeedTail {
         sPrefetchStarted = true;
         android.content.Context app = context.getApplicationContext();
         ContentService content = YouTubeServiceManager.instance().getContentService();
+        if (content == null) {
+            sPrefetchStarted = false;
+            return;
+        }
         RxHelper.execute(content.getShortsObserve(),
                 group -> MAIN.post(() -> {
                     if (group == null) {
@@ -127,6 +131,7 @@ public final class ShortsFeedTail {
             sPrefetched = null;
             int addedNow = onPage(tail, cached);
             if (addedNow > 0) {
+                sEmptyPages = 0;
                 return true;
             }
         }

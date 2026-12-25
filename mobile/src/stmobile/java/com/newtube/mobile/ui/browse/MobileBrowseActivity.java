@@ -2370,15 +2370,51 @@ public class MobileBrowseActivity extends MobileActivity
     private android.animation.ValueAnimator mVeil;
     /** 0: the page as it is; 1: blurred, shrunk a touch and faded out under a short. */
     private float mVeiled;
+    private boolean mVeilAway;
+
+    /** Immediately restore the Browse page after returning from paused Shorts (zero black flash). */
+    public static void unveilImmediate() {
+        MobileBrowseActivity browse = sUnderShorts != null ? sUnderShorts.get() : null;
+        if (browse == null || browse.isFinishing() || browse.isDestroyed()) {
+            return;
+        }
+        if (browse.mVeil != null) {
+            browse.mVeil.cancel();
+            browse.mVeil = null;
+        }
+        browse.mVeilAway = false;
+        browse.mVeiled = 0f;
+        View page = browse.findViewById(R.id.mobile_blur_target);
+        if (page != null) {
+            page.setVisibility(View.VISIBLE);
+            page.setScaleX(1f);
+            page.setScaleY(1f);
+            page.setAlpha(1f);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                page.setRenderEffect(null);
+            }
+        }
+    }
 
     /** The page under a short: away, it blurs and fades out; back, it pops in sharp. The bars stay. */
     private void veil(boolean away) {
         View page = findViewById(R.id.mobile_blur_target);
         float to = away ? 1f : 0f;
+        mVeilAway = away;
         if (mVeil != null) {
             mVeil.cancel();
+            mVeil = null;
         }
         if (page == null || mVeiled == to) {
+            if (!away && page != null) {
+                page.setVisibility(View.VISIBLE);
+                page.setScaleX(1f);
+                page.setScaleY(1f);
+                page.setAlpha(1f);
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                    page.setRenderEffect(null);
+                }
+            }
             return;
         }
         page.setVisibility(View.VISIBLE);
@@ -2409,8 +2445,16 @@ public class MobileBrowseActivity extends MobileActivity
 
             @Override
             public void onAnimationEnd(android.animation.Animator animation) {
-                if (!mCancelled && mVeiled == 1f) {
+                if (mVeil == animation) {
+                    mVeil = null;
+                }
+                if (!mCancelled && mVeiled == 1f && mVeilAway) {
                     page.setVisibility(View.INVISIBLE); // nothing to redraw under the short
+                } else if (!mCancelled && mVeiled == 0f) {
+                    page.setVisibility(View.VISIBLE);
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                        page.setRenderEffect(null);
+                    }
                 }
             }
         });
@@ -2437,21 +2481,23 @@ public class MobileBrowseActivity extends MobileActivity
         View decor = browse.getWindow().getDecorView();
         android.view.ViewTreeObserver observer = decor.getViewTreeObserver();
         boolean[] done = {false};
+        android.view.ViewTreeObserver.OnDrawListener[] holder = {null};
         Runnable once = () -> {
             if (done[0]) return;
             done[0] = true;
+            if (holder[0] != null && observer.isAlive()) {
+                observer.removeOnDrawListener(holder[0]);
+            }
             browse.veil(false); // the page pops back in as the short leaves
             slide.run();
         };
         android.view.ViewTreeObserver.OnDrawListener drawn = new android.view.ViewTreeObserver.OnDrawListener() {
             @Override
             public void onDraw() {
-                decor.post(() -> {
-                    if (observer.isAlive()) observer.removeOnDrawListener(this);
-                    once.run();
-                });
+                decor.post(once);
             }
         };
+        holder[0] = drawn;
         observer.addOnDrawListener(drawn);
         decor.invalidate();
         decor.postDelayed(once, 150); // a tab that draws nothing new: the slide waits no longer than this
@@ -5050,8 +5096,8 @@ public class MobileBrowseActivity extends MobileActivity
     protected void onResume() {
         super.onResume();
         finishNavLens();
-        if (mVeiled > 0f && (mVeil == null || !mVeil.isRunning() || mVeiled == 1f)) {
-            veil(false); // MEETUBE(shorts veil): back from a short by any other way
+        if (mVeiled > 0f || mVeilAway) {
+            veil(false); // MEETUBE(shorts veil): back from a short by any other way (also cancels in-flight veil)
         }
         mPreview.schedule();
         mStrip.syncRing(this);
