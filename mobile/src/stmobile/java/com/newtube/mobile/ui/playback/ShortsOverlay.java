@@ -77,6 +77,9 @@ final class ShortsOverlay {
 
         void openShortsMore();
 
+        /** Open the audio language selector directly from Shorts. */
+        default void openShortsAudio() {}
+
         void openShortsDescription();
 
         /** The seek line is dragged: the short itself shows the finger's frame (Seek preview quality). */
@@ -265,6 +268,7 @@ final class ShortsOverlay {
         mOverlay.findViewById(R.id.mobile_shorts_comments).setOnClickListener(v -> mHost.openShortsComments());
         mOverlay.findViewById(R.id.mobile_shorts_more).setOnClickListener(v -> mHost.openShortsMore());
         mOverlay.findViewById(R.id.mobile_shorts_back).setOnClickListener(v -> mHost.exitShorts());
+        mOverlay.findViewById(R.id.mobile_shorts_audio).setOnClickListener(v -> mHost.openShortsAudio());
         mOverlay.findViewById(R.id.mobile_shorts_search).setOnClickListener(v -> mHost.openShortsSearch());
         mOverlay.findViewById(R.id.mobile_shorts_mute).setOnClickListener(v -> showMuted(mHost.toggleShortsMute()));
         // MEETUBE(glass): as on the player, the buttons over the short (and the play / pause flash)
@@ -1068,7 +1072,7 @@ final class ShortsOverlay {
         android.content.Context context = mOverlay.getContext();
         int[] side = {R.id.mobile_shorts_like, R.id.mobile_shorts_dislike, R.id.mobile_shorts_comments,
                 R.id.mobile_shorts_share, R.id.mobile_shorts_save, R.id.mobile_shorts_more};
-        int[] top = {R.id.mobile_shorts_back, R.id.mobile_shorts_download, R.id.mobile_shorts_mute, R.id.mobile_shorts_search};
+        int[] top = {R.id.mobile_shorts_back, R.id.mobile_shorts_download, R.id.mobile_shorts_mute, R.id.mobile_shorts_audio, R.id.mobile_shorts_search};
         StringBuilder state = new StringBuilder();
         for (int[] group : new int[][] {side, top}) {
             for (int id : group) {

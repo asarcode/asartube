@@ -96,7 +96,7 @@ public final class WatchLook {
     public static final String KEY_SHORTS_TOP = "shorts_top_order";
     public static final String[] SHORTS_SIDE = {"mobile_shorts_like", "mobile_shorts_dislike", "mobile_shorts_comments",
             "mobile_shorts_share", "mobile_shorts_save", "mobile_shorts_more"};
-    public static final String[] SHORTS_TOP = {"mobile_shorts_download", "mobile_shorts_mute", "mobile_shorts_search"};
+    public static final String[] SHORTS_TOP = {"mobile_shorts_download", "mobile_shorts_mute", "mobile_shorts_audio", "mobile_shorts_search"};
     // The column's side (left for left-handed use) and the extra space between its buttons, in dp.
     private static final String KEY_SHORTS_LEFT = "shorts_side_left";
     private static final String KEY_SHORTS_GAP = "shorts_side_gap";

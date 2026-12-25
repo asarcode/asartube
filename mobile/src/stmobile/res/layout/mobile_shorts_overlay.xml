@@ -126,6 +126,16 @@
             android:tint="@android:color/white" />
 
         <ImageButton
+            android:id="@+id/mobile_shorts_audio"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/mobile_player_audio_track"
+            android:padding="12dp"
+            android:src="@drawable/ic_player_audio_track"
+            android:tint="@android:color/white" />
+
+        <ImageButton
             android:id="@+id/mobile_shorts_search"
             android:layout_width="48dp"
             android:layout_height="48dp"

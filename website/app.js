@@ -134,7 +134,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const COLORS = ["#1f9dff", "#56c2ff", "#74d4ff", "#38bdf8", "#a78bfa", "#35e0c2", "#7dff8f", "#ffb02e", "#ff6b5e"];
-    const COUNT = 180;
+    const COUNT = 130;
     const shapes = ["ASAR", "ASAR", "TUBE", "HEART"];
     let w = 780, h = 210;
     let shapeIdx = 0;
@@ -264,8 +264,6 @@
         ctx.translate(d.x, d.y);
         ctx.scale(d.s, d.s);
         ctx.fillStyle = d.c;
-        ctx.shadowColor = d.c;
-        ctx.shadowBlur = 7;
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(8.5, 5.2);
@@ -354,7 +352,20 @@
       if (wireSize) wireSize.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
     }
 
-    // Idle orbit (on boot screen), live wireframe tracking (while building), or soft roam (after Done)
+    let wireScrollTick = false;
+    window.addEventListener("scroll", () => {
+      if (!running || !activeBlock || wireScrollTick) return;
+      wireScrollTick = true;
+      requestAnimationFrame(() => {
+        wireScrollTick = false;
+        if (running && activeBlock) syncWire();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", () => {
+      if (running && activeBlock) syncWire();
+    }, { passive: true });
+
+    // Idle orbit (on boot screen) or soft roam (after Done) — zero layout thrash
     function loop(ts) {
       const t = ts * 0.001;
       const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
@@ -363,17 +374,13 @@
           const ang = ag.a + t * (i % 2 === 0 ? 0.65 : -0.55);
           const x = cx + Math.cos(ang) * ag.r;
           const y = cy + Math.sin(ang) * (ag.r * 0.62);
-          ag.el.style.transition = "none";
           ag.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         });
-      } else if (running && activeBlock) {
-        syncWire();
       } else if (done && !running) {
         agents.forEach((ag, i) => {
           if (i >= 6) return;
           const x = cx + Math.cos(t * 0.28 + i * 1.1) * (window.innerWidth * 0.36);
           const y = cy + Math.sin(t * 0.22 + i * 1.4) * (window.innerHeight * 0.34);
-          ag.el.style.transition = "transform 220ms linear";
           ag.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         });
       }
@@ -480,7 +487,10 @@
         setIcon("replay");
         tick(780);
         // Keep 6 labeled agents gently alive; fade the others
-        agents.forEach((ag, i) => { ag.el.style.opacity = i < 6 ? "0.7" : "0"; });
+        agents.forEach((ag, i) => {
+          ag.el.style.transition = "opacity 0.45s ease";
+          ag.el.style.opacity = i < 6 ? "0.7" : "0";
+        });
         return;
       }
 

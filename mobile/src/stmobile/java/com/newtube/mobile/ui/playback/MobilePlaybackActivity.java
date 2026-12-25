@@ -952,16 +952,16 @@ public class MobilePlaybackActivity extends MobileActivity
         float h = mVideoArea.getHeight() > 0 ? mVideoArea.getHeight() : getResources().getDisplayMetrics().heightPixels;
         mVideoArea.setPivotX(w * 0.5f);
         mVideoArea.setPivotY(h * 0.5f);
-        float fromScale = in ? (centerZoom ? 0.65f : 1f) : 1f;
-        float toScale = in ? 1f : (centerZoom ? 0.65f : 1f);
-        float fromAlpha = in ? 0.25f : mVideoArea.getAlpha();
+        float fromScale = in ? (centerZoom ? 0.78f : 1f) : 1f;
+        float toScale = in ? 1f : (centerZoom ? 0.75f : 1f);
+        float fromAlpha = in ? 0.72f : mVideoArea.getAlpha();
         float toAlpha = in ? 1f : 0f;
         mVideoArea.setScaleX(fromScale);
         mVideoArea.setScaleY(fromScale);
         mVideoArea.setAlpha(fromAlpha);
         android.animation.ValueAnimator anim = android.animation.ValueAnimator.ofFloat(0f, 1f);
         mSlideShortAnim = anim;
-        anim.setDuration(in ? (centerZoom ? 240 : 160) : 180);
+        anim.setDuration(in ? 180 : 150);
         anim.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
                 ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
         anim.addUpdateListener(a -> {
@@ -1802,6 +1802,16 @@ public class MobilePlaybackActivity extends MobileActivity
             @Override
             public void openShortsMore() {
                 openPlayerMenu(); // quality, speed, captions... the gear sheet
+            }
+
+            @Override
+            public void openShortsAudio() {
+                if (audioTrackChoices().size() > 1) {
+                    showAudioTrackSheet();
+                } else {
+                    com.newtube.mobile.ui.common.MobileSnackbar.show(MobilePlaybackActivity.this,
+                            "Only one audio language is available for this Short");
+                }
             }
 
             @Override
