@@ -2421,6 +2421,13 @@ public class MobilePlaybackActivity extends MobileActivity
         if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
             if (mPortraitFull) { // the landscape fullscreen takes over; upright again is the page
                 mPortraitFull = false;
+                if (mWatchScroll != null) {
+                    // Cancel the vertical fullscreen exit fade so returning to portrait never leaves the page at alpha 0.
+                    mWatchScroll.animate().cancel();
+                    mWatchScroll.animate().setStartDelay(0);
+                    mWatchScroll.setAlpha(1f);
+                    mWatchScroll.setTranslationY(0f);
+                }
                 setResizeMode(PlayerData.instance(this).getResizeMode()); // the pinch's choice again
             }
             if (mAmbient != null) {
@@ -5007,16 +5014,19 @@ public class MobilePlaybackActivity extends MobileActivity
                     ? com.newtube.mobile.ui.meetune.MeeTune.maxAudioBitrate(this) : Integer.MAX_VALUE);
         }
         if (!music) {
+            if (mContainer != null) {
+                mContainer.setDragStartBoundView(mVideoArea); // videos: drag starts on the video area only
+            }
             if (mMeeTune != null) {
-                mMeeTune.dropVideo(); // a MeeTube video gets its picture back
+                mMeeTune.dropVideo(); // a video gets its picture back
                 mMeeTune.hide();
                 ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
             }
             if (mRelatedStale && item != null) {
-                renderRelatedList(); // MEETUBE: held while the song played
+                renderRelatedList(); // held while the song played
             }
             if (item != null && mMeeTuneAudioOnly && mAudioOnly) {
-                setAudioOnly(false, false); // MeeTune turned it on; the video gets its picture back
+                setAudioOnly(false, false); // music player turned it on; the video gets its picture back
             }
             return;
         }
@@ -5032,6 +5042,9 @@ public class MobilePlaybackActivity extends MobileActivity
         setPortraitFull(false);
         if (!isLandscape()) applySystemBarsForOrientation(Configuration.ORIENTATION_PORTRAIT);
         mMeeTune.show();
+        if (mContainer != null) {
+            mContainer.setDragStartBoundView(null); // music player: swipe down anywhere minimizes
+        }
         ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
         if (com.newtube.mobile.ui.meetune.MeeTune.isVideoSong(item)) {
             if (mAudioOnly) setAudioOnly(false, false); // a video song is watched

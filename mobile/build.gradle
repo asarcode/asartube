@@ -318,8 +318,8 @@ android {
             applicationId "asarcode.asartube.app"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            versionCode 30809
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "3.8.9"
+            versionCode 30900
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "3.9.0"
         }
     }
 }
