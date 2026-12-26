@@ -76,7 +76,7 @@ public final class NavStyle {
 
     /** MeeTube under OG Mode whatever was picked: its bar is YouTube's. */
     public static int style(Context context) {
-        return YouTubeMode.isOn(context) ? MEETUBE : prefs(context).getInt(KEY_STYLE, MEETUBE);
+        return prefs(context).getInt(KEY_STYLE, MEETUBE);
     }
 
     public static int pickedStyle(Context context) {
@@ -245,10 +245,7 @@ public final class NavStyle {
      */
     public static void apply(GlassView bar, BottomNavigationView nav) {
         Context context = bar.getContext();
-        if (YouTubeMode.isOn(context)) {
-            return; // the docked bar is OG Mode's own
-        }
-        Object tag = bar.getTag(R.id.mobile_nav_style_base);
+                Object tag = bar.getTag(R.id.mobile_nav_style_base);
         Base base;
         if (tag instanceof Base) {
             base = (Base) tag;
@@ -367,7 +364,7 @@ public final class NavStyle {
     public static void applyBubble(GlassView bubble) {
         Context context = bubble.getContext();
         Base base = styleGlass(bubble);
-        int side = Math.round(base.side * (YouTubeMode.isOn(context) ? 1f : size(context) / 100f));
+        int side = Math.round(base.side * (size(context) / 100f));
         ViewGroup.LayoutParams lp = bubble.getLayoutParams();
         if (lp.width != side) {
             lp.width = side;

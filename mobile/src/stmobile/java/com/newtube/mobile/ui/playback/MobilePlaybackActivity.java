@@ -1445,11 +1445,6 @@ public class MobilePlaybackActivity extends MobileActivity
             });
         }
         mWatchContent = findViewById(R.id.mobile_watch_content);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            int ytSurface = com.newtube.mobile.ui.common.YouTubeMode.surfaceColor(this);
-            if (mWatchScroll != null) mWatchScroll.setBackgroundColor(ytSurface);
-            if (mWatchContent != null) mWatchContent.setBackgroundColor(ytSurface);
-        }
         mWatchSide = findViewById(R.id.mobile_watch_side);
         mWatchTitle = findViewById(R.id.mobile_watch_title);
         mWatchMeta = findViewById(R.id.mobile_watch_meta);
@@ -1598,11 +1593,8 @@ public class MobilePlaybackActivity extends MobileActivity
             int navSpace = nav ? shortsNavSpace() : 0;
             // MEETUBE(shorts nav): OG Mode's bar is docked as Browse's - flush to the screen's edge,
             // its tabs padded above the gesture area - so its height already holds that inset.
-            boolean og = com.newtube.mobile.ui.common.YouTubeMode.isOn(this);
+            boolean og = false;
             boolean docked = nav && og;
-            if (docked && mShortsNav instanceof com.newtube.mobile.ui.common.GlassView) {
-                com.newtube.mobile.ui.common.YouTubeMode.styleNavBar((com.newtube.mobile.ui.common.GlassView) mShortsNav);
-            }
             v.findViewById(R.id.mobile_shorts_status_strip).setVisibility(og ? View.VISIBLE : View.GONE);
             if (docked) {
                 navSpace = Math.max(0, navSpace - bars.bottom);

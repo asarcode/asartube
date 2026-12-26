@@ -139,7 +139,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
         mTopFrost = findViewById(R.id.meetune_top_frost);
         mTopChips = findViewById(R.id.meetune_top_chips);
         mChipBar = new com.newtube.mobile.ui.browse.ChipBar(mTopChips, findViewById(R.id.meetune_chip_expand));
-        mYouTubeBar = com.newtube.mobile.ui.common.YouTubeMode.isOn(this);
+        mYouTubeBar = false;
         if (mYouTubeBar) setUpYouTubeTopBar(); // before the glass gets its source
         // The top pills sit on the top frost (glassOnGlass, as Search's): each live blur re-renders the page
         // every scroll frame, and five more of them made MeeTune scroll with ~4x Home's janky frames.

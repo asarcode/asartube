@@ -22,7 +22,6 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.common.Haptics;
 import com.newtube.mobile.ui.common.Motion;
-import com.newtube.mobile.ui.common.YouTubeMode;
 import com.newtube.mobile.ui.playback.MiniPlayerBridge;
 
 import java.util.Objects;
@@ -621,7 +620,7 @@ public final class MeeTuneMiniPill {
     }
 
     private void fold(boolean fold) {
-        if (fold && (YouTubeMode.isOn(mActivity) || !chipFitsFolded())) return;
+        if (fold && !chipFitsFolded()) return;
         float to = fold ? 1f : 0f;
         if (mFolding != null && mFolding.isRunning()) {
             if (mFoldTo == to) return;

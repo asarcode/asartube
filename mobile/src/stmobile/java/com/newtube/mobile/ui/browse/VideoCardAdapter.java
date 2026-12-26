@@ -406,11 +406,11 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             super(itemView);
             itemView.setClipToOutline(true); // the rounded background (the XML attribute is API 31+)
             // MEETUBE(issue #477): Customization's Shorts corners, when picked.
-            if (com.newtube.mobile.ui.common.YouTubeMode.corner(itemView.getContext(), true) >= 0
+            if (com.newtube.mobile.ui.common.CardCorners.corner(itemView.getContext(), true) >= 0
                     && itemView.getBackground() instanceof android.graphics.drawable.GradientDrawable) {
                 android.graphics.drawable.GradientDrawable block =
                         (android.graphics.drawable.GradientDrawable) itemView.getBackground().mutate();
-                block.setCornerRadius(com.newtube.mobile.ui.common.YouTubeMode.cornerPx(itemView.getContext(), true, 0));
+                block.setCornerRadius(com.newtube.mobile.ui.common.CardCorners.cornerPx(itemView.getContext(), true, 0));
             }
             mThumbnail = itemView.findViewById(R.id.shorts_tile_thumbnail);
             mViews = itemView.findViewById(R.id.shorts_tile_views);
@@ -888,7 +888,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             // MEETUBE(issue #477): Customization's Video / Shorts corners. Normal feed videos
             // default to 0dp sharp edge-to-edge YouTube thumbnails unless a custom corner is picked.
             float fallback = video.belongsToShorts() ? mCardRadius : 0f;
-            float radius = com.newtube.mobile.ui.common.YouTubeMode.cornerPx(itemView.getContext(),
+            float radius = com.newtube.mobile.ui.common.CardCorners.cornerPx(itemView.getContext(),
                     video.belongsToShorts(), fallback);
             ((com.google.android.material.card.MaterialCardView) mThumbnailFrame).setRadius(radius);
             if (itemView instanceof com.google.android.material.card.MaterialCardView) {

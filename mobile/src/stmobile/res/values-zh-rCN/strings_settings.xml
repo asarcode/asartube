@@ -842,12 +842,10 @@
     <string name="mobile_settings_fixed_top_summary">滚动时顶栏保持显示</string>
     <string name="mobile_settings_fixed_nav">固定导航栏</string>
     <string name="mobile_settings_fixed_nav_summary">滚动时底栏保持显示</string>
-    <string name="mobile_settings_youtube_mode">OG 模式</string>
     <string name="mobile_settings_corners">圆角</string>
     <string name="mobile_settings_corners_summary">视频卡片和 Shorts 的圆角程度，从直角到非常圆</string>
     <string name="mobile_settings_video_corners">视频卡片</string>
     <string name="mobile_settings_short_corners">Shorts</string>
-    <string name="mobile_settings_youtube_mode_summary">全应用方形视频卡片，底部栏贴齐底边毛玻璃效果，如 YouTube 一样</string>
     <string name="mobile_settings_force_quality">强制画质</string>
     <string name="mobile_settings_codec">首选编码</string>
     <string name="mobile_settings_codec_auto">自动</string>

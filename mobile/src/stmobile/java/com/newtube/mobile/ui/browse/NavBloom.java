@@ -102,7 +102,7 @@ public final class NavBloom extends Drawable {
         }
         if (sMode == UNSET) {
             // MEETUBE(youtube mode): a plain bar, the filled icon marks the tab; a pick still wins (issue #287)
-            if (com.newtube.mobile.ui.common.YouTubeMode.isOn(context)) {
+            if (false) {
                 return MODE_OFF;
             }
             return com.newtube.mobile.ui.common.ThemeMode.isLight(context) ? MODE_ACCENT : MODE_WHITE;

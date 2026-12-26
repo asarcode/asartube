@@ -78,7 +78,6 @@ public class MobileSettingsActivity extends MobileActivity {
         registerBackHandler(this::closeAnimated);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mobile_settings);
-        com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
 
         mContainer = findViewById(R.id.settings_container);
         if (mContainer != null) {

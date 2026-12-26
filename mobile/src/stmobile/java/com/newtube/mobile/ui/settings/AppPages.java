@@ -141,12 +141,6 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
-        rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_youtube_mode),
-                context.getString(R.string.mobile_settings_youtube_mode_summary),
-                () -> com.newtube.mobile.ui.common.YouTubeMode.isOn(context),
-                on -> com.newtube.mobile.ui.common.YouTubeMode.setOn(context, on)).needsRestart(), Tiles.YOUTUBE_MODE));
-
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_theme))
                 .option(context.getString(R.string.mobile_theme_system), ThemeMode.SYSTEM)
                 .option(context.getString(R.string.mobile_theme_light), ThemeMode.LIGHT)
@@ -604,12 +598,12 @@ public final class AppPages {
             root.addView(preview, previewParams);
             for (boolean shorts : new boolean[] {false, true}) {
                 com.google.android.material.card.MaterialCardView card = cards[shorts ? 1 : 0];
-                int picked = com.newtube.mobile.ui.common.YouTubeMode.corner(context, shorts);
+                int picked = com.newtube.mobile.ui.common.CardCorners.corner(context, shorts);
                 card.setRadius((picked < 0 ? themeDp : picked) * dp);
                 navSlider(root, context.getString(shorts ? R.string.mobile_settings_short_corners
                                 : R.string.mobile_settings_video_corners), 0, 32, picked < 0 ? themeDp : picked, "%d dp",
                         value -> {
-                            com.newtube.mobile.ui.common.YouTubeMode.setCorner(context, shorts, value);
+                            com.newtube.mobile.ui.common.CardCorners.setCorner(context, shorts, value);
                             card.setRadius(value * dp);
                         });
             }
@@ -921,7 +915,7 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         // MEETUBE(youtube mode): its docked bar ignores the style, the lens and the Search bubble (it has
         // no Search tab to fold into); the glow, names and hiding still apply. A switch restarts the app.
-        java.util.function.BooleanSupplier notOg = () -> !com.newtube.mobile.ui.common.YouTubeMode.isOn(context);
+        java.util.function.BooleanSupplier notOg = () -> true;
         if (!notOg.getAsBoolean()) { // a note's look, in sight (a note row waits behind its i)
             String note = context.getString(R.string.mobile_settings_nav_og_note);
             rows.add(SettingsRow.custom(note, (parent, page) -> {

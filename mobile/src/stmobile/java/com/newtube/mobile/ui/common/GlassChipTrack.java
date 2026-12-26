@@ -106,7 +106,7 @@ public class GlassChipTrack extends HorizontalScrollView {
         super(context, attrs);
         mDp = getResources().getDisplayMetrics().density;
         mLightTheme = ThemeMode.isLight(context);
-        mTabs = YouTubeMode.isOn(context);
+        mTabs = false;
         mSimple = NavLens.lowEnd(context) || mTabs; // no lens, swell or jelly on the tabs
         TypedValue accent = new TypedValue();
         mUnderline = context.getTheme().resolveAttribute(com.liskovsoft.smartyoutubetv2.tv.R.attr.meetubeAccent, accent, true) ? accent.data : 0xFFFF0033;
@@ -317,13 +317,10 @@ public class GlassChipTrack extends HorizontalScrollView {
         int rest = mLightTheme ? 0xFF3A3A3C : Color.WHITE;
         for (int i = 0; i < mRow.getChildCount(); i++) {
             TextView chip = (TextView) mRow.getChildAt(i);
-            if (mTabs) { // latest YouTube APK rounded-rect chips: inverted text on active pill
-                boolean active = i == on;
-                int activeInk = mLightTheme ? Color.WHITE : 0xFF0F0F0F;
-                int idleInk = mLightTheme ? 0xFF0F0F0F : 0xFFF1F1F1;
-                chip.setTextColor(active ? activeInk : idleInk);
+            if (mTabs) { // all in the page's ink, the pick bold over its line
+                chip.setTextColor(mLightTheme ? Color.BLACK : Color.WHITE);
                 chip.setTypeface(android.graphics.Typeface.create(com.newtube.mobile.ui.common.AppFont.medium(chip.getContext()),
-                        active ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
+                        i == on ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL));
                 continue;
             }
             if (mDragging) {
@@ -550,20 +547,14 @@ public class GlassChipTrack extends HorizontalScrollView {
             float top = pad;
             float bottom = getHeight() - pad;
             if (mTabs) {
-                float radius = 8 * mDp;
-                float chipH = CHIP_H * mDp;
-                float cTop = (getHeight() - chipH) / 2f;
-                float cBottom = cTop + chipH;
-                float gap = 4 * mDp;
-                int idleBg = mLightTheme ? 0xFFF2F2F2 : 0xFF272727;
-                int activeBg = mLightTheme ? 0xFF0F0F0F : 0xFFFFFFFF;
-                mPaint.setStyle(Paint.Style.FILL);
-                for (int i = 0; i < getChildCount(); i++) {
-                    View chip = getChildAt(i);
-                    if (chip.getWidth() <= 0) continue;
-                    mPaint.setColor(i == mSelected ? activeBg : idleBg);
-                    mRect.set(chip.getLeft() + gap, cTop, chip.getRight() - gap, cBottom);
-                    canvas.drawRoundRect(mRect, radius, radius, mPaint);
+                if (mSelected >= 0) { // the line under the pick, its text's width
+                    float inset = CHIP_PAD * mDp;
+                    float line = 3 * mDp;
+                    float y = (getHeight() + CHIP_H * mDp) / 2f - line;
+                    mPaint.setStyle(Paint.Style.FILL);
+                    mPaint.setColor(mUnderline);
+                    mRect.set(mLeft.getValue() + inset, y, mRight.getValue() - inset, y + line);
+                    canvas.drawRoundRect(mRect, line / 2f, line / 2f, mPaint);
                 }
             } else if (alpha > 0f) {
                 mPaint.setStyle(Paint.Style.FILL);

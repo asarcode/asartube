@@ -172,7 +172,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
                 com.google.android.material.card.MaterialCardView card = (com.google.android.material.card.MaterialCardView)
                         itemView.findViewById(R.id.related_thumbnail_glass).getParent();
                 float fallback = mAvatar != null ? 0f : card.getRadius();
-                card.setRadius(com.newtube.mobile.ui.common.YouTubeMode.cornerPx(itemView.getContext(), false, fallback));
+                card.setRadius(com.newtube.mobile.ui.common.CardCorners.cornerPx(itemView.getContext(), false, fallback));
             }
             mBadge = itemView.findViewById(R.id.related_badge);
             // MEETUBE(up next scroll): the duration pill keeps its plain dark chip (bg_video_badge), no frost.

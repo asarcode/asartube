@@ -1073,11 +1073,10 @@ final class ShortsOverlay {
         int[] side = {R.id.mobile_shorts_like, R.id.mobile_shorts_dislike, R.id.mobile_shorts_comments,
                 R.id.mobile_shorts_share, R.id.mobile_shorts_save, R.id.mobile_shorts_more};
         int[] top = {R.id.mobile_shorts_back, R.id.mobile_shorts_download, R.id.mobile_shorts_mute, R.id.mobile_shorts_audio, R.id.mobile_shorts_search};
-        boolean ytMode = com.newtube.mobile.ui.common.YouTubeMode.isOn(context);
         StringBuilder state = new StringBuilder();
         for (int[] group : new int[][] {side, top}) {
             for (int id : group) {
-                state.append(!ytMode && com.newtube.mobile.ui.common.Glass.buttonBubble(context,
+                state.append(com.newtube.mobile.ui.common.Glass.buttonBubble(context,
                         context.getResources().getResourceEntryName(id)) ? '1' : '0');
             }
         }

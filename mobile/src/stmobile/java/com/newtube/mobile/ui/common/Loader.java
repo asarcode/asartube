@@ -64,7 +64,6 @@ public final class Loader {
             theme.applyStyle(overlay, true);
         }
         Accent.applyTo(context, theme); // MEETUBE(accent): the same two call sites
-        YouTubeMode.applyTo(context, theme); // MEETUBE(youtube mode): and here
         AppFont.applyTo(context, theme); // MEETUBE(font): and here
     }
 

@@ -165,11 +165,6 @@ public class MobileChannelActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_channel);
-        com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(findViewById(R.id.mobile_channel_bar), false);
-            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(findViewById(R.id.mobile_channel_tabs_bar), true);
-        }
         // MEETUBE(edge to edge): the top bar's frost runs up under the status bar.
         underBars(findViewById(R.id.mobile_channel_bar), GROW, KEEP);
         underBars(findViewById(R.id.mobile_channel_tabs_bar), MARGIN, KEEP);
@@ -1080,17 +1075,6 @@ public class MobileChannelActivity extends MobileActivity
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
                 .bottomMargin = clearance;
         pill.setVisibility(View.VISIBLE);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the page ends above it.
-            mNavDocked = true;
-            refreshContentInsets();
-            int gap = Math.round(10 * getResources().getDisplayMetrics().density);
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(pill, height -> {
-                com.newtube.mobile.ui.common.YouTubeMode.padBottom(mGrid, height);
-                com.newtube.mobile.ui.common.YouTubeMode.padBottom(findViewById(R.id.mobile_channel_peek), height);
-                com.newtube.mobile.ui.common.YouTubeMode.marginBottom(findViewById(R.id.mobile_mini_player), height + gap);
-            });
-        }
         com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
         // MEETUBE(issue #511): it folds into Home's and Search's bubbles, as Browse's.
         View searchFab = findViewById(R.id.mobile_search_fab);

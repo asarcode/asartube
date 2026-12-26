@@ -62,19 +62,14 @@ public final class GlassNavBar {
         // The pill floats above the system bar (content is already inset): Material pads it by
         // that inset too, whatever paddingBottomSystemWindowInsets says.
         ViewCompat.setOnApplyWindowInsetsListener(nav, (v, insets) -> insets);
-        if (YouTubeMode.isOn(activity)) {
-            YouTubeMode.dockBar(bar, null);
-            YouTubeMode.styleNavBar(bar);
-        } else {
-            capWidth();
-        }
+        capWidth();
         NavBloom.attach(nav);
         nav.setOnItemSelectedListener(item -> {
             if (!mSuppress) {
                 Haptics.nav(nav, Float.isNaN(mDragFromX) ? 40 : 30, 255);
                 int itemId = item.getItemId();
                 if (!playLens(itemId, () -> mListener.onChosen(itemId))) {
-                    if (bar.getScaleX() == 1f && !YouTubeMode.isOn(activity)) {
+                    if (bar.getScaleX() == 1f) {
                         Motion.nudge(bar);
                     }
                     mListener.onChosen(itemId);
@@ -131,7 +126,7 @@ public final class GlassNavBar {
         mSwap = null; // a newer switch's page replaces one still waiting
         View from = mNav.findViewById(mNav.getSelectedItemId());
         View to = mNav.findViewById(toItemId);
-        if (!NavLens.enabled(mActivity) || YouTubeMode.isOn(mActivity)
+        if (!NavLens.enabled(mActivity)
                 || from == null || to == null || from == to || to.getWidth() == 0) {
             return false;
         }
@@ -171,7 +166,7 @@ public final class GlassNavBar {
         int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
             mDragging = false;
-            mDownX = mNav.isShown() && isOn(mNav, event) && !YouTubeMode.isOn(mActivity) ? event.getRawX() : Float.NaN;
+            mDownX = mNav.isShown() && isOn(mNav, event) ? event.getRawX() : Float.NaN;
             // MEETUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
             mStretching = !Float.isNaN(mDownX) && Stretch.barOn(mActivity)
                     && (mStretch != null || (mStretch = Stretch.create(mBar, mLens)) != null);

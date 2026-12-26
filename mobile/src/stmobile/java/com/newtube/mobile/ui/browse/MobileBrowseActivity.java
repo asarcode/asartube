@@ -567,38 +567,11 @@ public class MobileBrowseActivity extends MobileActivity
         // The pill floats above the system bar (content is already inset), so the bar must not
         // pad itself by that inset too - Material does, whatever paddingBottomSystemWindowInsets says.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
-            // MEETUBE(youtube mode): docked to the bottom edge; the pages end above its full height.
-            com.newtube.mobile.ui.common.GlassView navBar = findViewById(R.id.mobile_nav_glass);
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(navBar, height -> {
-                for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
-                    com.newtube.mobile.ui.common.YouTubeMode.padBottom(findViewById(id), height);
-                }
-            });
-            com.newtube.mobile.ui.common.YouTubeMode.styleNavBar(navBar);
-            View ytYouGlow = findViewById(R.id.mobile_you_glow);
-            if (ytYouGlow != null) ytYouGlow.setVisibility(View.GONE);
-            com.newtube.mobile.ui.common.YouTubeMode.flattenGlass(findViewById(R.id.mobile_you_panel));
-            View accountsBtn = findViewById(R.id.mobile_you_accounts);
-            if (accountsBtn != null && accountsBtn.getParent() instanceof View) {
-                com.newtube.mobile.ui.common.YouTubeMode.stylePill((View) accountsBtn.getParent(), 999f);
-            }
-            View settingsBtn = findViewById(R.id.mobile_you_settings);
-            if (settingsBtn != null && settingsBtn.getParent() instanceof View) {
-                com.newtube.mobile.ui.common.YouTubeMode.stylePill((View) settingsBtn.getParent(), 999f);
-            }
-        }
         // The top pills are glass over the page: the page's lists start under their row, padded by
         // its height.
         View topGlass = findViewById(R.id.mobile_top_glass);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            setUpYouTubeTopBar();
-            com.newtube.mobile.ui.common.YouTubeMode.styleHeader(topGlass, findViewById(R.id.mobile_brand_glass));
-        } else {
-            com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_brand_glass), findViewById(R.id.mobile_blur_target));
+        com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_brand_glass), findViewById(R.id.mobile_blur_target));
             com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_actions_glass), findViewById(R.id.mobile_blur_target));
-        }
         topGlass.addOnLayoutChangeListener((v, l, t, r, bottom, ol, ot, or, oldBottom) -> {
             if (bottom - t != oldBottom - ot) {
                 refreshTopPadding();
@@ -1179,7 +1152,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected void onDrawUnderNavigationBar(int px) {
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
+        if (false) {
             return;
         }
         liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
@@ -1825,7 +1798,7 @@ public class MobileBrowseActivity extends MobileActivity
                 } else {
                     View glass = findViewById(R.id.mobile_nav_glass);
                     if (!navLeaving && glass != null && glass.getScaleX() == 1f // not while a drag's pop settles (#90)
-                            && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) { // a docked bar holds still
+                           ) { // a docked bar holds still
                         Motion.nudge(glass); // MEETUBE(motion): the bar acknowledges the switch
                     }
                     onNavItemChosen(itemId);
@@ -1884,7 +1857,7 @@ public class MobileBrowseActivity extends MobileActivity
         View to = mBottomNav.findViewById(toItemId);
         View bar = findViewById(R.id.mobile_nav_glass);
         // MEETUBE(youtube mode): no lens and no wiggle on the docked bar.
-        if (!com.newtube.mobile.ui.common.NavLens.enabled(this) || com.newtube.mobile.ui.common.YouTubeMode.isOn(this)
+        if (!com.newtube.mobile.ui.common.NavLens.enabled(this)
                 || from == null || to == null || from == to
                 || to.getWidth() == 0 || !(bar instanceof com.newtube.mobile.ui.common.GlassView)) {
             return false;
@@ -1966,7 +1939,7 @@ public class MobileBrowseActivity extends MobileActivity
             mNavDragging = false;
             // MEETUBE(youtube mode): the docked bar is tapped, never dragged across, as on YouTube.
             mNavDownX = mBottomNav != null && mBottomNav.isShown() && isOn(mBottomNav, event)
-                    && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this) ? event.getRawX() : Float.NaN;
+                    ? event.getRawX() : Float.NaN;
             // MEETUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
             mNavStretching = !Float.isNaN(mNavDownX) && com.newtube.mobile.ui.common.Stretch.barOn(this)
                     && (mNavStretch != null || (mNavStretch = com.newtube.mobile.ui.common.Stretch.create(

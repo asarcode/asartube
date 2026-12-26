@@ -759,8 +759,7 @@
     <string name="mobile_settings_fixed_top_summary">Thanh trên luôn giữ cố định trên màn hình khi bạn cuộn trang</string>
     <string name="mobile_settings_fixed_nav">Cố định thanh điều hướng</string>
     <string name="mobile_settings_fixed_nav_summary">Thanh dưới luôn giữ cố định trên màn hình khi bạn cuộn trang</string>
-    <string name="mobile_settings_youtube_mode">Chế độ OG</string>
-    <string name="mobile_settings_youtube_mode_summary">Thẻ video vuông vắn ở mọi nơi và thanh dưới neo sát cạnh dưới với kính mờ, giống giao diện YouTube</string>
+
     <string name="settings_what_this_does">Giải thích tính năng</string>
     <string name="mobile_settings_home_bell">Nút thông báo</string>
     <string name="mobile_settings_bar_shown">Đang hiện. Chạm để ẩn</string>

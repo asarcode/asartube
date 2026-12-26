@@ -17,7 +17,6 @@ import com.newtube.mobile.ui.common.GlassView;
 import com.newtube.mobile.ui.common.Motion;
 import com.newtube.mobile.ui.common.NavHider;
 import com.newtube.mobile.ui.common.NavStyle;
-import com.newtube.mobile.ui.common.YouTubeMode;
 import com.newtube.mobile.ui.playback.MiniSize;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
@@ -79,15 +78,6 @@ public final class NavFold implements NavHider.Morph {
                     v.layout(at.left, at.top, at.right, at.bottom);
                 }
             });
-            if (YouTubeMode.isOn(bar.getContext())) {
-                // The bubbles the docked bar leaves behind sit above the gesture area too.
-                int margin = ((ViewGroup.MarginLayoutParams) fab.getLayoutParams()).bottomMargin;
-                androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(fab, (v, insets) -> {
-                    YouTubeMode.marginBottom(v, margin + insets.getInsets(
-                            androidx.core.view.WindowInsetsCompat.Type.navigationBars()).bottom);
-                    return insets;
-                });
-            }
         }
         hider.setMorph(this);
         applySettings();

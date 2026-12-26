@@ -185,11 +185,6 @@ public class MobileSearchActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_search);
-        com.newtube.mobile.ui.common.YouTubeMode.styleScreenRoot(this);
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            com.newtube.mobile.ui.common.YouTubeMode.styleHairlineBar(findViewById(R.id.mobile_search_frost), true);
-            com.newtube.mobile.ui.common.YouTubeMode.flattenGlass(findViewById(R.id.mobile_search_shell));
-        }
 
         View morphRoot = findViewById(R.id.mobile_search_shell);
         int[] from = sPendingFrom;
@@ -273,16 +268,6 @@ public class MobileSearchActivity extends MobileActivity
         mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
                 .bottomMargin = clearance;
-        if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the results end above it.
-            mNavDocked = true;
-            refreshContentInsets();
-            int gap = Math.round(10 * getResources().getDisplayMetrics().density);
-            com.newtube.mobile.ui.common.YouTubeMode.dockBar(pill, height -> {
-                com.newtube.mobile.ui.common.YouTubeMode.padBottom(mGrid, height);
-                com.newtube.mobile.ui.common.YouTubeMode.marginBottom(findViewById(R.id.mobile_mini_player), height + gap);
-            });
-        }
         com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
         // MEETUBE(issue #511): it folds into Home's and Search's bubbles, as Browse's.
         View searchFab = findViewById(R.id.mobile_search_fab);
