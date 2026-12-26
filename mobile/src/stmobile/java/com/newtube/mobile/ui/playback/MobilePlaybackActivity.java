@@ -7758,29 +7758,32 @@ public class MobilePlaybackActivity extends MobileActivity
         public void onVideoSizeChanged(VideoSize videoSize) {
             // NEWTUBE(issue #9): the fullscreen controls follow this video's shape (controlsStrip).
             // An unknown size keeps the last one, as the content frame does (DoubleTapPlayerViewImpl).
-            if (videoSize.width > 0 && videoSize.height > 0) {
-                mVideoAspect = videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height;
+            if (videoSize.width > 16 && videoSize.height > 16) {
+                float nextAspect = videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height;
                 if (isShortsMode()) {
                     if (mPlayerView != null) {
                         if (mPlayerView.getResizeMode() != androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT) {
                             setResizeMode(androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT);
                         }
                         android.view.ViewGroup frame = mPlayerView.getContentFrame();
-                        if (frame instanceof androidx.media3.ui.AspectRatioFrameLayout) {
-                            ((androidx.media3.ui.AspectRatioFrameLayout) frame).setAspectRatio(mVideoAspect);
+                        if (frame instanceof androidx.media3.ui.AspectRatioFrameLayout
+                                && Math.abs(nextAspect - mVideoAspect) > 0.015f) {
+                            ((androidx.media3.ui.AspectRatioFrameLayout) frame).setAspectRatio(nextAspect);
                         }
-                        if (frame != null) {
+                        if (frame != null && (frame.getScaleX() != 1f || frame.getScaleY() != 1f)) {
                             frame.setScaleX(1f);
                             frame.setScaleY(1f);
                         }
                     }
-                    if (mVideoTexture != null) {
+                    if (mVideoTexture != null && (mVideoTexture.getScaleX() != 1f || mVideoTexture.getScaleY() != 1f)) {
                         mVideoTexture.setScaleX(1f);
                         mVideoTexture.setScaleY(1f);
                     }
+                    mVideoAspect = nextAspect;
                     updatePipActions();
                     return;
                 }
+                mVideoAspect = nextAspect;
                 applyControlsInsets();
                 updatePipActions(); // a new shape reshapes the PiP window
                 setInlineAspect(mVideoAspect);
@@ -9680,7 +9683,23 @@ public class MobilePlaybackActivity extends MobileActivity
             ViewCompat.dispatchApplyWindowInsets(overlay, now);
         }
         applyWatchLayoutForOrientation(layoutOrientation());
-        setResizeMode(PlayerData.instance(this).getResizeMode());
+        setResizeMode(isShortsMode()
+                ? androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT
+                : PlayerData.instance(this).getResizeMode());
+        if (isShortsMode() && (mShorts == null || !mShorts.isCommentsOpen())) {
+            if (mVideoArea != null) {
+                mVideoArea.setScaleX(1f);
+                mVideoArea.setScaleY(1f);
+            }
+            if (mPlayerView != null && mPlayerView.getContentFrame() != null) {
+                mPlayerView.getContentFrame().setScaleX(1f);
+                mPlayerView.getContentFrame().setScaleY(1f);
+            }
+            if (mVideoTexture != null) {
+                mVideoTexture.setScaleX(1f);
+                mVideoTexture.setScaleY(1f);
+            }
+        }
         applyAmbientSetting(); // the bands around a short glow; Shorts have their own switch (issue #446)
         updateSeekBarLine();
         if (isShortsMode()) {
