@@ -117,21 +117,21 @@ final class ShortsOverlay {
         ImageView avatar;
     }
 
-    private static final long OUT_MS = 220;
+    private static final long OUT_MS = 200;
     /** Issue #612: a flick's slide away takes the finger's speed, up to this long. */
-    private static final long OUT_MAX_MS = 320;
+    private static final long OUT_MAX_MS = 280;
     /** A flick this soon after the last one is rapid swiping: it takes the quick slide, not the finger's. */
-    private static final long RAPID_MS = 1000;
+    private static final long RAPID_MS = 900;
     private long mPagedAt = -RAPID_MS;
     /**
      * Issue #612: the swipe is claimed only past twice the touch slop, and the short used to jump that
      * far at once. The finger's travel until the claim is left out, so the short starts from where it is.
      */
     private float mDragFrom = Float.NaN;
-    private static final long IN_MS = 240;
-    private static final float FLING_PX_PER_S = 1200f;
-    /** No neighbour to page to: the drag gives a quarter of the finger's travel. */
-    private static final float RUBBER_BAND = 0.25f;
+    private static final long IN_MS = 190;
+    private static final float FLING_PX_PER_S = 1100f;
+    /** No neighbour to page to: tight subtle resistance instead of stretchy bounce. */
+    private static final float RUBBER_BAND = 0.12f;
     /**
      * MEETUBE(shorts): at once - a swipe inside the old 1.2 s found no neighbour warmed. The
      * thumbnails are small next to the short's first media chunks.
@@ -883,7 +883,19 @@ final class ShortsOverlay {
         return v * mVideo.getResources().getDisplayMetrics().density;
     }
 
-    /** The short follows the finger; the neighbour's thumbnail comes in behind it. */
+    /** Keep the incoming neighbour thumbnail & frame locked seamlessly against the outgoing Short. */
+    private void positionPeek(float videoY, float height) {
+        if (mPeekVideo == null || mPeekDir == 0 || mPeekCoverId != null) {
+            return;
+        }
+        float peekY = mPeekDir > 0 ? videoY + height : videoY - height;
+        mPeek.setTranslationY(peekY);
+        if (mPeekFrame.getTranslationY() != PARKED) {
+            mPeekFrame.setTranslationY(peekY);
+        }
+    }
+
+    /** The short follows the finger; the neighbour's thumbnail/frame slides seamlessly in lockstep. */
     void drag(float dy) {
         int dir = dy < 0 ? 1 : dy > 0 ? -1 : 0; // finger up: the next short comes up from below
         if (mPaging) {
@@ -898,7 +910,13 @@ final class ShortsOverlay {
             showPeek(dir);
         }
         mVideo.animate().cancel();
-        mVideo.setTranslationY(mPeekVideo != null ? dy : dy * RUBBER_BAND);
+        if (mVideo.getScaleX() != 1f || mVideo.getScaleY() != 1f) {
+            mVideo.setScaleX(1f);
+            mVideo.setScaleY(1f);
+        }
+        float videoY = mPeekVideo != null ? dy : dy * RUBBER_BAND;
+        mVideo.setTranslationY(videoY);
+        positionPeek(videoY, Math.max(1f, mVideo.getHeight()));
         updateRefreshPull(dy);
     }
 
@@ -925,7 +943,11 @@ final class ShortsOverlay {
                 setRefreshing(false);
             }
             mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(new DecelerateInterpolator())
-                    .withEndAction(this::hidePeek).start();
+                    .setUpdateListener(a -> positionPeek(mVideo.getTranslationY(), height))
+                    .withEndAction(() -> {
+                        mVideo.animate().setUpdateListener(null);
+                        hidePeek();
+                    }).start();
             return;
         }
         boolean next = dy < 0;
@@ -934,27 +956,25 @@ final class ShortsOverlay {
             com.newtube.mobile.ui.common.Haptics.tick(mVideo); // the lightest tick, as the swipe lands
         }
         float left = 1f - Math.min(1f, Math.abs(mVideo.getTranslationY()) / height);
-        long duration = Math.max(90, (long) (OUT_MS * left));
+        long duration = Math.max(85, (long) (OUT_MS * left));
         long now = android.os.SystemClock.uptimeMillis();
         boolean rapid = now - mPagedAt < RAPID_MS;
         mPagedAt = now;
         if (fling && !rapid) {
-            // Issue #612: the slide starts at the finger's speed (a decelerating slide starts at twice
-            // its average), not 2 to 4 times faster as the fixed 220 ms did; a slow lift keeps it.
             long matched = (long) (2000f * height * left / Math.abs(yVelocity));
             duration = Math.max(duration, Math.min(OUT_MAX_MS, matched));
         }
-        // The next short opens while the old one is still sliding away (it used to start only once
-        // the slide was over, so every swipe waited the slide plus the open). Not at the very lift:
-        // the open's main-thread work would stutter the slide where it moves fastest. At 40% of the
-        // slide (~65% of its travel) the rest is the slow tail, where a dropped frame does not show.
         mPaging = true;
         mPagingNext = next;
         mPagedOpen = false;
         mOverlay.postDelayed(mOpenPaged, (long) (duration * OPEN_AT_SLIDE));
         mVideo.animate().translationY(next ? -height : height).setDuration(duration)
                 .setInterpolator(new DecelerateInterpolator())
-                .withEndAction(this::endPaging).start();
+                .setUpdateListener(a -> positionPeek(mVideo.getTranslationY(), height))
+                .withEndAction(() -> {
+                    mVideo.animate().setUpdateListener(null);
+                    endPaging();
+                }).start();
     }
 
     /**
@@ -1023,6 +1043,8 @@ final class ShortsOverlay {
             mOverlay.postDelayed(mUncover, PEEK_COVER_MAX_MS);
         }
         mVideo.setTranslationY(0f);
+        mVideo.setScaleX(1f);
+        mVideo.setScaleY(1f);
         mOverlay.removeCallbacks(mHidePeek);
         mOverlay.postDelayed(mHidePeek, PEEK_COVER_MAX_MS);
         mHost.freezeShortFrame(false);
@@ -1184,11 +1206,11 @@ final class ShortsOverlay {
             return;
         }
         mOverlay.removeCallbacks(mHidePeek);
-        // Match the player's centered FIT viewport so the peek thumbnail, peek frame, and playing
-        // Short are framed identically with zero resize/jump on swipe settle.
-        mPeek.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        mPeekPlayer.setCrop(false, false);
-        float height = mVideo.getHeight();
+        // Match the playing Short's actual frame so thumbnail, peek frame, and live video swap with zero stretch or jump.
+        boolean fill = mHost.shortFillsBox();
+        mPeek.setScaleType(fill ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.FIT_CENTER);
+        mPeekPlayer.setCrop(fill, fill);
+        float height = Math.max(1f, mVideo.getHeight());
         mPeek.setTranslationY(dir > 0 ? height : -height);
         mPeek.setVisibility(View.VISIBLE);
         portrait(mPeek.getContext(), mPeekVideo.videoId).into(mPeek);
@@ -1259,7 +1281,7 @@ final class ShortsOverlay {
         if (!mActive) {
             return;
         }
-        for (int step : new int[] {1, -1, 2, 3, 4}) {
+        for (int step : new int[] {1, -1, 2, 3, 4, 5}) {
             Video video = neighbour(step);
             if (video != null && video.videoId != null) {
                 portrait(mOverlay.getContext(), video.videoId).preload();
