@@ -117,9 +117,9 @@ final class ShortsOverlay {
         ImageView avatar;
     }
 
-    private static final long OUT_MS = 200;
+    private static final long OUT_MS = 165;
     /** Issue #612: a flick's slide away takes the finger's speed, up to this long. */
-    private static final long OUT_MAX_MS = 280;
+    private static final long OUT_MAX_MS = 230;
     /** A flick this soon after the last one is rapid swiping: it takes the quick slide, not the finger's. */
     private static final long RAPID_MS = 900;
     private long mPagedAt = -RAPID_MS;
@@ -128,10 +128,10 @@ final class ShortsOverlay {
      * far at once. The finger's travel until the claim is left out, so the short starts from where it is.
      */
     private float mDragFrom = Float.NaN;
-    private static final long IN_MS = 190;
-    private static final float FLING_PX_PER_S = 1100f;
+    private static final long IN_MS = 155;
+    private static final float FLING_PX_PER_S = 800f;
     /** No neighbour to page to: tight subtle resistance instead of stretchy bounce. */
-    private static final float RUBBER_BAND = 0.12f;
+    private static final float RUBBER_BAND = 0.15f;
     /**
      * MEETUBE(shorts): at once - a swipe inside the old 1.2 s found no neighbour warmed. The
      * thumbnails are small next to the short's first media chunks.
@@ -883,19 +883,11 @@ final class ShortsOverlay {
         return v * mVideo.getResources().getDisplayMetrics().density;
     }
 
-    /** Keep the incoming neighbour thumbnail & frame locked seamlessly against the outgoing Short. */
-    private void positionPeek(float videoY, float height) {
-        if (mPeekVideo == null || mPeekDir == 0 || mPeekCoverId != null) {
-            return;
-        }
-        float peekY = mPeekDir > 0 ? videoY + height : videoY - height;
-        mPeek.setTranslationY(peekY);
-        if (mPeekFrame.getTranslationY() != PARKED) {
-            mPeekFrame.setTranslationY(peekY);
-        }
-    }
-
-    /** The short follows the finger; the neighbour's thumbnail/frame slides seamlessly in lockstep. */
+    /**
+     * The short follows the finger 1:1. Because {@code mPeek} and {@code mPeekFrame} live inside
+     * {@code mOverlay} (a child of {@code mVideo}), positioning them at {@code +/- height} makes them
+     * slide in hardware lockstep with the outgoing Short with zero double-translation or seam.
+     */
     void drag(float dy) {
         int dir = dy < 0 ? 1 : dy > 0 ? -1 : 0; // finger up: the next short comes up from below
         if (mPaging) {
@@ -916,7 +908,6 @@ final class ShortsOverlay {
         }
         float videoY = mPeekVideo != null ? dy : dy * RUBBER_BAND;
         mVideo.setTranslationY(videoY);
-        positionPeek(videoY, Math.max(1f, mVideo.getHeight()));
         updateRefreshPull(dy);
     }
 
@@ -927,7 +918,7 @@ final class ShortsOverlay {
     /** {@code swiped}: a finger paged it (a tick), not a short that ended (issue #134). */
     private void release(float dy, float yVelocity, boolean swiped) {
         float height = Math.max(1, mVideo.getHeight());
-        boolean far = Math.abs(dy) > height * 0.18f; // the finger's whole travel, not the short's
+        boolean far = Math.abs(dy) > height * 0.15f; // the finger's whole travel, not the short's
         if (!Float.isNaN(mDragFrom) && dy != 0) {
             dy = Math.signum(dy) * Math.max(1f, Math.abs(dy - mDragFrom)); // the way the short moved, same side
         }
@@ -942,12 +933,9 @@ final class ShortsOverlay {
             } else if (!mRefreshing) {
                 setRefreshing(false);
             }
-            mVideo.animate().translationY(0f).setDuration(IN_MS).setInterpolator(new DecelerateInterpolator())
-                    .setUpdateListener(a -> positionPeek(mVideo.getTranslationY(), height))
-                    .withEndAction(() -> {
-                        mVideo.animate().setUpdateListener(null);
-                        hidePeek();
-                    }).start();
+            mVideo.animate().translationY(0f).setDuration(IN_MS)
+                    .setInterpolator(com.newtube.mobile.ui.common.Motion.EMPHASIZED_DECELERATE)
+                    .withEndAction(this::hidePeek).start();
             return;
         }
         boolean next = dy < 0;
@@ -956,12 +944,12 @@ final class ShortsOverlay {
             com.newtube.mobile.ui.common.Haptics.tick(mVideo); // the lightest tick, as the swipe lands
         }
         float left = 1f - Math.min(1f, Math.abs(mVideo.getTranslationY()) / height);
-        long duration = Math.max(85, (long) (OUT_MS * left));
+        long duration = Math.max(70, (long) (OUT_MS * left));
         long now = android.os.SystemClock.uptimeMillis();
         boolean rapid = now - mPagedAt < RAPID_MS;
         mPagedAt = now;
         if (fling && !rapid) {
-            long matched = (long) (2000f * height * left / Math.abs(yVelocity));
+            long matched = (long) (1800f * height * left / Math.abs(yVelocity));
             duration = Math.max(duration, Math.min(OUT_MAX_MS, matched));
         }
         mPaging = true;
@@ -969,12 +957,8 @@ final class ShortsOverlay {
         mPagedOpen = false;
         mOverlay.postDelayed(mOpenPaged, (long) (duration * OPEN_AT_SLIDE));
         mVideo.animate().translationY(next ? -height : height).setDuration(duration)
-                .setInterpolator(new DecelerateInterpolator())
-                .setUpdateListener(a -> positionPeek(mVideo.getTranslationY(), height))
-                .withEndAction(() -> {
-                    mVideo.animate().setUpdateListener(null);
-                    endPaging();
-                }).start();
+                .setInterpolator(com.newtube.mobile.ui.common.Motion.EMPHASIZED_DECELERATE)
+                .withEndAction(this::endPaging).start();
     }
 
     /**
@@ -1197,6 +1181,7 @@ final class ShortsOverlay {
     }
 
     private void showPeek(int dir) {
+        Video previous = mPeekVideo;
         mPeekDir = dir;
         mPeekVideo = dir != 0 ? neighbour(dir) : null;
         if (mPeekVideo == null || mPeekVideo.videoId == null) {
@@ -1213,6 +1198,9 @@ final class ShortsOverlay {
         float height = Math.max(1f, mVideo.getHeight());
         mPeek.setTranslationY(dir > 0 ? height : -height);
         mPeek.setVisibility(View.VISIBLE);
+        if (previous == null || !mPeekVideo.videoId.equals(previous.videoId)) {
+            mPeek.setImageDrawable(null);
+        }
         portrait(mPeek.getContext(), mPeekVideo.videoId).into(mPeek);
         syncPeekFrame();
     }

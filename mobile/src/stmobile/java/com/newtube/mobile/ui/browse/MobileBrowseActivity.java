@@ -1636,11 +1636,7 @@ public class MobileBrowseActivity extends MobileActivity
                 followNav();
             });
             mNavFold = new NavFold(mNavHider, findViewById(R.id.mobile_nav_glass), mBottomNav, mSearchFab,
-                    findViewById(R.id.mobile_tab_fab), () -> {
-                        com.newtube.mobile.ui.search.MobileSearchActivity.prepareMorph(mSearchFab);
-                        SearchPresenter.instance(this).startSearch(null);
-                        overridePendingTransition(0, 0);
-                    },
+                    findViewById(R.id.mobile_tab_fab), () -> SearchPresenter.instance(this).startSearch(null),
                     this::showNav, () -> mNavHeld, this::followNav);
             mContentGrid.addOnScrollListener(mNavHider);
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
@@ -1669,11 +1665,7 @@ public class MobileBrowseActivity extends MobileActivity
      * touch Search view. Passing {@code null} opens an empty search field (no pre-filled query).
      */
     private void setupSearchButton() {
-        mSearchButton.setOnClickListener(v -> {
-            com.newtube.mobile.ui.search.MobileSearchActivity.prepareMorph(v);
-            SearchPresenter.instance(this).startSearch(null);
-            overridePendingTransition(0, 0);
-        });
+        mSearchButton.setOnClickListener(v -> SearchPresenter.instance(this).startSearch(null));
     }
 
     // ---------------------------------------------------------------------------------
@@ -1778,11 +1770,7 @@ public class MobileBrowseActivity extends MobileActivity
             if (item.getItemId() == SEARCH_ITEM_ID) {
                 if (!mSuppressNavCallback) {
                     com.newtube.mobile.ui.common.Haptics.nav(mBottomNav, 40, 255);
-                    View searchTrigger = mBottomNav.findViewById(SEARCH_ITEM_ID);
-                    com.newtube.mobile.ui.search.MobileSearchActivity.prepareMorph(
-                            searchTrigger != null ? searchTrigger : mBottomNav);
                     SearchPresenter.instance(this).startSearch(null);
-                    overridePendingTransition(0, 0);
                 }
                 return false; // a button, not a place: the tab you were on stays lit
             }

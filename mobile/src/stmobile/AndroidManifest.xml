@@ -915,7 +915,7 @@
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.NewTube" />
         <activity
             android:name="com.newtube.mobile.ui.channel.MobileChannelPostsActivity"
             android:exported="false"
@@ -969,7 +969,7 @@
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.NewTube" />
 
         <!-- Standalone floating HumSearch overlay opened by the compact square Find Music widget. -->
         <activity

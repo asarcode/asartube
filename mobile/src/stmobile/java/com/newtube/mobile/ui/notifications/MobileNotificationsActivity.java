@@ -100,29 +100,16 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> load(true));
 
     private static final String EXTRA_HISTORY = "history";
-    private static final String EXTRA_FROM = "asartube:notif_from";
     /** The history page: MeeTube's own new-upload notifications of the last day (NotifyHistory). */
     private boolean mHistory;
-
-    private com.newtube.mobile.ui.common.RecapMorph mRecapMorph;
 
     public static void open(Context context) {
         open(context, null);
     }
 
-    /** Opens Notifications growing smoothly out of {@code from} (exact Recap 2026 capsule morph). */
+    /** Opens Notifications with the smooth default window transition. */
     public static void open(Context context, @Nullable View from) {
-        Intent intent = new Intent(context, MobileNotificationsActivity.class);
-        int[] bounds = com.newtube.mobile.ui.common.RecapMorph.captureBounds(from);
-        if (bounds != null) {
-            intent.putExtra(EXTRA_FROM, bounds);
-            context.startActivity(intent);
-            if (context instanceof android.app.Activity) {
-                ((android.app.Activity) context).overridePendingTransition(0, 0);
-            }
-        } else {
-            context.startActivity(intent);
-        }
+        context.startActivity(new Intent(context, MobileNotificationsActivity.class));
     }
 
     /** The history page, for the new-uploads summary notification. */
@@ -137,8 +124,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         // With a parent: without one, addTop() clears the back stack and Back closes the app.
         ViewManager.instance(this).register(MobileNotificationsActivity.class, MobileNotificationsActivity.class,
                 com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
-        registerBackHandler(this::closeAnimated);
-        setupMorph(state);
+        registerBackHandler(this::finish);
         findViewById(R.id.mobile_notif_back).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         mChips = findViewById(R.id.mobile_notif_chips);
         mList = findViewById(R.id.mobile_notif_list);
@@ -742,9 +728,6 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     }
 
     @Override protected void onDestroy() {
-        if (mRecapMorph != null) {
-            mRecapMorph.cancel();
-        }
         ++mGeneration;
         mWorker.shutdownNow();
         MiniPlayerBridge.unregisterMiniHost(this);
@@ -762,21 +745,5 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     @Override
     protected boolean shouldInsetContentForNavigationBar() {
         return false; // MEETUBE(edge to edge): the list scrolls under the gesture bar
-    }
-
-    private void setupMorph(@Nullable Bundle savedInstanceState) {
-        View host = findViewById(R.id.mobile_notif_shell);
-        if (host != null) {
-            mRecapMorph = new com.newtube.mobile.ui.common.RecapMorph(this, host, true);
-            mRecapMorph.attachAndOpen(getIntent().getIntArrayExtra(EXTRA_FROM), savedInstanceState);
-        }
-    }
-
-    private void closeAnimated() {
-        if (mRecapMorph != null) {
-            mRecapMorph.close();
-        } else {
-            finish();
-        }
     }
 }

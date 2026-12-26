@@ -173,26 +173,16 @@ public class MobileSearchActivity extends MobileActivity
         sStartHumOnOpen = true;
     }
 
-    /** Records the screen bounds of the tapped Search trigger for the Recap 2026 morph animation. */
+    /** Kept as a no-op for compatibility; Search uses the smooth default window transition. */
     public static void prepareMorph(@Nullable View from) {
-        sPendingFrom = com.newtube.mobile.ui.common.RecapMorph.captureBounds(from);
+        sPendingFrom = null;
     }
-
-    private com.newtube.mobile.ui.common.RecapMorph mRecapMorph;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_mobile_search);
-
-        View morphRoot = findViewById(R.id.mobile_search_shell);
-        int[] from = sPendingFrom;
-        sPendingFrom = null;
-        if (morphRoot != null) {
-            mRecapMorph = new com.newtube.mobile.ui.common.RecapMorph(this, morphRoot, true);
-            mRecapMorph.attachAndOpen(from, savedInstanceState);
-        }
 
         registerBackHandler(this::handleBack);
 
@@ -1057,9 +1047,6 @@ public class MobileSearchActivity extends MobileActivity
 
     @Override
     protected void onDestroy() {
-        if (mRecapMorph != null) {
-            mRecapMorph.cancel();
-        }
         MiniPlayerBridge.unregisterMiniHost(this);
         mTornDown = true; // NEWTUBE(shorts): the teardown's spinner-off must not page on
         if (mPreview != null) {
@@ -1121,16 +1108,9 @@ public class MobileSearchActivity extends MobileActivity
             mSuggestions.setVisibility(View.GONE);
             return;
         }
-        if (mRecapMorph != null && mRecapMorph.isClosing()) {
-            return;
-        }
         sKeptQuery = null; // closed by hand
         hideKeyboard();
-        if (mRecapMorph != null) {
-            mRecapMorph.close();
-        } else {
-            finish();
-        }
+        finish();
     }
 
     /**
