@@ -635,7 +635,8 @@ public class MobileBrowseActivity extends MobileActivity
         if (mChipRow == null || mStrip == null) {
             return;
         }
-        boolean active = mStrip.mode() == FeedStrip.MODE_CHIPS && !mYouShowing;
+        boolean active = com.newtube.mobile.ui.common.Glass.chipsEnabled(this)
+                && mStrip.mode() == FeedStrip.MODE_CHIPS && !mYouShowing;
         if (active != mChipBar.isActive()) {
         ChipBar style = chipBarForStyle();
         if (style != mChipBar) { // Settings > Customization > Chips style changed
@@ -3948,13 +3949,6 @@ public class MobileBrowseActivity extends MobileActivity
                 loadHomeChips();
             }
             long selected = mCurrentSectionId;
-            // MEETUBE(issue #618): with Subscriptions moved into You, a chip for it first, not a dig through You.
-            if (mBottomNav.getMenu().findItem(toMenuItemId(MediaGroup.TYPE_SUBSCRIPTIONS)) == null) {
-                BrowseSection subs = findKnownSection(MediaGroup.TYPE_SUBSCRIPTIONS);
-                if (subs != null) {
-                    chips.add(new FeedStrip.Item(MediaGroup.TYPE_SUBSCRIPTIONS, subs.getTitle(), null, null));
-                }
-            }
             for (int chip : HOME_CHIPS) {
                 if (chip != MediaGroup.TYPE_HOME && mYtChips != null && !mYtChips.isEmpty()) {
                     continue; // MEETUBE(web-home): YouTube's own chips stand in for the topics

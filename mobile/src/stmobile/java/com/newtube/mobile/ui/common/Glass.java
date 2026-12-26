@@ -110,6 +110,15 @@ public final class Glass {
         context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putInt("chip_style", style).apply();
     }
 
+    /** Whether Home's topic chips bar is shown (enabled by default). */
+    public static boolean chipsEnabled(android.content.Context context) {
+        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean("chips_enabled", true);
+    }
+
+    public static void setChipsEnabled(android.content.Context context, boolean enabled) {
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean("chips_enabled", enabled).apply();
+    }
+
     public static boolean isPlayerFrost(android.content.Context context) {
         return playerButtons(context) == BUTTONS_FROSTED;
     }

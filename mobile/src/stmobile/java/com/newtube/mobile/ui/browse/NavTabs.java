@@ -43,15 +43,24 @@ public final class NavTabs {
             String.valueOf(MediaGroup.TYPE_USER_PLAYLISTS),
             String.valueOf(MediaGroup.TYPE_PLAYBACK_QUEUE), String.valueOf(MediaGroup.TYPE_NOTIFICATIONS),
             String.valueOf(MediaGroup.TYPE_BLOCKED_CHANNELS));
-    /** The bar as it was before the tabs could be picked. */
-    private static final int[] DEFAULTS = {MediaGroup.TYPE_SHORTS, VideoDownloads.SECTION_ID};
+    /** Default bar: Home | Shorts | Subscriptions | You (Downloads lives in the You tab). */
+    private static final int[] DEFAULTS = {MediaGroup.TYPE_SHORTS, MediaGroup.TYPE_SUBSCRIPTIONS};
+    private static final String KEY_SUBS_MIGRATED = "subs_nav_migrated_v1";
 
     private NavTabs() {
     }
 
     /** The section id in {@code slot}, or {@link #NONE}. */
     public static int get(Context context, int slot) {
-        int id = prefs(context).getInt(KEYS[slot], DEFAULTS[slot]);
+        SharedPreferences p = prefs(context);
+        if (!p.getBoolean(KEY_SUBS_MIGRATED, false)) {
+            SharedPreferences.Editor ed = p.edit().putBoolean(KEY_SUBS_MIGRATED, true);
+            if (p.getInt(KEYS[SECOND], DEFAULTS[SECOND]) == VideoDownloads.SECTION_ID) {
+                ed.putInt(KEYS[SECOND], MediaGroup.TYPE_SUBSCRIPTIONS);
+            }
+            ed.apply();
+        }
+        int id = p.getInt(KEYS[slot], DEFAULTS[slot]);
         return id == MediaGroup.TYPE_SHORTS && com.newtube.mobile.ui.common.ShortsFilter.off(context) ? NONE : id;
     }
 

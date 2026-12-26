@@ -863,6 +863,11 @@ public final class AppPages {
                 () -> com.newtube.mobile.ui.common.NavHider.isFixed(context, true),
                 on -> com.newtube.mobile.ui.common.NavHider.setFixed(context, true, on)), Tiles.FX_TOP_BAR));
 
+        rows.add(Tiles.toggle(SettingsRow.toggle("Topic chips",
+                "Show or hide the Home topic chips bar",
+                () -> com.newtube.mobile.ui.common.Glass.chipsEnabled(context),
+                on -> com.newtube.mobile.ui.common.Glass.setChipsEnabled(context, on)), Tiles.CHIPS_SEGMENT));
+
         // MEETUBE(glass segmented): Home's topic chips and the search filters.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_chip_style))
                 .option(context.getString(R.string.mobile_settings_chip_style_segment),
